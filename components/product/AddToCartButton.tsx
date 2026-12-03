@@ -27,7 +27,6 @@ export function AddToCartButton({
   selectedVariantId,
   selectedVariantPrice,
   selectedVariantStock,
-  selectedVariantAllowPreorder,
   selectedVariantLabel,
   selectedVariantImage,
 }: AddToCartButtonProps) {
@@ -163,19 +162,19 @@ export function AddToCartButton({
         type="button"
         onClick={handleAction}
         disabled={isSoldOut || (isAdding && !isPreorder)}
-        className={`w-full py-3.5 text-xs sm:text-[13px] font-sans font-medium tracking-wide transition-colors flex items-center justify-center gap-2.5
+        className={`w-full rounded-full py-4 text-xs font-sans font-semibold tracking-[0.16em] uppercase transition-all flex items-center justify-center gap-3 shadow-sm
           ${isSoldOut
-            ? 'bg-[#F3F3F3] text-[#737373] cursor-not-allowed border border-[#E5E5E5]'
+            ? 'bg-[#E8D7CC]/70 text-[#7D686A] cursor-not-allowed border border-[#B99A64]/40'
             : isPreorder
-              ? 'bg-[#121212] text-white hover:bg-[#2C2C2C]'
+              ? 'bg-[#B99A64] text-[#271D1E] hover:opacity-95 active:scale-[0.99]'
               : added
-                ? 'bg-[#2C2C2C] text-white'
-                : 'bg-[#121212] text-white hover:bg-[#2C2C2C]'
+                ? 'bg-[#271D1E] text-[#F9F7F0]'
+                : 'bg-[#863D46] text-[#F9F7F0] hover:bg-[#561E26] active:scale-[0.99]'
           }
         `}
       >
-        <ShoppingBag className="w-4 h-4" strokeWidth={1.5} />
-        {isSoldOut ? 'Sold out' : isPreorder ? 'Reserve preorder' : added ? 'Added to bag' : isAdding ? 'Adding...' : 'Add to bag'}
+        <ShoppingBag className="w-4 h-4" />
+        {isSoldOut ? 'Sold Out' : isPreorder ? 'Reserve Preorder' : added ? 'Added to Bag' : isAdding ? 'Adding...' : 'Add to Bag'}
       </button>
 
       <PreorderModal 

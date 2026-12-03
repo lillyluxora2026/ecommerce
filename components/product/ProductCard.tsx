@@ -2,13 +2,11 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-
-export function formatRsINR(amount: number) {
-  return `Rs. ${amount.toLocaleString('en-IN', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })} INR`;
-}
+import { useState } from 'react';
+import { Heart, ShoppingCart, Star } from 'lucide-react';
+import { useCartStore } from '@/store/cartStore';
+import { useUserStore } from '@/store/userStore';
+import { toggleWishlistProduct } from '@/lib/api/wishlist';
 
 interface ProductCardProps {
   product: {
@@ -30,51 +28,154 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const isSoldOut = product.stock === 0;
-  const hasCompareAt = Boolean(product.original_price && product.original_price > product.price);
+  const discount =
+    product.original_price && product.original_price > product.price
+      ? Math.round(((product.original_price - product.price) / product.original_price) * 100)
+      : 0;
+
+  const addItem = useCartStore((state) => state.addItem);
+  const { user, setAuthModalOpen } = useUserStore();
+  const [isWishlisted, setIsWishlisted] = useState(false);
+  const [wishlistLoading, setWishlistLoading] = useState(false);
+  const [addedAnimation, setAddedAnimation] = useState(false);
+
+  const handleQuickAdd = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (isSoldOut) return;
+
+    addItem({
+      id: product.id,
+      slug: product.slug,
+      name: product.name,
+      price: product.price,
+      image: product.image,
+      quantity: 1,
+      stock: product.stock,
+      variantId: product.variantId,
+      is_free_delivery: product.is_free_delivery,
+    });
+
+    setAddedAnimation(true);
+    setTimeout(() => setAddedAnimation(false), 1200);
+  };
+
+  const handleToggleWishlist = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (!user) {
+      setAuthModalOpen(true);
+      return;
+    }
+
+    try {
+      setWishlistLoading(true);
+      const res = await toggleWishlistProduct(user, product.id);
+      setIsWishlisted(res.isWishlisted);
+    } catch {
+      // Ignore transient toggle error
+    } finally {
+      setWishlistLoading(false);
+    }
+  };
 
   return (
-    <article className="group flex flex-col min-w-0">
-      <Link
-        href={`/product/${product.slug}`}
-        className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#121212]"
-      >
-        {/* Clean 1:1 Edge-to-Edge Product Image */}
-        <div className="relative aspect-square w-full overflow-hidden bg-[#F6F6F6]">
-          <Image
-            src={product.image}
-            alt={product.name}
-            fill
-            className={`object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
-              isSoldOut ? 'opacity-65 grayscale-[25%]' : ''
-            }`}
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-          />
+    <article className="group flex flex-col justify-between min-w-0">
+      {/* Crisp 1:1 Square Product Frame — clean full-bleed photo shape fused with Regal Old-UI details */}
+      <div>
+        <div className="relative aspect-square w-full overflow-hidden bg-[#E8D7CC]/45 border border-[#B99A64]/35">
+          <Link href={`/product/${product.slug}`} className="block h-full w-full">
+            <Image
+              src={product.image}
+              alt={product.name}
+              fill
+              className={`object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105 ${
+                isSoldOut ? 'opacity-55 grayscale-[30%]' : ''
+              }`}
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            />
+          </Link>
 
-          {isSoldOut && (
-            <span className="absolute bottom-2.5 left-2.5 z-10 rounded-full bg-[#121212] px-3 py-1 text-[11px] font-sans font-medium tracking-wide text-white">
-              Sold out
-            </span>
-          )}
-        </div>
-
-        {/* Clean Title + Price Directly Below */}
-        <div className="pt-2.5 sm:pt-3 min-w-0">
-          <h3 className="font-sans text-[13px] sm:text-[14px] font-normal leading-[1.38] text-[#121212] line-clamp-2 group-hover:underline underline-offset-4 decoration-[#121212]/40">
-            {product.name}
-          </h3>
-
-          <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-            <span className="font-sans text-[13px] sm:text-[14px] font-normal text-[#121212] tabular-nums">
-              {formatRsINR(product.price)}
-            </span>
-            {hasCompareAt && (
-              <span className="font-sans text-[11px] sm:text-[12px] text-[#737373] line-through tabular-nums">
-                Rs. {product.original_price!.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+          {/* Top-Left Minimal Pill Badges */}
+          <div className="absolute top-2.5 left-2.5 flex flex-col gap-1 z-10 pointer-events-none">
+            {discount > 0 && !isSoldOut && (
+              <span className="rounded-full bg-[#863D46] text-[#F9F7F0] text-[10px] font-sans font-semibold uppercase tracking-[0.1em] px-2.5 py-0.5 shadow-xs">
+                {discount}% OFF
+              </span>
+            )}
+            {isSoldOut && (
+              <span className="rounded-full bg-[#271D1E] text-[#F9F7F0] text-[10px] font-sans font-semibold uppercase tracking-[0.1em] px-2.5 py-0.5 shadow-xs">
+                SOLD OUT
               </span>
             )}
           </div>
+
+          {/* Wishlist Heart Top-Right */}
+          <button
+            type="button"
+            aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
+            onClick={handleToggleWishlist}
+            disabled={wishlistLoading}
+            className="absolute top-2.5 right-2.5 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-[#F9F7F0]/90 text-[#271D1E] border border-[#B99A64]/30 shadow-xs backdrop-blur-sm transition-all duration-200 hover:scale-110 hover:text-[#863D46]"
+          >
+            <Heart
+              className={`h-3.5 w-3.5 transition-colors ${
+                isWishlisted ? 'fill-[#863D46] text-[#863D46]' : 'text-[#271D1E]'
+              }`}
+            />
+          </button>
         </div>
-      </Link>
+
+        {/* Title + Price & Rating */}
+        <div className="pt-2.5 px-0.5 min-w-0">
+          <Link
+            href={`/product/${product.slug}`}
+            className="block group-hover:text-[#863D46] transition-colors"
+          >
+            <h3 className="font-sans text-xs sm:text-[13px] font-medium text-[#271D1E] leading-[1.35] line-clamp-2 min-h-[2.4rem]">
+              {product.name}
+            </h3>
+          </Link>
+
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mt-1">
+            <div className="flex items-baseline gap-1.5">
+              <span className="font-sans text-sm sm:text-[15px] font-semibold text-[#271D1E] tabular-nums">
+                ₹{product.price.toLocaleString('en-IN')}
+              </span>
+              {Boolean(product.original_price && product.original_price > product.price) && (
+                <span className="font-sans text-[11px] text-[#7D686A] line-through tabular-nums">
+                  ₹{product.original_price!.toLocaleString('en-IN')}
+                </span>
+              )}
+            </div>
+            {(product.rating ?? 0) > 0 && (
+              <div className="flex items-center gap-0.5 text-[11px] font-sans text-[#5D4A4B]">
+                <Star className="w-3 h-3 fill-[#B99A64] text-[#B99A64]" />
+                <span className="font-medium text-[#271D1E]">{product.rating}</span>
+                {product.review_count ? <span className="text-[#7D686A]">({product.review_count})</span> : null}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Montserrat SemiBold Royal Burgundy Pill CTA */}
+      <button
+        type="button"
+        onClick={handleQuickAdd}
+        disabled={isSoldOut}
+        className={`mt-2.5 w-full rounded-full py-2.5 px-3 text-[11px] font-sans font-semibold uppercase tracking-[0.1em] flex items-center justify-center gap-2 transition-all shadow-xs ${
+          isSoldOut
+            ? 'bg-[#E8D7CC]/75 text-[#7D686A] cursor-not-allowed'
+            : addedAnimation
+              ? 'bg-[#271D1E] text-[#F9F7F0]'
+              : 'bg-[#863D46] hover:bg-[#561E26] text-[#F9F7F0]'
+        }`}
+      >
+        <ShoppingCart className="h-3.5 w-3.5" />
+        <span>{isSoldOut ? 'Sold Out' : addedAnimation ? 'Added to Bag' : 'Add to Cart'}</span>
+      </button>
     </article>
   );
 }

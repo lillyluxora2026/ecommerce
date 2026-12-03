@@ -26,133 +26,140 @@ export function HomeHeroCarousel({ slides }: HomeHeroCarouselProps) {
   const activeSlide = slides[activeIndex] || slides[0];
 
   return (
-    <section className="relative w-full aspect-[4/5] sm:aspect-[16/9] lg:aspect-[21/9] max-h-[680px] min-h-[420px] overflow-hidden bg-[#F3F3F3]">
-      {slides.map((slide, index) => {
-        const isFirst = index === 0;
-        const hasDistinctMobileImage =
-          Boolean(slide.mobileImageUrl) && slide.mobileImageUrl !== slide.imageUrl;
-
-        return (
-          <div
-            key={slide.id}
-            className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
-              index === activeIndex ? 'opacity-100' : 'pointer-events-none opacity-0'
-            }`}
-          >
-            {hasDistinctMobileImage ? (
-              <>
-                <Image
-                  src={slide.imageUrl}
-                  alt={slide.title}
-                  fill
-                  priority={isFirst}
-                  fetchPriority={isFirst ? 'high' : 'low'}
-                  loading={isFirst ? undefined : 'lazy'}
-                  className="hidden object-cover object-center md:block"
-                  sizes="(min-width: 768px) 100vw, 1px"
-                />
-                <Image
-                  src={slide.mobileImageUrl}
-                  alt={slide.title}
-                  fill
-                  priority={isFirst}
-                  fetchPriority={isFirst ? 'high' : 'low'}
-                  loading={isFirst ? undefined : 'lazy'}
-                  className="object-cover object-center md:hidden"
-                  sizes="(max-width: 767px) 100vw, 1px"
-                />
-              </>
-            ) : (
-              <Image
-                src={slide.imageUrl}
-                alt={slide.title}
-                fill
-                priority={isFirst}
-                fetchPriority={isFirst ? 'high' : 'low'}
-                loading={isFirst ? undefined : 'lazy'}
-                className="object-cover object-center"
-                sizes="100vw"
-              />
-            )}
-          </div>
-        );
-      })}
-
-      {/* Clean contrast scrim along bottom edge for crisp white type */}
-      <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/65 via-black/20 to-transparent" />
-
-      {/* Minimalist Dawn Hero Content */}
-      <div className="absolute inset-x-0 bottom-0 z-20 mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 pb-8 sm:px-6 sm:pb-12 lg:px-10 lg:pb-16">
-        <span className="text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-white/90">
-          {activeSlide.badgeText}
-        </span>
-
-        <h1 className="font-sans text-3xl sm:text-5xl lg:text-[54px] font-normal leading-[1.1] tracking-tight text-white max-w-2xl">
-          {activeSlide.title}{' '}
-          {activeSlide.highlightText && (
-            <span className="block sm:inline text-white/95">
-              {activeSlide.highlightText}
+    <section className="relative w-full bg-gradient-to-r from-[#F9F7F0] via-[#F2E9E1] to-[#E8D7CC] border-b border-[#B99A64]/35 overflow-hidden">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-10 px-4 sm:px-6 lg:px-12 py-8 sm:py-12 lg:py-14">
+        {/* Left: Editorial Regal Copy */}
+        <div className="lg:col-span-6 flex flex-col items-start text-left space-y-4 sm:space-y-5 z-10 order-2 lg:order-1">
+          <div className="flex items-center gap-2.5">
+            <span className="inline-block h-[1px] w-8 bg-[#B99A64]" />
+            <span className="text-[11px] sm:text-xs font-sans font-semibold uppercase tracking-[0.24em] text-[#863D46]">
+              {activeSlide.badgeText}
             </span>
+          </div>
+
+          <h1 className="font-heading text-3xl sm:text-5xl lg:text-[52px] font-normal leading-[1.12] tracking-tight text-[#271D1E]">
+            {activeSlide.title}
+            {activeSlide.highlightText && (
+              <>
+                <br />
+                <span className="text-[#561E26]">{activeSlide.highlightText}</span>
+              </>
+            )}
+          </h1>
+
+          <p className="font-sans text-xs sm:text-sm text-[#5D4A4B] leading-relaxed max-w-md">
+            {activeSlide.description}
+          </p>
+
+          <div className="pt-1 flex flex-wrap items-center gap-3">
+            <Link
+              href={activeSlide.ctaHref || '/products'}
+              className="inline-flex items-center gap-2.5 rounded-full bg-[#863D46] hover:bg-[#561E26] text-[#F9F7F0] px-7 py-3 text-xs font-sans font-semibold uppercase tracking-[0.14em] transition-all shadow-sm hover:-translate-y-0.5"
+            >
+              <span>{activeSlide.ctaLabel || 'Shop the Collection'}</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/category"
+              className="inline-flex items-center gap-2 rounded-full border border-[#B99A64] bg-[#F9F7F0]/80 hover:bg-[#E8D7CC] text-[#271D1E] px-6 py-3 text-xs font-sans font-semibold uppercase tracking-[0.14em] transition-colors"
+            >
+              <span>Collections</span>
+            </Link>
+          </div>
+
+          {slides.length > 1 && (
+            <div className="flex items-center gap-3 pt-2">
+              <div className="flex items-center gap-1.5">
+                {slides.map((slide, index) => (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    onClick={() => setActiveIndex(index)}
+                    aria-label={`Go to slide ${index + 1}`}
+                    className={`h-1.5 rounded-full transition-all ${
+                      index === activeIndex ? 'w-7 bg-[#863D46]' : 'w-2 bg-[#B99A64]/60 hover:bg-[#863D46]/50'
+                    }`}
+                  />
+                ))}
+              </div>
+              <div className="hidden sm:flex items-center gap-1.5 ml-2">
+                <button
+                  type="button"
+                  onClick={() => setActiveIndex((current) => (current - 1 + slides.length) % slides.length)}
+                  className="flex h-7 w-7 items-center justify-center rounded-full border border-[#B99A64]/60 bg-[#F9F7F0] text-[#271D1E] hover:border-[#863D46] hover:text-[#863D46] transition-colors"
+                  aria-label="Previous slide"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveIndex((current) => (current + 1) % slides.length)}
+                  className="flex h-7 w-7 items-center justify-center rounded-full border border-[#B99A64]/60 bg-[#F9F7F0] text-[#271D1E] hover:border-[#863D46] hover:text-[#863D46] transition-colors"
+                  aria-label="Next slide"
+                >
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
           )}
-        </h1>
+        </div>
 
-        <p className="max-w-lg text-xs sm:text-sm font-sans leading-relaxed text-white/85 font-normal line-clamp-2 sm:line-clamp-none">
-          {activeSlide.description}
-        </p>
+        {/* Right: Crisp Framed Square/Editorial Hero Media */}
+        <div className="lg:col-span-6 order-1 lg:order-2">
+          <div className="relative aspect-square sm:aspect-[5/4] w-full overflow-hidden border border-[#B99A64]/45 bg-[#E8D7CC] shadow-sm">
+            {slides.map((slide, index) => {
+              const isFirst = index === 0;
+              const hasDistinctMobileImage =
+                Boolean(slide.mobileImageUrl) && slide.mobileImageUrl !== slide.imageUrl;
 
-        <div className="pt-2 flex flex-wrap items-center gap-3">
-          <Link
-            href={activeSlide.ctaHref || '/products'}
-            className="group inline-flex items-center justify-center gap-2 bg-white text-[#121212] hover:bg-[#F5F5F5] px-6 py-3 text-xs sm:text-[13px] font-sans font-medium tracking-wide transition-colors"
-          >
-            <span>{activeSlide.ctaLabel || 'Shop now'}</span>
-            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" strokeWidth={1.5} />
-          </Link>
-          <Link
-            href="/products"
-            className="inline-flex items-center justify-center border border-white/80 text-white hover:bg-white/15 px-6 py-3 text-xs sm:text-[13px] font-sans font-medium tracking-wide transition-colors"
-          >
-            <span>Shop all</span>
-          </Link>
+              return (
+                <div
+                  key={slide.id}
+                  className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+                    index === activeIndex ? 'opacity-100' : 'pointer-events-none opacity-0'
+                  }`}
+                >
+                  {hasDistinctMobileImage ? (
+                    <>
+                      <Image
+                        src={slide.imageUrl}
+                        alt={slide.title}
+                        fill
+                        priority={isFirst}
+                        fetchPriority={isFirst ? 'high' : 'low'}
+                        loading={isFirst ? undefined : 'lazy'}
+                        className="hidden object-cover object-center md:block"
+                        sizes="(min-width: 1024px) 50vw, 1px"
+                      />
+                      <Image
+                        src={slide.mobileImageUrl}
+                        alt={slide.title}
+                        fill
+                        priority={isFirst}
+                        fetchPriority={isFirst ? 'high' : 'low'}
+                        loading={isFirst ? undefined : 'lazy'}
+                        className="object-cover object-center md:hidden"
+                        sizes="(max-width: 1023px) 100vw, 1px"
+                      />
+                    </>
+                  ) : (
+                    <Image
+                      src={slide.imageUrl}
+                      alt={slide.title}
+                      fill
+                      priority={isFirst}
+                      fetchPriority={isFirst ? 'high' : 'low'}
+                      loading={isFirst ? undefined : 'lazy'}
+                      className="object-cover object-center"
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                    />
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
-
-      {slides.length > 1 ? (
-        <>
-          <div className="absolute right-6 bottom-8 z-20 hidden md:flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setActiveIndex((current) => (current - 1 + slides.length) % slides.length)}
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#121212] transition-colors hover:bg-white"
-              aria-label="Previous slide"
-            >
-              <ChevronLeft className="h-4 w-4" strokeWidth={1.5} />
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveIndex((current) => (current + 1) % slides.length)}
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#121212] transition-colors hover:bg-white"
-              aria-label="Next slide"
-            >
-              <ChevronRight className="h-4 w-4" strokeWidth={1.5} />
-            </button>
-          </div>
-
-          <div className="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-20 flex gap-1.5 sm:hidden">
-            {slides.map((slide, index) => (
-              <button
-                key={slide.id}
-                type="button"
-                onClick={() => setActiveIndex(index)}
-                aria-label={`Go to slide ${index + 1}`}
-                className={`h-1.5 rounded-full transition-all ${
-                  index === activeIndex ? 'w-6 bg-white' : 'w-1.5 bg-white/50'
-                }`}
-              />
-            ))}
-          </div>
-        </>
-      ) : null}
     </section>
   );
 }

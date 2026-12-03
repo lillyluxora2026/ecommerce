@@ -16,7 +16,7 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Lily Luxora on WhatsApp"
-      className={`fixed right-4 z-40 flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_6px_20px_rgba(37,211,102,0.38)] transition-transform duration-200 hover:scale-105 hover:bg-[#20BD5A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121212] sm:right-6 sm:bottom-6 ${
+      className={`fixed right-4 z-40 flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] text-white ring-2 ring-[#F9F7F0] shadow-[0_6px_20px_rgba(37,211,102,0.38)] transition-transform duration-200 hover:scale-105 hover:bg-[#20BD5A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#863D46] sm:right-6 sm:bottom-6 ${
         hasMobileStickyBar ? 'bottom-22 md:bottom-6' : 'bottom-5'
       }`}
     >

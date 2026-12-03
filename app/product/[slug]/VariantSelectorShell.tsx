@@ -7,7 +7,6 @@ import { ChevronRight, Share2, Star, Truck, Droplets, Shield, Gem, Sparkles } fr
 import { Product } from "@/lib/api/home";
 import { ProductActions } from "@/components/product/ProductActions";
 import { NoticeBanner } from "@/components/ui/NoticeBanner";
-import { formatRsINR } from "@/components/product/ProductCard";
 
 type OptionSchema = { name: string; values: string[] };
 type OptionValueState = {
@@ -126,7 +125,7 @@ export default function VariantSelectorShell({
     if (isSharing) return;
 
     const shareUrl = window.location.href;
-    const shareText = [product.brand, selectedVariantLabel, `Rs. ${price.toFixed(0)}`]
+    const shareText = [product.brand, selectedVariantLabel, `₹${price.toFixed(0)}`]
       .filter(Boolean)
       .join(" • ");
 
@@ -173,31 +172,31 @@ export default function VariantSelectorShell({
   }
 
   return (
-    <main className="w-full bg-white text-[#121212] min-h-screen">
-      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-10 py-6 sm:py-10">
+    <main className="w-full bg-[#F9F7F0] text-[#271D1E] min-h-screen">
+      <div className="max-w-7xl mx-auto px-4 md:px-12 py-10 md:py-16">
         <style>{`
           @keyframes fadeImage {
-            from { opacity: 0; }
-            to { opacity: 1; }
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
           }
           .animate-fade-image {
-            animation: fadeImage 0.25s ease-out forwards;
+            animation: fadeImage 0.35s ease-out forwards;
           }
         `}</style>
 
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-1.5 text-xs text-[#555555] mb-6 font-sans">
-          <Link href="/" className="hover:text-[#121212] transition-colors">Home</Link>
-          <ChevronRight className="w-3 h-3 text-[#737373]" />
-          <Link href="/products" className="hover:text-[#121212] transition-colors">Shop</Link>
-          <ChevronRight className="w-3 h-3 text-[#737373]" />
-          <span className="text-[#121212] truncate">{product.name}</span>
+        <nav className="flex items-center gap-2 text-xs text-[#5D4A4B] mb-8 font-sans">
+          <Link href="/" className="hover:text-[#863D46] transition-colors">Home</Link>
+          <ChevronRight className="w-3 h-3 text-[#B99A64]" />
+          <Link href="/products" className="hover:text-[#863D46] transition-colors">Jewellery</Link>
+          <ChevronRight className="w-3 h-3 text-[#B99A64]" />
+          <span className="text-[#271D1E] font-medium truncate">{product.name}</span>
         </nav>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-14">
-          {/* Left: Clean Square Gallery */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16">
+          {/* Left: Crisp 1:1 Square Product Gallery */}
           <div className="space-y-3">
-            <div className="relative aspect-square w-full bg-[#F6F6F6] overflow-hidden">
+            <div className="relative aspect-square w-full bg-[#E8D7CC]/40 border border-[#B99A64]/45 overflow-hidden shadow-sm">
               <Image
                 key={activeImage}
                 src={activeImage}
@@ -208,9 +207,14 @@ export default function VariantSelectorShell({
                 priority
                 fetchPriority="high"
               />
+              {discount > 0 && !isSoldOut && (
+                <span className="absolute top-4 left-4 bg-[#863D46] text-[#F9F7F0] text-[10px] font-sans font-semibold uppercase tracking-[0.14em] px-3 py-1 rounded-full shadow-sm z-10">
+                  {discount}% OFF
+                </span>
+              )}
               {isSoldOut && (
-                <span className="absolute bottom-3 left-3 bg-[#121212] text-white text-[11px] font-sans font-medium px-3 py-1 rounded-full z-10">
-                  Sold out
+                <span className="absolute top-4 left-4 bg-[#271D1E] text-[#F9F7F0] text-[10px] font-sans font-semibold uppercase tracking-[0.14em] px-3 py-1 rounded-full shadow-sm z-10">
+                  SOLD OUT
                 </span>
               )}
             </div>
@@ -225,8 +229,10 @@ export default function VariantSelectorShell({
                       key={`${img}-${i}`}
                       type="button"
                       onClick={() => setActiveImageIndex(i)}
-                      className={`relative aspect-square overflow-hidden bg-[#F6F6F6] transition-colors ${
-                        isActive ? "ring-2 ring-[#121212]" : "opacity-80 hover:opacity-100"
+                      className={`relative aspect-square overflow-hidden bg-white transition-all ${
+                        isActive
+                          ? "border-2 border-[#863D46] shadow-sm"
+                          : "border border-[#B99A64]/40 hover:border-[#863D46]/70"
                       }`}
                       aria-label={`View image ${i + 1} of ${images.length}`}
                     >
@@ -235,7 +241,7 @@ export default function VariantSelectorShell({
                         alt={`${product.name} view ${i + 1}`}
                         fill
                         className="object-cover"
-                        sizes="120px"
+                        sizes="100px"
                       />
                     </button>
                   );
@@ -244,63 +250,63 @@ export default function VariantSelectorShell({
             )}
           </div>
 
-          {/* Right: Minimal Product Details */}
+          {/* Right: Regal Product Details */}
           <div className="flex flex-col">
-            <span className="text-[#555555] text-[11px] font-sans uppercase tracking-[0.16em] mb-1.5">
-              {product.brand || 'Lily Luxora'}
+            <span className="text-[#863D46] text-xs font-sans uppercase tracking-[0.2em] font-semibold mb-1.5">
+              {product.brand || 'Lily Luxora Demi-Fine'}
             </span>
 
-            <h1 className="text-2xl sm:text-3xl font-sans font-normal tracking-tight text-[#121212] leading-snug mb-2.5">
+            <h1 className="text-2xl md:text-4xl font-heading font-normal tracking-tight text-[#271D1E] leading-tight mb-3">
               {product.name}
             </h1>
 
             {(product.rating ?? 0) > 0 && (
-              <div className="flex items-center gap-2 mb-3.5">
-                <div className="flex items-center text-[#121212]">
+              <div className="flex items-center gap-2 mb-4">
+                <div className="flex items-center text-[#B99A64]">
                   {Array(5)
                     .fill(0)
                     .map((_, i) => (
                       <Star
                         key={i}
-                        className={`w-3.5 h-3.5 ${i < Math.round(product.rating!) ? "fill-current" : "text-[#D4D4D4]"}`}
+                        className={`w-4 h-4 ${i < Math.round(product.rating!) ? "fill-current" : "text-[#E8D7CC]"}`}
                       />
                     ))}
                 </div>
-                <span className="text-[#555555] font-sans text-xs">
-                  {product.rating} ({product.review_count || 1} reviews)
+                <span className="text-[#5D4A4B] font-sans text-xs">
+                  {product.rating} ({product.review_count || 1} verified customer reviews)
                 </span>
               </div>
             )}
 
             {/* Price */}
-            <div className="flex flex-wrap items-baseline gap-3 mb-5 pb-5 border-b border-[#EBEBEB]">
-              <span className="font-sans text-lg sm:text-xl font-normal text-[#121212] tabular-nums">
-                {formatRsINR(price)}
+            <div className="flex items-baseline gap-3 mb-5 pb-5 border-b border-[#B99A64]/40">
+              <span className="font-sans text-3xl font-bold text-[#271D1E] tabular-nums">
+                ₹{price.toLocaleString('en-IN')}
               </span>
               {compareAt != null && compareAt > price && (
-                <span className="font-sans text-sm text-[#737373] line-through tabular-nums">
-                  Rs. {compareAt.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} INR
+                <span className="font-sans text-base text-[#7D686A] line-through tabular-nums">
+                  ₹{compareAt.toLocaleString('en-IN')}
                 </span>
               )}
               {discount > 0 && (
-                <span className="font-sans text-white text-[11px] font-medium bg-[#121212] px-2.5 py-0.5 rounded-full">
-                  Save {discount}%
+                <span className="font-sans text-[#561E26] text-xs font-semibold uppercase tracking-wider bg-[#E8D7CC] px-2.5 py-0.5 rounded">
+                  Save ₹{(compareAt! - price).toLocaleString('en-IN')}
                 </span>
               )}
             </div>
 
-            {/* Shipping & Share Row */}
+            {/* Benefits Pills */}
             <div className="flex flex-wrap items-center gap-2.5 mb-6">
-              <span className="inline-flex items-center gap-1.5 border border-[#E5E5E5] bg-[#F8F8F8] px-3 py-1.5 text-[11px] font-sans text-[#121212]">
-                <Truck className="h-3.5 w-3.5 text-[#121212]" strokeWidth={1.5} />
-                Free shipping above Rs. 999
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#B99A64]/45 bg-[#E8D7CC]/70 px-3 py-1 text-[11px] font-sans font-medium text-[#271D1E]">
+                <Truck className="h-3.5 w-3.5 text-[#863D46]" />
+                Free Shipping Above ₹999
               </span>
               <button
                 type="button"
                 onClick={handleShare}
-                className="inline-flex items-center gap-1.5 border border-[#E5E5E5] bg-white px-3 py-1.5 text-[11px] font-sans text-[#121212] transition-colors hover:border-[#121212]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#B99A64]/45 bg-white px-3 py-1 text-[11px] font-sans font-semibold text-[#5D4A4B] transition-colors hover:border-[#863D46] hover:text-[#863D46]"
               >
-                <Share2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+                <Share2 className="h-3.5 w-3.5" />
                 Share
               </button>
             </div>
@@ -320,8 +326,10 @@ export default function VariantSelectorShell({
               <div className="space-y-4 mb-6">
                 {optionSchema.map((opt) => (
                   <div key={opt.name} className="flex flex-col gap-2">
-                    <label className="text-xs font-medium text-[#121212] font-sans">{opt.name}</label>
-                    <div className="flex flex-wrap gap-2">
+                    <label className="text-xs font-semibold uppercase tracking-[0.18em] text-[#5D4A4B] font-sans">
+                      {opt.name}
+                    </label>
+                    <div className="flex flex-wrap gap-2.5">
                       {opt.values.map((val) => {
                         const active = selected[opt.name] === val;
                         const optionState = getOptionValueState(product.variants, selected, opt.name, val);
@@ -333,21 +341,28 @@ export default function VariantSelectorShell({
                               disabled={optionState.disabled}
                               aria-label={optionState.reason ? `${val} - ${optionState.reason}` : val}
                               onClick={() => setSelected((prev) => ({ ...prev, [opt.name]: val }))}
-                              className={`px-3.5 py-2 border text-xs sm:text-sm font-sans transition-colors ${
+                              className={`px-3.5 py-2 border text-sm font-sans font-semibold rounded-xl transition-all duration-200 ${
                                 optionState.disabled
-                                  ? "border-[#EBEBEB] bg-[#F8F8F8] text-[#999999] cursor-not-allowed line-through"
+                                  ? "border-[#E8D7CC] bg-[#E8D7CC]/40 text-[#7D686A] cursor-not-allowed opacity-60"
                                   : active
-                                    ? "border-[#121212] text-white bg-[#121212]"
-                                    : "border-[#D4D4D4] bg-white text-[#121212] hover:border-[#121212]"
+                                    ? "border-[#863D46] text-[#271D1E] bg-white ring-1 ring-[#863D46] shadow-xs"
+                                    : "border-[#B99A64]/50 bg-white/85 text-[#5D4A4B] hover:border-[#863D46] hover:text-[#271D1E]"
                               }`}
                             >
-                              <span className="flex items-center gap-2.5">
+                              <span className="flex items-center gap-3">
                                 {optionImage && (
-                                  <span className="relative w-6 h-6 overflow-hidden flex-shrink-0 border border-black/10">
-                                    <Image src={optionImage} alt={val} fill className="object-cover" sizes="24px" />
+                                  <span className="relative w-8 h-8 overflow-hidden flex-shrink-0 border border-[#B99A64]/40">
+                                    <Image src={optionImage} alt={val} fill className="object-cover" sizes="32px" />
                                   </span>
                                 )}
-                                <span>{val}</span>
+                                <span className="flex flex-col items-start gap-1">
+                                  <span>{val}</span>
+                                  {optionState.badge && (
+                                    <span className="rounded-full px-2 py-0.5 text-[10px] uppercase tracking-widest bg-[#E8D7CC] text-[#7D686A]">
+                                      {optionState.badge}
+                                    </span>
+                                  )}
+                                </span>
                               </span>
                             </button>
                           </span>
@@ -361,10 +376,10 @@ export default function VariantSelectorShell({
 
             {/* Stock & Actions */}
             <div className="mb-6">
-              <div className="flex items-center gap-2 text-xs font-sans text-[#555555] mb-5">
+              <div className="flex items-center gap-2 text-sm text-[#5D4A4B] font-sans mb-6">
                 <div
                   className={`w-2 h-2 rounded-full ${
-                    isUnavailable ? "bg-[#737373]" : isSoldOut ? "bg-red-600" : isPreorder ? "bg-amber-600" : "bg-emerald-600"
+                    isUnavailable ? "bg-[#7D686A]" : isSoldOut ? "bg-[#863D46]" : isPreorder ? "bg-[#B99A64]" : "bg-[#2C6E49]"
                   }`}
                 />
                 {isUnavailable
@@ -374,8 +389,8 @@ export default function VariantSelectorShell({
                     : isPreorder
                       ? "Available for Preorder — Ships in 3 weeks"
                       : currentStock <= 5
-                        ? `Only ${currentStock} left in stock`
-                        : "In Stock · Ready to ship"}
+                        ? `Only ${currentStock} left in stock!`
+                        : "In Stock"}
               </div>
 
               <ProductActions
@@ -392,50 +407,50 @@ export default function VariantSelectorShell({
               />
             </div>
 
-            {/* Minimalist Trust Badges */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8 py-4 border-y border-[#EBEBEB] bg-[#FAFAFA] px-3">
-              <div className="flex flex-col items-center gap-1 text-center">
-                <Droplets className="w-4 h-4 text-[#121212]" strokeWidth={1.4} />
-                <span className="text-[11px] font-sans font-medium text-[#121212]">Waterproof</span>
-                <span className="text-[10px] text-[#555555]">Wear every day</span>
+            {/* Brand Benefits Trust Badges */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8 py-5 border-y border-[#B99A64]/40 bg-[#E8D7CC]/55 rounded-xl px-4">
+              <div className="flex flex-col items-center gap-1.5 text-center">
+                <Droplets className="w-5 h-5 text-[#863D46] stroke-[1.6]" />
+                <span className="text-[11px] font-sans font-semibold text-[#271D1E]">Waterproof</span>
+                <span className="text-[10px] text-[#5D4A4B]">Wear every day</span>
               </div>
-              <div className="flex flex-col items-center gap-1 text-center">
-                <Shield className="w-4 h-4 text-[#121212]" strokeWidth={1.4} />
-                <span className="text-[11px] font-sans font-medium text-[#121212]">Anti-Tarnish</span>
-                <span className="text-[10px] text-[#555555]">Lasting shine</span>
+              <div className="flex flex-col items-center gap-1.5 text-center">
+                <Shield className="w-5 h-5 text-[#863D46] stroke-[1.6]" />
+                <span className="text-[11px] font-sans font-semibold text-[#271D1E]">Anti-Tarnish</span>
+                <span className="text-[10px] text-[#5D4A4B]">Long-lasting shine</span>
               </div>
-              <div className="flex flex-col items-center gap-1 text-center">
-                <Sparkles className="w-4 h-4 text-[#121212]" strokeWidth={1.4} />
-                <span className="text-[11px] font-sans font-medium text-[#121212]">18K PVD Gold</span>
-                <span className="text-[10px] text-[#555555]">Durable finish</span>
+              <div className="flex flex-col items-center gap-1.5 text-center">
+                <Sparkles className="w-5 h-5 text-[#863D46] stroke-[1.6]" />
+                <span className="text-[11px] font-sans font-semibold text-[#271D1E]">18K PVD Gold</span>
+                <span className="text-[10px] text-[#5D4A4B]">Durable finish</span>
               </div>
-              <div className="flex flex-col items-center gap-1 text-center">
-                <Gem className="w-4 h-4 text-[#121212]" strokeWidth={1.4} />
-                <span className="text-[11px] font-sans font-medium text-[#121212]">Hypoallergenic</span>
-                <span className="text-[10px] text-[#555555]">Skin-friendly</span>
+              <div className="flex flex-col items-center gap-1.5 text-center">
+                <Gem className="w-5 h-5 text-[#863D46] stroke-[1.6]" />
+                <span className="text-[11px] font-sans font-semibold text-[#271D1E]">Hypoallergenic</span>
+                <span className="text-[10px] text-[#5D4A4B]">Skin-friendly</span>
               </div>
             </div>
 
-            {/* Details */}
+            {/* Product Details */}
             <div className="space-y-4 text-sm font-sans">
-              <div className="pb-4 border-b border-[#EBEBEB]">
-                <h3 className="text-xs font-medium uppercase tracking-[0.12em] mb-2 text-[#121212]">Description</h3>
-                <p className="text-[#555555] leading-relaxed text-xs sm:text-sm">
-                  {product.description || "Handcrafted in 18K PVD gold-plated stainless steel. Waterproof, sweat-proof, and anti-tarnish for everyday wear."}
+              <div className="pb-4 border-b border-[#B99A64]/35">
+                <h3 className="font-heading tracking-[0.06em] text-sm uppercase mb-2 text-[#271D1E]">About This Piece</h3>
+                <p className="text-[#5D4A4B] leading-relaxed text-xs sm:text-sm">
+                  {product.description || "Handcrafted with precision in 18K PVD gold-plated stainless steel. Designed to be completely waterproof, sweat-proof, and tarnish-resistant for effortless everyday wear."}
                 </p>
               </div>
 
-              <div className="pb-4 border-b border-[#EBEBEB]">
-                <h3 className="text-xs font-medium uppercase tracking-[0.12em] mb-2 text-[#121212]">Materials</h3>
-                <p className="text-[#555555] text-xs sm:text-sm leading-relaxed">
-                  {product.material || "18K PVD Gold Plating over Surgical-Grade 316L Stainless Steel. Nickel-free and lead-free."}
+              <div className="pb-4 border-b border-[#B99A64]/35">
+                <h3 className="font-heading tracking-[0.06em] text-sm uppercase mb-2 text-[#271D1E]">Material &amp; Craftsmanship</h3>
+                <p className="text-[#5D4A4B] text-xs sm:text-sm leading-relaxed">
+                  {product.material || "18K PVD Gold Plating over Premium Surgical-Grade 316L Stainless Steel. 100% Nickel-free and Lead-free."}
                 </p>
               </div>
 
-              <div className="pb-4 border-b border-[#EBEBEB]">
-                <h3 className="text-xs font-medium uppercase tracking-[0.12em] mb-2 text-[#121212]">Jewellery Care</h3>
-                <p className="text-[#555555] text-xs sm:text-sm leading-relaxed">
-                  {product.care_instructions || "Safe in water, showers, and perfume. Rinse with clean water after swimming and pat dry with a soft cloth."}
+              <div className="pb-4 border-b border-[#B99A64]/35">
+                <h3 className="font-heading tracking-[0.06em] text-sm uppercase mb-2 text-[#271D1E]">Jewellery Care</h3>
+                <p className="text-[#5D4A4B] text-xs sm:text-sm leading-relaxed">
+                  {product.care_instructions || "Our 18K PVD pieces are safe in water, showers, and perfume. Simply rinse with clean water after swimming and pat dry with a soft cloth to maintain maximum brilliance."}
                 </p>
               </div>
             </div>

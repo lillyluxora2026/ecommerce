@@ -8,19 +8,19 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="w-full bg-white text-[#121212] min-h-screen">
+    <main className="w-full bg-[#F9F7F0] text-[#271D1E] min-h-screen">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 py-12 md:py-16">
-        <div className="border-b border-[#EBEBEB] pb-6 mb-8">
-          <span className="text-[11px] font-sans font-medium uppercase tracking-[0.16em] text-[#555555] block mb-2">
+        <div className="border-b border-[#B99A64]/45 pb-6 mb-8">
+          <span className="text-[11px] font-sans font-semibold uppercase tracking-[0.22em] text-[#863D46] block mb-2">
             Lily Luxora Policies
           </span>
-          <h1 className="text-3xl md:text-4xl font-sans font-normal tracking-tight text-[#121212]">
+          <h1 className="text-3xl md:text-4xl font-heading tracking-tight text-[#271D1E]">
             Privacy Policy
           </h1>
         </div>
 
-        <div className="space-y-6 font-sans text-sm sm:text-base text-[#555555] leading-relaxed">
-          <section className="bg-[#FAFAFA] border border-[#EBEBEB] p-6 sm:p-8 space-y-3">
+        <div className="space-y-6 font-sans text-sm sm:text-base text-[#5D4A4B] leading-relaxed">
+          <section className="rounded-xl bg-[#E8D7CC]/55 border border-[#B99A64]/45 p-6 sm:p-8 space-y-3">
             <p>
               This Privacy Policy explains how Lily Luxora collects, uses, stores, and protects your personal information when you visit our storefront, browse our collections, or complete a purchase.
             </p>
@@ -29,15 +29,15 @@ export default function PrivacyPolicyPage() {
             </p>
           </section>
 
-          <section className="bg-white border border-[#EBEBEB] p-6 sm:p-8 space-y-3">
-            <h2 className="text-lg font-sans font-medium text-[#121212]">User Acceptance</h2>
+          <section className="rounded-xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-3 shadow-sm">
+            <h2 className="text-xl font-heading text-[#271D1E]">User Acceptance</h2>
             <p>
               By accessing or using the Lily Luxora storefront, you consent to the collection and processing of your information in accordance with this Privacy Policy and applicable Indian data protection laws, including the Information Technology Act, 2000.
             </p>
           </section>
 
-          <section className="bg-white border border-[#EBEBEB] p-6 sm:p-8 space-y-3">
-            <h2 className="text-lg font-sans font-medium text-[#121212]">Information We Collect</h2>
+          <section className="rounded-xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-3 shadow-sm">
+            <h2 className="text-xl font-heading text-[#271D1E]">Information We Collect</h2>
             <ol className="list-decimal pl-5 space-y-2.5">
               <li>
                 Personal contact details you provide such as your name, email address, phone number, and shipping address to process orders and manage your jewellery account.
@@ -48,8 +48,8 @@ export default function PrivacyPolicyPage() {
             </ol>
           </section>
 
-          <section className="bg-white border border-[#EBEBEB] p-6 sm:p-8 space-y-3">
-            <h2 className="text-lg font-sans font-medium text-[#121212]">How We Use Your Information</h2>
+          <section className="rounded-xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-3 shadow-sm">
+            <h2 className="text-xl font-heading text-[#271D1E]">How We Use Your Information</h2>
             <ul className="list-disc pl-5 space-y-2">
               <li>To fulfil, pack, and deliver your demi-fine jewellery orders across India.</li>
               <li>To send order status updates, tracking links, and customer concierge responses.</li>
@@ -58,8 +58,8 @@ export default function PrivacyPolicyPage() {
             </ul>
           </section>
 
-          <section className="bg-white border border-[#EBEBEB] p-6 sm:p-8 space-y-3">
-            <h2 className="text-lg font-sans font-medium text-[#121212]">Cookies &amp; Analytics</h2>
+          <section className="rounded-xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-3 shadow-sm">
+            <h2 className="text-xl font-heading text-[#271D1E]">Cookies &amp; Analytics</h2>
             <ul className="list-disc pl-5 space-y-2">
               <li>Essential browser storage is used strictly to preserve your shopping bag and wishlist experience.</li>
               <li>Optional analytics tracking runs only when explicitly permitted through our preferences banner.</li>

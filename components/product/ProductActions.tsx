@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { Heart, Minus, Plus } from 'lucide-react';
-import { usePathname, useRouter } from 'next/navigation';
 import { AddToCartButton } from './AddToCartButton';
 import { Product } from '@/lib/api/home';
 import { NoticeBanner } from '@/components/ui/NoticeBanner';
@@ -23,8 +22,6 @@ interface ProductActionsProps {
 }
 
 export function ProductActions({ product, isStickyMobile, selectedVariant }: ProductActionsProps) {
-  const router = useRouter();
-  const pathname = usePathname();
   const { user, setAuthModalOpen } = useUserStore();
   const effectivePrice = selectedVariant?.price ?? product.price;
   const effectiveStock = selectedVariant?.stock ?? product.stock;
@@ -125,37 +122,37 @@ export function ProductActions({ product, isStickyMobile, selectedVariant }: Pro
 
         {isPreorder ? (
           <NoticeBanner tone="info">
-            <span className="font-medium text-[#121212]">This piece is available on preorder.</span>{' '}
+            <span className="font-medium text-[#271D1E]">This piece is available on preorder.</span>{' '}
             Reserve it now and we will contact you when it is ready to ship.
           </NoticeBanner>
         ) : null}
 
-        <div className="flex items-center justify-between border border-[#E5E5E5] bg-white px-4 py-2.5 font-sans">
+        <div className="flex items-center justify-between rounded-xl border border-[#B99A64]/45 bg-white px-4 py-3 font-sans">
           <div>
-            <div className="text-[11px] uppercase tracking-[0.14em] text-[#555555]">Quantity</div>
-            <div className="mt-0.5 text-xs text-[#555555]">
+            <div className="text-[11px] uppercase tracking-[0.2em] text-[#5D4A4B]">Quantity</div>
+            <div className="mt-1 text-xs sm:text-sm text-[#5D4A4B]">
               {effectiveStock > 0 ? `${effectiveStock} available` : allowPreorder ? 'Available on preorder' : 'Currently unavailable'}
             </div>
           </div>
-          <div className="inline-flex items-center border border-[#D4D4D4] bg-white">
+          <div className="inline-flex items-center rounded-full border border-[#B99A64]/50 bg-[#F9F7F0]">
             <button
               type="button"
               onClick={decrementQuantity}
               disabled={quantity <= 1}
-              className="p-2.5 text-[#121212] transition-colors hover:bg-[#F5F5F5] disabled:cursor-not-allowed disabled:opacity-35"
+              className="p-3 text-[#5D4A4B] transition-colors hover:text-[#863D46] disabled:cursor-not-allowed disabled:opacity-40"
               aria-label="Decrease quantity"
             >
-              <Minus className="h-3.5 w-3.5" />
+              <Minus className="h-4 w-4" />
             </button>
-            <span className="min-w-9 text-center text-sm font-normal text-[#121212] tabular-nums">{quantity}</span>
+            <span className="min-w-10 text-center text-sm font-semibold text-[#271D1E] tabular-nums">{quantity}</span>
             <button
               type="button"
               onClick={incrementQuantity}
               disabled={quantity >= maxSelectableQuantity}
-              className="p-2.5 text-[#121212] transition-colors hover:bg-[#F5F5F5] disabled:cursor-not-allowed disabled:opacity-35"
+              className="p-3 text-[#5D4A4B] transition-colors hover:text-[#863D46] disabled:cursor-not-allowed disabled:opacity-40"
               aria-label="Increase quantity"
             >
-              <Plus className="h-3.5 w-3.5" />
+              <Plus className="h-4 w-4" />
             </button>
           </div>
         </div>
@@ -175,20 +172,20 @@ export function ProductActions({ product, isStickyMobile, selectedVariant }: Pro
           type="button"
           onClick={handleWishlist}
           disabled={wishlistLoading}
-          className={`w-full py-3.5 border text-xs sm:text-[13px] font-sans font-medium tracking-wide transition-colors ${isWishlisted ? 'border-[#121212] text-[#121212] bg-[#F5F5F5]' : 'border-[#D4D4D4] bg-white text-[#121212] hover:border-[#121212]'} disabled:opacity-60`}
+          className={`w-full rounded-full py-3.5 border text-xs font-sans font-semibold tracking-[0.16em] uppercase transition-colors ${isWishlisted ? 'border-[#863D46] text-[#863D46] bg-[#E8D7CC]/60' : 'border-[#B99A64] bg-white text-[#271D1E] hover:bg-[#E8D7CC]/50'} disabled:opacity-60`}
         >
           <span className="inline-flex items-center gap-2">
-            <Heart className={`h-4 w-4 ${isWishlisted ? 'fill-current' : ''}`} strokeWidth={1.5} />
-            {wishlistLoading ? 'Saving...' : isWishlisted ? 'Saved to wishlist' : 'Add to wishlist'}
+            <Heart className={`h-4 w-4 ${isWishlisted ? 'fill-current' : ''}`} />
+            {wishlistLoading ? 'Saving...' : isWishlisted ? 'Saved to Wishlist' : 'Add to Wishlist'}
           </span>
         </button>
       </div>
 
       {isStickyMobile && (
-        <div className="fixed bottom-0 left-0 right-0 p-3.5 bg-white/95 backdrop-blur-md border-t border-[#EBEBEB] z-[90] flex items-center gap-3 md:hidden animate-in slide-in-from-bottom-full duration-300">
+        <div className="fixed bottom-0 left-0 right-0 p-4 bg-[#F9F7F0]/95 backdrop-blur-md border-t border-[#B99A64]/45 z-[90] flex items-center gap-4 md:hidden animate-in slide-in-from-bottom-full duration-300">
           <div className="flex-1 min-w-0">
-            <span className="block text-[11px] font-sans text-[#555555] truncate">{product.name}</span>
-            <span className="block font-sans text-sm font-medium text-[#121212] tabular-nums">Rs. {effectivePrice.toLocaleString('en-IN')} × {quantity}</span>
+            <span className="block text-[11px] font-sans text-[#5D4A4B] truncate">{product.name}</span>
+            <span className="block font-sans font-semibold text-[#271D1E] tabular-nums">₹{effectivePrice.toLocaleString('en-IN')} × {quantity}</span>
           </div>
           <div className="flex-1">
              <AddToCartButton

@@ -46,31 +46,31 @@ function FilterModalContent({
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex justify-end bg-black/40 backdrop-blur-[2px] animate-in fade-in">
-      <div className="w-full max-w-sm h-full bg-white border-l border-[#EBEBEB] flex flex-col animate-in slide-in-from-right duration-300 shadow-2xl">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#EBEBEB]">
-          <h2 className="text-base font-sans font-medium text-[#121212]">Filter and sort</h2>
+    <div className="fixed inset-0 z-[100] flex justify-end bg-[#271D1E]/55 backdrop-blur-sm animate-in fade-in">
+      <div className="w-full max-w-sm h-full bg-[#F9F7F0] border-l border-[#B99A64]/45 flex flex-col animate-in slide-in-from-right duration-300 shadow-2xl">
+        <div className="flex items-center justify-between p-6 border-b border-[#B99A64]/35 bg-[#E8D7CC]/55">
+          <h2 className="text-2xl font-heading font-normal text-[#271D1E]">Refine Collection</h2>
           <button
             type="button"
             aria-label="Close filters"
             onClick={onClose}
-            className="p-2 text-[#121212] hover:bg-[#F5F5F5] transition-colors"
+            className="p-2 rounded-full text-[#5D4A4B] hover:text-[#863D46] hover:bg-[#E8D7CC]/70 transition-colors"
           >
-            <X className="w-5 h-5" strokeWidth={1.5} />
+            <X className="w-5 h-5" />
           </button>
         </div>
 
         <div className="flex-1 overflow-y-auto p-6 space-y-7 text-sm font-sans">
-          {/* Sort Selector */}
+          {/* Sort */}
           <div className="space-y-3">
-            <label htmlFor="modal-sort" className="block text-xs font-medium uppercase tracking-[0.12em] text-[#555555]">
-              Sort by
+            <label htmlFor="modal-sort" className="block text-xs font-semibold tracking-[0.18em] uppercase text-[#561E26]">
+              Sort By
             </label>
             <select
               id="modal-sort"
               value={sort}
               onChange={(e) => setSort(e.target.value)}
-              className="w-full bg-white border border-[#D4D4D4] px-3.5 py-2.5 outline-none focus:border-[#121212] text-xs font-normal text-[#121212]"
+              className="w-full bg-white border border-[#B99A64]/60 rounded-xl px-4 py-3 outline-none focus:border-[#863D46] text-xs font-medium text-[#271D1E]"
             >
               <option value="featured">Featured</option>
               <option value="new">New Arrivals</option>
@@ -80,9 +80,9 @@ function FilterModalContent({
           </div>
 
           {categories && categories.length > 0 && (
-            <div className="space-y-3">
-              <label htmlFor="modal-category" className="block text-xs font-medium uppercase tracking-[0.12em] text-[#555555]">
-                Collection
+            <div className="space-y-4">
+              <label htmlFor="modal-category" className="block text-xs font-semibold tracking-[0.18em] uppercase text-[#561E26]">
+                Category
               </label>
               <select
                 id="modal-category"
@@ -91,9 +91,9 @@ function FilterModalContent({
                   setSelectedCategory(e.target.value);
                   setSelectedSubcategory('');
                 }}
-                className="w-full bg-white border border-[#D4D4D4] px-3.5 py-2.5 outline-none focus:border-[#121212] text-xs font-normal text-[#121212]"
+                className="w-full bg-white border border-[#B99A64]/60 rounded-xl px-4 py-3 outline-none focus:border-[#863D46] text-xs font-medium text-[#271D1E]"
               >
-                <option value="">All Collections</option>
+                <option value="">All Categories</option>
                 {categories.map((cat) => (
                   <option value={cat.id} key={cat.id}>
                     {cat.name}
@@ -102,15 +102,15 @@ function FilterModalContent({
               </select>
 
               {selectedCategory && categories.find((c) => c.id === selectedCategory)?.subcategories?.length ? (
-                <div className="pt-2 space-y-2">
-                  <label htmlFor="modal-subcategory" className="block text-xs font-medium uppercase tracking-[0.12em] text-[#555555]">
+                <div className="pt-2">
+                  <label htmlFor="modal-subcategory" className="block text-xs font-semibold tracking-[0.18em] uppercase text-[#561E26] mb-3">
                     Subcategory
                   </label>
                   <select
                     id="modal-subcategory"
                     value={selectedSubcategory}
                     onChange={(e) => setSelectedSubcategory(e.target.value)}
-                    className="w-full bg-white border border-[#D4D4D4] px-3.5 py-2.5 outline-none focus:border-[#121212] text-xs font-normal text-[#121212]"
+                    className="w-full bg-white border border-[#B99A64]/60 rounded-xl px-4 py-3 outline-none focus:border-[#863D46] text-xs font-medium text-[#271D1E]"
                   >
                     <option value="">All Subcategories</option>
                     {categories
@@ -127,16 +127,14 @@ function FilterModalContent({
           )}
 
           {/* Price Filter */}
-          <div className="space-y-3">
-            <span className="block text-xs font-medium uppercase tracking-[0.12em] text-[#555555]">
-              Price
-            </span>
-            <div className="space-y-2">
+          <div className="space-y-4">
+            <h3 className="text-xs font-semibold tracking-[0.18em] uppercase text-[#561E26]">Price Range</h3>
+            <div className="space-y-2.5">
               {[
                 { id: 'all', label: 'All Prices' },
-                { id: 'under-1799', label: 'Under Rs. 1,799' },
-                { id: '1799-2000', label: 'Rs. 1,800 – Rs. 2,000' },
-                { id: 'over-2000', label: 'Above Rs. 2,000' },
+                { id: 'under-1799', label: 'Under ₹1,799' },
+                { id: '1799-2000', label: '₹1,800 – ₹2,000' },
+                { id: 'over-2000', label: 'Above ₹2,000' },
               ].map((option) => {
                 const isSelected =
                   option.id === 'under-1799'
@@ -146,18 +144,18 @@ function FilterModalContent({
                 return (
                   <label
                     key={option.id}
-                    className={`flex items-center gap-3 cursor-pointer border px-3.5 py-2.5 transition-colors ${
+                    className={`flex items-center gap-3 cursor-pointer rounded-xl border px-4 py-3 transition-all ${
                       isSelected
-                        ? 'border-[#121212] bg-[#F8F8F8] text-[#121212] font-medium'
-                        : 'border-[#E5E5E5] bg-white text-[#555555] hover:border-[#121212]/40'
+                        ? 'border-[#863D46] bg-white text-[#271D1E] font-medium'
+                        : 'border-[#B99A64]/45 bg-white/70 text-[#5D4A4B] hover:border-[#863D46]/60'
                     }`}
                   >
                     <div
-                      className={`w-4 h-4 rounded-full border flex items-center justify-center ${
-                        isSelected ? 'border-[#121212]' : 'border-[#BDBDBD]'
+                      className={`w-4 h-4 rounded-full border flex items-center justify-center transition-colors ${
+                        isSelected ? 'border-[#863D46]' : 'border-[#B99A64]'
                       }`}
                     >
-                      {isSelected && <div className="w-2 h-2 rounded-full bg-[#121212]" />}
+                      {isSelected && <div className="w-2 h-2 rounded-full bg-[#863D46]" />}
                     </div>
                     <input
                       type="radio"
@@ -181,7 +179,7 @@ function FilterModalContent({
           </div>
         </div>
 
-        <div className="p-5 border-t border-[#EBEBEB] bg-white flex gap-3">
+        <div className="p-6 border-t border-[#B99A64]/35 bg-white flex gap-3">
           <button
             type="button"
             onClick={() => {
@@ -191,16 +189,16 @@ function FilterModalContent({
               setSort('featured');
               setMaxPrice(null);
             }}
-            className="w-1/3 py-3 text-xs font-medium tracking-wide border border-[#D4D4D4] text-[#121212] hover:border-[#121212] transition-colors"
+            className="w-1/3 rounded-full py-3.5 text-xs font-semibold tracking-[0.14em] uppercase border border-[#B99A64] text-[#5D4A4B] hover:bg-[#E8D7CC]/60 transition-colors"
           >
-            Clear all
+            Clear
           </button>
           <button
             type="button"
             onClick={handleApply}
-            className="flex-1 py-3 text-xs font-medium tracking-wide bg-[#121212] hover:bg-[#2C2C2C] text-white transition-colors"
+            className="flex-1 rounded-full py-3.5 text-xs font-semibold tracking-[0.16em] uppercase bg-[#863D46] hover:bg-[#561E26] text-[#F9F7F0] transition-colors shadow-sm"
           >
-            Apply
+            Show Results
           </button>
         </div>
       </div>

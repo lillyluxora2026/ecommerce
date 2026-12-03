@@ -265,7 +265,7 @@ export default function PaymentRequestPage() {
           contact: order.guestPhone || '',
         },
         theme: {
-          color: '#8B7768',
+          color: '#863D46',
         },
         modal: {
           ondismiss: () => {
@@ -296,17 +296,17 @@ export default function PaymentRequestPage() {
   };
 
   return (
-    <main className="w-full bg-white text-[#121212] min-h-screen">
+    <main className="w-full bg-[#F9F7F0] text-[#271D1E] min-h-screen">
       <div className="max-w-4xl mx-auto px-3.5 sm:px-6 lg:px-10 py-10 md:py-16 space-y-8">
-        <div className="border-b border-[#EBEBEB] pb-6">
-          <span className="text-[#555555] uppercase tracking-[0.16em] text-xs font-sans font-medium block mb-1">
+        <div className="border-b border-[#B99A64]/45 pb-6">
+          <span className="text-[#863D46] uppercase tracking-[0.22em] text-xs font-sans font-semibold block mb-1.5">
             Lily Luxora Concierge
           </span>
-          <h1 className="text-2xl sm:text-4xl font-sans font-normal tracking-tight text-[#121212]">
+          <h1 className="text-2xl sm:text-4xl font-heading tracking-tight text-[#271D1E]">
             {order?.orderNumber ? `Payment for Order #${order.orderNumber}` : 'Secure Payment Request'}
           </h1>
           {order && (
-            <p className="mt-2 text-xs font-sans text-[#555555]">
+            <p className="mt-2 text-xs font-sans text-[#5D4A4B]">
               Generated on {new Date(order.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
             </p>
           )}
@@ -319,22 +319,22 @@ export default function PaymentRequestPage() {
         )}
 
         {loading ? (
-          <div className="border border-[#EBEBEB] bg-white px-8 py-20 text-center text-[#555555] font-sans text-sm animate-pulse">
+          <div className="rounded-xl border border-[#B99A64]/40 bg-white px-8 py-20 text-center text-[#5D4A4B] font-sans text-sm animate-pulse">
             Loading payment request...
           </div>
         ) : !order ? (
-          <div className="border border-[#EBEBEB] bg-white px-8 py-20 text-center">
-            <h2 className="text-xl font-sans font-normal text-[#121212] mb-2">Payment request unavailable</h2>
-            <p className="text-[#555555] font-sans text-xs sm:text-sm">
+          <div className="rounded-xl border border-[#B99A64]/40 bg-white px-8 py-20 text-center shadow-sm">
+            <h2 className="text-xl font-heading text-[#271D1E] mb-2">Payment request unavailable</h2>
+            <p className="text-[#5D4A4B] font-sans text-xs sm:text-sm">
               This link is invalid or no longer active. Please contact customer concierge for assistance.
             </p>
           </div>
         ) : (
           <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
-            <div className="border border-[#EBEBEB] bg-white p-6 sm:p-8 space-y-6">
+            <div className="rounded-xl border border-[#B99A64]/45 bg-white p-6 sm:p-8 space-y-6 shadow-sm">
               <div>
-                <h2 className="text-lg font-sans font-medium text-[#121212] mb-1">Order Summary</h2>
-                <p className="text-xs font-sans text-[#555555]">
+                <h2 className="text-xl font-heading text-[#271D1E] mb-1">Order Summary</h2>
+                <p className="text-xs font-sans text-[#5D4A4B]">
                   Complete payment to confirm this piece and initiate insured dispatch.
                 </p>
               </div>
@@ -343,64 +343,64 @@ export default function PaymentRequestPage() {
                 {order.items.map((item) => (
                   <div key={item.id} className="flex items-center justify-between gap-4 text-xs sm:text-sm font-sans">
                     <div>
-                      <p className="font-medium text-[#121212]">{item.title || 'Demi-fine Piece'}</p>
-                      <p className="text-[11px] text-[#555555]">Qty {item.quantity}</p>
+                      <p className="font-medium text-[#271D1E]">{item.title || 'Demi-fine Piece'}</p>
+                      <p className="text-[11px] text-[#7D686A]">Qty {item.quantity}</p>
                     </div>
-                    <span className="font-medium text-[#121212] tabular-nums">Rs. {item.total_price.toFixed(0)}</span>
+                    <span className="font-semibold text-[#271D1E] tabular-nums">₹{item.total_price.toFixed(0)}</span>
                   </div>
                 ))}
               </div>
 
-              <div className="border-t border-[#EBEBEB] pt-4 flex items-center justify-between text-base sm:text-lg font-sans text-[#121212]">
-                <span>Total Due</span>
-                <span className="font-medium text-[#121212] tabular-nums">Rs. {order.grandTotal.toFixed(0)}</span>
+              <div className="border-t border-[#B99A64]/40 pt-4 flex items-center justify-between text-base sm:text-lg font-sans text-[#271D1E]">
+                <span className="font-heading">Total Due</span>
+                <span className="font-semibold text-[#561E26] tabular-nums">₹{order.grandTotal.toFixed(0)}</span>
               </div>
             </div>
 
             {!order.shippingAddress && (
-              <div className="border border-[#EBEBEB] bg-white p-6 sm:p-8 space-y-4 col-span-1 lg:col-span-2 order-last lg:order-none">
+              <div className="rounded-xl border border-[#B99A64]/45 bg-white p-6 sm:p-8 space-y-4 col-span-1 lg:col-span-2 order-last lg:order-none shadow-sm">
                 <div>
-                  <h2 className="text-lg font-sans font-medium text-[#121212] mb-1">Shipping Details</h2>
-                  <p className="text-xs font-sans text-[#555555]">Please provide your destination address for insured Pan-India delivery.</p>
+                  <h2 className="text-xl font-heading text-[#271D1E] mb-1">Shipping Details</h2>
+                  <p className="text-xs font-sans text-[#5D4A4B]">Please provide your destination address for insured Pan-India delivery.</p>
                 </div>
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-2 text-xs sm:text-sm font-sans pt-2">
-                  <input name="firstName" value={address.firstName} onChange={handleAddressChange} placeholder="First Name" className="col-span-1 bg-white border border-[#D4D4D4] p-3 outline-none focus:border-[#121212] transition-colors text-[#121212]" />
-                  <input name="lastName" value={address.lastName} onChange={handleAddressChange} placeholder="Last Name" className="col-span-1 bg-white border border-[#D4D4D4] p-3 outline-none focus:border-[#121212] transition-colors text-[#121212]" />
-                  <input name="addressLine" value={address.addressLine} onChange={handleAddressChange} placeholder="Street Address" className="col-span-2 bg-white border border-[#D4D4D4] p-3 outline-none focus:border-[#121212] transition-colors text-[#121212]" />
-                  <input name="apartment" value={address.apartment} onChange={handleAddressChange} placeholder="Apartment, suite, landmark (optional)" className="col-span-2 bg-white border border-[#D4D4D4] p-3 outline-none focus:border-[#121212] transition-colors text-[#121212]" />
-                  <input name="city" value={address.city} onChange={handleAddressChange} placeholder="City" className="col-span-2 md:col-span-1 bg-white border border-[#D4D4D4] p-3 outline-none focus:border-[#121212] transition-colors text-[#121212]" />
+                  <input name="firstName" value={address.firstName} onChange={handleAddressChange} placeholder="First Name" className="col-span-1 rounded-xl bg-white border border-[#B99A64]/55 p-3 outline-none focus:border-[#863D46] transition-colors text-[#271D1E] placeholder:text-[#7D686A]" />
+                  <input name="lastName" value={address.lastName} onChange={handleAddressChange} placeholder="Last Name" className="col-span-1 rounded-xl bg-white border border-[#B99A64]/55 p-3 outline-none focus:border-[#863D46] transition-colors text-[#271D1E] placeholder:text-[#7D686A]" />
+                  <input name="addressLine" value={address.addressLine} onChange={handleAddressChange} placeholder="Street Address" className="col-span-2 rounded-xl bg-white border border-[#B99A64]/55 p-3 outline-none focus:border-[#863D46] transition-colors text-[#271D1E] placeholder:text-[#7D686A]" />
+                  <input name="apartment" value={address.apartment} onChange={handleAddressChange} placeholder="Apartment, suite, landmark (optional)" className="col-span-2 rounded-xl bg-white border border-[#B99A64]/55 p-3 outline-none focus:border-[#863D46] transition-colors text-[#271D1E] placeholder:text-[#7D686A]" />
+                  <input name="city" value={address.city} onChange={handleAddressChange} placeholder="City" className="col-span-2 md:col-span-1 rounded-xl bg-white border border-[#B99A64]/55 p-3 outline-none focus:border-[#863D46] transition-colors text-[#271D1E] placeholder:text-[#7D686A]" />
                   <select
                     name="state"
                     value={address.state}
                     onChange={handleAddressChange}
-                    className="col-span-2 md:col-span-1 bg-white border border-[#D4D4D4] p-3 outline-none focus:border-[#121212] transition-colors text-[#121212]"
+                    className="col-span-2 md:col-span-1 rounded-xl bg-white border border-[#B99A64]/55 p-3 outline-none focus:border-[#863D46] transition-colors text-[#271D1E]"
                   >
-                    <option value="" className="text-[#737373]">Select State</option>
+                    <option value="" className="text-[#7D686A]">Select State</option>
                     {INDIA_STATES.map((state) => (
-                      <option key={state} value={state} className="text-[#121212]">
+                      <option key={state} value={state} className="text-[#271D1E]">
                         {state}
                       </option>
                     ))}
                   </select>
-                  <input name="pincode" value={address.pincode} onChange={handleAddressChange} placeholder="PIN Code" className="col-span-2 bg-white border border-[#D4D4D4] p-3 outline-none focus:border-[#121212] transition-colors text-[#121212]" />
+                  <input name="pincode" value={address.pincode} onChange={handleAddressChange} placeholder="PIN Code" className="col-span-2 rounded-xl bg-white border border-[#B99A64]/55 p-3 outline-none focus:border-[#863D46] transition-colors text-[#271D1E] placeholder:text-[#7D686A]" />
                 </div>
               </div>
             )}
 
-            <div className="border border-[#EBEBEB] bg-[#F8F8F8] p-6 sm:p-8 h-max space-y-5">
+            <div className="rounded-xl border border-[#B99A64]/50 bg-[#E8D7CC]/65 p-6 sm:p-8 h-max space-y-5 shadow-sm">
               <div>
-                <h2 className="text-lg font-sans font-medium text-[#121212] mb-1">Razorpay Checkout</h2>
-                <p className="text-xs font-sans text-[#555555] flex items-center gap-1.5">
-                  <Lock className="h-3.5 w-3.5 text-[#121212]" strokeWidth={1.5} />
+                <h2 className="text-xl font-heading text-[#271D1E] mb-1">Razorpay Checkout</h2>
+                <p className="text-xs font-sans text-[#5D4A4B] flex items-center gap-1.5">
+                  <Lock className="h-3.5 w-3.5 text-[#863D46]" strokeWidth={1.5} />
                   256-bit encrypted UPI &amp; Cards
                 </p>
               </div>
 
-              <div className="space-y-1.5 text-xs font-sans text-[#555555]">
-                {order.guestName && <p>Customer: <strong className="text-[#121212]">{order.guestName}</strong></p>}
+              <div className="space-y-1.5 text-xs font-sans text-[#5D4A4B]">
+                {order.guestName && <p>Customer: <strong className="text-[#271D1E]">{order.guestName}</strong></p>}
                 {order.guestEmail && <p>Email: {order.guestEmail}</p>}
                 {order.guestPhone && <p>Phone: {order.guestPhone}</p>}
-                <p>Status: <span className="uppercase font-medium text-[#121212]">{order.financialStatus || 'pending'}</span></p>
+                <p>Status: <span className="uppercase font-semibold text-[#561E26]">{order.financialStatus || 'pending'}</span></p>
               </div>
 
               <button
@@ -408,9 +408,9 @@ export default function PaymentRequestPage() {
                 onClick={handlePayNow}
                 disabled={submitting || order.financialStatus === 'paid' || !isAddressValid}
                 title={!isAddressValid ? "Please fill out your shipping address" : undefined}
-                className="w-full bg-[#121212] hover:bg-[#2C2C2C] text-white py-3.5 px-6 font-sans text-xs sm:text-[13px] font-medium tracking-wide transition-colors disabled:opacity-50"
+                className="w-full rounded-full bg-[#863D46] hover:bg-[#561E26] text-[#F9F7F0] py-3.5 px-6 font-sans text-xs sm:text-[13px] font-semibold uppercase tracking-[0.16em] transition-colors disabled:opacity-50 shadow-sm"
               >
-                {order.financialStatus === 'paid' ? 'Already Paid' : submitting ? 'Opening Payment...' : 'Complete payment now'}
+                {order.financialStatus === 'paid' ? 'Already Paid' : submitting ? 'Opening Payment...' : 'Complete Payment Now'}
               </button>
             </div>
           </div>

@@ -10,9 +10,9 @@ import type { User } from '@supabase/supabase-js';
 
 function AuthPageFallback() {
   return (
-    <main className="w-full bg-white text-[#121212] min-h-screen flex flex-col justify-center items-center py-24 px-4">
-      <div className="max-w-md w-full bg-white p-8 border border-[#EBEBEB] text-center">
-        <p className="text-sm font-sans text-[#555555] animate-pulse">Loading sign in...</p>
+    <main className="w-full bg-[#F9F7F0] text-[#271D1E] min-h-screen flex flex-col justify-center items-center py-24 px-4">
+      <div className="max-w-md w-full rounded-xl bg-white p-8 border border-[#B99A64]/45 text-center shadow-sm">
+        <p className="text-sm font-sans text-[#5D4A4B] animate-pulse">Loading sign in...</p>
       </div>
     </main>
   );
@@ -158,15 +158,15 @@ function AuthPageContent() {
   };
 
   return (
-    <main className="w-full bg-white text-[#121212] min-h-screen flex flex-col justify-center items-center py-20 px-4">
-      <div className="max-w-md w-full bg-white p-8 sm:p-10 border border-[#EBEBEB] relative">
-        <span className="text-[#555555] uppercase tracking-[0.16em] text-xs font-sans font-medium block mb-2 text-center">
+    <main className="w-full bg-[#F9F7F0] text-[#271D1E] min-h-screen flex flex-col justify-center items-center py-20 px-4">
+      <div className="max-w-md w-full rounded-2xl bg-white p-8 sm:p-10 border border-[#B99A64]/50 relative shadow-md">
+        <span className="text-[#863D46] uppercase tracking-[0.22em] text-xs font-sans font-semibold block mb-2 text-center">
           Lily Luxora Account
         </span>
-        <h1 className="text-2xl sm:text-3xl font-sans font-normal tracking-tight text-[#121212] text-center mb-2">
+        <h1 className="text-2xl sm:text-3xl font-heading tracking-tight text-[#271D1E] text-center mb-2">
           {step === 'profile' ? 'Complete Your Profile' : 'Sign In to Lily Luxora'}
         </h1>
-        <p className="text-xs sm:text-sm font-sans text-[#555555] text-center mb-8 leading-relaxed">
+        <p className="text-xs sm:text-sm font-sans text-[#5D4A4B] text-center mb-8 leading-relaxed">
           {step === 'email'
             ? 'Enter your email address to receive a secure passwordless sign-in code.'
             : step === 'otp'
@@ -175,7 +175,7 @@ function AuthPageContent() {
         </p>
 
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-800 p-3 mb-6 text-xs font-sans">
+          <div className="rounded-lg bg-red-50 border border-red-200 text-red-800 p-3 mb-6 text-xs font-sans">
             {error}
           </div>
         )}
@@ -183,7 +183,7 @@ function AuthPageContent() {
         {step === 'email' ? (
           <form onSubmit={handleSendOtp} className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-[#121212] font-sans">Email Address</label>
+              <label className="text-xs font-semibold text-[#271D1E] font-sans">Email Address</label>
               <input
                 type="email"
                 value={email}
@@ -191,21 +191,21 @@ function AuthPageContent() {
                 placeholder="you@example.com"
                 autoComplete="email"
                 required
-                className="w-full bg-white border border-[#D4D4D4] px-3.5 py-2.5 text-xs sm:text-sm font-sans text-[#121212] outline-none focus:border-[#121212] transition-colors"
+                className="w-full rounded-xl bg-white border border-[#B99A64]/55 px-3.5 py-2.5 text-xs sm:text-sm font-sans text-[#271D1E] outline-none focus:border-[#863D46] transition-colors placeholder:text-[#7D686A]"
               />
             </div>
             <button
               type="submit"
               disabled={loading || !email.trim()}
-              className="w-full bg-[#121212] hover:bg-[#2C2C2C] text-white py-3.5 px-6 font-sans text-xs sm:text-[13px] font-medium tracking-wide transition-colors disabled:opacity-50"
+              className="w-full rounded-full bg-[#863D46] hover:bg-[#561E26] text-[#F9F7F0] py-3.5 px-6 font-sans text-xs sm:text-[13px] font-semibold uppercase tracking-[0.16em] transition-colors disabled:opacity-50 shadow-sm"
             >
-              {loading ? 'Sending code...' : 'Send login code'}
+              {loading ? 'Sending code...' : 'Send Login Code'}
             </button>
           </form>
         ) : step === 'otp' ? (
           <form onSubmit={handleVerifyOtp} className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-[#121212] font-sans text-center block">Verification Code</label>
+              <label className="text-xs font-semibold text-[#271D1E] font-sans text-center block">Verification Code</label>
               <input
                 type="text"
                 value={otp}
@@ -213,20 +213,20 @@ function AuthPageContent() {
                 placeholder="000000"
                 maxLength={6}
                 required
-                className="w-full bg-white border border-[#D4D4D4] px-4 py-3 outline-none focus:border-[#121212] transition-colors text-2xl tracking-[0.3em] text-center font-sans font-medium text-[#121212]"
+                className="w-full rounded-xl bg-white border border-[#B99A64]/55 px-4 py-3 outline-none focus:border-[#863D46] transition-colors text-2xl tracking-[0.3em] text-center font-sans font-semibold text-[#271D1E]"
               />
             </div>
             <button
               type="submit"
               disabled={loading || otp.length < 6}
-              className="w-full bg-[#121212] hover:bg-[#2C2C2C] text-white py-3.5 px-6 font-sans text-xs sm:text-[13px] font-medium tracking-wide transition-colors disabled:opacity-50"
+              className="w-full rounded-full bg-[#863D46] hover:bg-[#561E26] text-[#F9F7F0] py-3.5 px-6 font-sans text-xs sm:text-[13px] font-semibold uppercase tracking-[0.16em] transition-colors disabled:opacity-50 shadow-sm"
             >
-              {loading ? 'Verifying...' : 'Sign in'}
+              {loading ? 'Verifying...' : 'Sign In'}
             </button>
             <button
               type="button"
               onClick={() => setStep('email')}
-              className="w-full text-[#555555] hover:text-[#121212] text-xs font-sans transition-colors py-2 text-center"
+              className="w-full text-[#5D4A4B] hover:text-[#863D46] text-xs font-sans font-medium transition-colors py-2 text-center"
             >
               ← Back to email entry
             </button>
@@ -234,16 +234,16 @@ function AuthPageContent() {
         ) : (
           <form onSubmit={handleCompleteProfile} className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-[#121212] font-sans">Verified Email</label>
+              <label className="text-xs font-semibold text-[#271D1E] font-sans">Verified Email</label>
               <input
                 type="email"
                 value={email}
                 disabled
-                className="w-full bg-[#F8F8F8] border border-[#EBEBEB] px-3.5 py-2.5 text-xs sm:text-sm font-sans text-[#555555]"
+                className="w-full rounded-xl bg-[#E8D7CC]/45 border border-[#B99A64]/40 px-3.5 py-2.5 text-xs sm:text-sm font-sans text-[#5D4A4B]"
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-[#121212] font-sans">Full Name</label>
+              <label className="text-xs font-semibold text-[#271D1E] font-sans">Full Name</label>
               <input
                 type="text"
                 value={fullName}
@@ -251,11 +251,11 @@ function AuthPageContent() {
                 placeholder="Your full name"
                 autoComplete="name"
                 required
-                className="w-full bg-white border border-[#D4D4D4] px-3.5 py-2.5 text-xs sm:text-sm font-sans text-[#121212] outline-none focus:border-[#121212] transition-colors"
+                className="w-full rounded-xl bg-white border border-[#B99A64]/55 px-3.5 py-2.5 text-xs sm:text-sm font-sans text-[#271D1E] outline-none focus:border-[#863D46] transition-colors placeholder:text-[#7D686A]"
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-[#121212] font-sans">Phone Number</label>
+              <label className="text-xs font-semibold text-[#271D1E] font-sans">Phone Number</label>
               <input
                 type="tel"
                 value={phone}
@@ -263,15 +263,15 @@ function AuthPageContent() {
                 placeholder="+91 98765 43210"
                 autoComplete="tel"
                 required
-                className="w-full bg-white border border-[#D4D4D4] px-3.5 py-2.5 text-xs sm:text-sm font-sans text-[#121212] outline-none focus:border-[#121212] transition-colors"
+                className="w-full rounded-xl bg-white border border-[#B99A64]/55 px-3.5 py-2.5 text-xs sm:text-sm font-sans text-[#271D1E] outline-none focus:border-[#863D46] transition-colors placeholder:text-[#7D686A]"
               />
             </div>
             <button
               type="submit"
               disabled={loading || !fullName.trim() || !phone.trim()}
-              className="w-full bg-[#121212] hover:bg-[#2C2C2C] text-white py-3.5 px-6 font-sans text-xs sm:text-[13px] font-medium tracking-wide transition-colors disabled:opacity-50"
+              className="w-full rounded-full bg-[#863D46] hover:bg-[#561E26] text-[#F9F7F0] py-3.5 px-6 font-sans text-xs sm:text-[13px] font-semibold uppercase tracking-[0.16em] transition-colors disabled:opacity-50 shadow-sm"
             >
-              {loading ? 'Saving...' : 'Complete profile'}
+              {loading ? 'Saving...' : 'Complete Profile'}
             </button>
           </form>
         )}

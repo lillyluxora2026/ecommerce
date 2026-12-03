@@ -47,32 +47,32 @@ export function PreorderModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/45 backdrop-blur-[2px] animate-in fade-in px-4">
-      <div className="w-full max-w-md bg-white border border-[#EBEBEB] flex flex-col p-6 sm:p-7 animate-in zoom-in-95 duration-200 shadow-2xl">
-        <div className="flex items-center justify-between border-b border-[#EBEBEB] pb-4 mb-5">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#271D1E]/55 backdrop-blur-sm animate-in fade-in px-4">
+      <div className="w-full max-w-md rounded-2xl bg-[#F9F7F0] border border-[#B99A64]/50 flex flex-col p-6 sm:p-7 animate-in zoom-in-95 duration-200 shadow-2xl">
+        <div className="flex items-center justify-between border-b border-[#B99A64]/35 pb-4 mb-6">
           <div className="flex items-center gap-2.5">
-            <Clock className="w-4 h-4 text-[#121212]" strokeWidth={1.5} />
-            <h2 className="text-lg font-sans font-medium text-[#121212]">Reserve Preorder</h2>
+            <Clock className="w-5 h-5 text-[#B99A64]" />
+            <h2 className="text-xl sm:text-2xl font-heading font-normal text-[#271D1E]">Reserve Preorder</h2>
           </div>
-          <button type="button" aria-label="Close preorder dialog" onClick={onClose} className="p-2 text-[#121212] hover:bg-[#F5F5F5] transition-colors -mr-1">
-            <X className="w-5 h-5" strokeWidth={1.5} />
+          <button type="button" aria-label="Close preorder dialog" onClick={onClose} className="p-2 rounded-full text-[#5D4A4B] hover:text-[#863D46] hover:bg-[#E8D7CC]/60 transition-colors -mr-1">
+            <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="flex gap-4 mb-5 bg-[#FAFAFA] border border-[#EBEBEB] p-3.5">
-          <div className="relative w-20 h-20 overflow-hidden bg-[#F3F3F3] shrink-0">
+        <div className="flex gap-4 mb-6 rounded-xl bg-white border border-[#B99A64]/40 p-3.5">
+          <div className="relative aspect-square w-20 overflow-hidden bg-[#E8D7CC]/45 shrink-0 border border-[#B99A64]/35">
              <Image src={product.image || '/images/placeholders/product-fallback.svg'} alt={product.name} fill className="object-cover" />
           </div>
           <div className="flex flex-col justify-center">
-            <h3 className="font-sans text-sm font-medium text-[#121212] leading-snug">{product.name}</h3>
-            <p className="font-sans text-sm text-[#121212] mt-0.5">Rs. {product.price.toLocaleString('en-IN')}</p>
-            <p className="font-sans text-xs mt-1 text-[#555555]">Expected Dispatch: {product.expectedDate || 'Late next month'}</p>
+            <h3 className="font-heading text-lg text-[#271D1E] leading-snug">{product.name}</h3>
+            <p className="font-sans text-sm font-semibold text-[#271D1E] mt-0.5 tabular-nums">₹{product.price.toFixed(0)}</p>
+            <p className="font-sans text-xs mt-1.5 text-[#863D46] font-medium">Expected Dispatch: {product.expectedDate || 'Late next month'}</p>
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-3.5 text-sm font-sans mt-1">
-          <p className="text-xs sm:text-sm text-[#555555] leading-relaxed mb-2">
-            This piece is crafted to order. Reserve yours now and we will notify you when ready to ship.
+        <form onSubmit={handleSubmit} className="space-y-4 text-sm font-sans mt-1">
+          <p className="text-xs sm:text-sm text-[#5D4A4B] leading-relaxed mb-3">
+            This piece is currently crafted to order. Reserve yours now and we will notify you as soon as it is ready to ship.
           </p>
 
           {error && (
@@ -88,7 +88,7 @@ export function PreorderModal({
             value={name}
             onChange={e => setName(e.target.value)}
             disabled={loading}
-            className="w-full bg-white border border-[#D4D4D4] px-3.5 py-3 outline-none focus:border-[#121212] transition-colors text-[#121212] placeholder:text-[#737373]"
+            className="w-full bg-white border border-[#B99A64]/60 rounded-xl px-4 py-3 outline-none focus:border-[#863D46] transition-colors text-[#271D1E] placeholder:text-[#7D686A]"
           />
 
           <input
@@ -98,7 +98,7 @@ export function PreorderModal({
             value={email}
             onChange={e => setEmail(e.target.value)}
             disabled={loading}
-            className="w-full bg-white border border-[#D4D4D4] px-3.5 py-3 outline-none focus:border-[#121212] transition-colors text-[#121212] placeholder:text-[#737373]"
+            className="w-full bg-white border border-[#B99A64]/60 rounded-xl px-4 py-3 outline-none focus:border-[#863D46] transition-colors text-[#271D1E] placeholder:text-[#7D686A]"
           />
 
           <input
@@ -108,15 +108,15 @@ export function PreorderModal({
             value={phone}
             onChange={e => setPhone(e.target.value)}
             disabled={loading}
-            className="w-full bg-white border border-[#D4D4D4] px-3.5 py-3 outline-none focus:border-[#121212] transition-colors text-[#121212] placeholder:text-[#737373]"
+            className="w-full bg-white border border-[#B99A64]/60 rounded-xl px-4 py-3 outline-none focus:border-[#863D46] transition-colors text-[#271D1E] placeholder:text-[#7D686A]"
           />
 
           <button
             type="submit"
             disabled={!name || !email || !phone || loading}
-            className="w-full bg-[#121212] hover:bg-[#2C2C2C] text-white py-3.5 text-xs sm:text-[13px] font-medium tracking-wide transition-colors disabled:opacity-50"
+            className="w-full rounded-full bg-[#863D46] hover:bg-[#561E26] text-[#F9F7F0] py-3.5 text-xs font-semibold tracking-[0.16em] uppercase transition-all shadow-sm disabled:opacity-50"
           >
-            {loading ? 'Reserving...' : 'Confirm reservation'}
+            {loading ? 'Reserving...' : 'Confirm Reservation'}
           </button>
         </form>
       </div>

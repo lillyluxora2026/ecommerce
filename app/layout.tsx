@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { Prata, Montserrat } from "next/font/google";
 import { Suspense } from "react";
 import Script from "next/script";
 import "./globals.css";
@@ -12,15 +12,15 @@ import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { AuthModal } from "@/components/modals/AuthModal";
 import { DEFAULT_SITE_URL, getSiteUrl } from "@/lib/server/site-url";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const prata = Prata({
+  variable: "--font-prata",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: "400",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
@@ -106,7 +106,7 @@ export default function RootLayout({
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${cormorant.variable} ${dmSans.variable} h-full antialiased scroll-smooth`}
+      className={`${prata.variable} ${montserrat.variable} h-full antialiased scroll-smooth`}
     >
       <head>
         <Script id="clarity-script" strategy="afterInteractive">
@@ -133,7 +133,7 @@ export default function RootLayout({
           `}
         </Script>
       </head>
-      <body className="min-h-full flex flex-col font-sans bg-white text-[#121212] selection:bg-[#121212]/10">
+      <body className="min-h-full flex flex-col font-sans bg-[#F9F7F0] text-[#271D1E] selection:bg-[#863D46]/15 selection:text-[#561E26]">
         <noscript>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img

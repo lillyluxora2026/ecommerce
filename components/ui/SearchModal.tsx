@@ -28,10 +28,6 @@ function normalizeForSearch(value: string) {
     .trim();
 }
 
-function normalizeSearchValue(value: string) {
-  return normalizeForSearch(value);
-}
-
 function getSearchableTokens(product: SearchResult) {
   const raw = [
     product.name,
@@ -120,7 +116,7 @@ function highlightMatch(text: string, query: string) {
     return (
       <>
         {text.slice(0, directIdx)}
-        <span className="text-[#121212] font-medium underline underline-offset-2">{text.slice(directIdx, directIdx + normalizedQuery.length)}</span>
+        <span className="text-[#863D46] font-semibold underline decoration-[#B99A64]/70 underline-offset-2">{text.slice(directIdx, directIdx + normalizedQuery.length)}</span>
         {text.slice(directIdx + normalizedQuery.length)}
       </>
     );
@@ -135,7 +131,7 @@ function highlightMatch(text: string, query: string) {
         {text.split(new RegExp(`(${normalizedQuery.replace(/\s+/g, '[-\\s]?')})`, 'i'))
           .map((part, i) =>
             i % 2 === 1
-              ? <span key={i} className="text-[#121212] font-medium underline underline-offset-2">{part}</span>
+              ? <span key={i} className="text-[#863D46] font-semibold underline decoration-[#B99A64]/70 underline-offset-2">{part}</span>
               : part
           )}
       </>
@@ -276,47 +272,47 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex flex-col bg-white animate-in fade-in duration-200 text-[#121212]">
-      <div className="border-b border-[#EBEBEB] bg-white">
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 p-5 sm:p-6">
-          <div className="flex flex-1 items-center gap-3.5">
-            <Search className="w-5 h-5 text-[#121212]" strokeWidth={1.5} />
+    <div className="fixed inset-0 z-[100] flex flex-col bg-[#F9F7F0]/98 backdrop-blur-md animate-in fade-in duration-200 text-[#271D1E]">
+      <div className="border-b border-[#B99A64]/40 bg-[#E8D7CC]/55">
+        <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 p-6">
+          <div className="flex flex-1 items-center gap-4">
+            <Search className="w-5 h-5 text-[#863D46]" />
             <div className="flex-1">
               <input
                 autoFocus
                 type="text"
-                placeholder="Search necklaces, earrings, bracelets..."
+                placeholder="Search necklaces, earrings, bracelets, 18K gold..."
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                className="w-full bg-transparent text-lg sm:text-xl font-sans text-[#121212] outline-none placeholder:text-[#737373]"
+                className="w-full bg-transparent text-xl sm:text-2xl font-heading text-[#271D1E] outline-none placeholder:text-[#7D686A]"
               />
-              <p className="mt-1 text-[11px] font-sans text-[#555555]">
-                {trimmedQuery.length >= 2 ? 'Use arrow keys to browse and Enter to open' : 'Type at least 2 letters to search'}
+              <p className="mt-1.5 text-[11px] font-sans uppercase tracking-[0.2em] text-[#5D4A4B]">
+                {trimmedQuery.length >= 2 ? 'Use arrow keys to browse and Enter to open' : 'Type at least 2 letters to start'}
               </p>
             </div>
           </div>
-          <button type="button" onClick={closeSearch} className="p-2 text-[#121212] hover:bg-[#F5F5F5] transition-colors" aria-label="Close search">
-            <X className="w-5 h-5" strokeWidth={1.5} />
+          <button type="button" onClick={closeSearch} className="p-2 rounded-full text-[#5D4A4B] hover:text-[#863D46] hover:bg-[#E8D7CC]/60 transition-colors" aria-label="Close search">
+            <X className="w-6 h-6" />
           </button>
         </div>
       </div>
 
-      <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col overflow-hidden p-5 sm:p-6 font-sans">
+      <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col overflow-hidden p-6 font-sans">
         {trimmedQuery.length < 2 ? (
           <div className="grid gap-6 md:grid-cols-[1.4fr_1fr]">
-            <div className="border border-[#EBEBEB] bg-white p-6">
-              <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#555555]">Quick Search</span>
-              <h2 className="mt-2 text-xl font-sans font-normal text-[#121212]">Find pieces faster</h2>
-              <p className="mt-2 max-w-xl text-xs sm:text-sm leading-6 text-[#555555]">
-                Search product names, collections, or 18K PVD gold finishes.
+            <div className="rounded-2xl border border-[#B99A64]/45 bg-white p-6 shadow-xs">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#863D46]">Curated Search</span>
+              <h2 className="mt-2.5 text-2xl font-heading font-normal text-[#271D1E]">Find timeless pieces faster</h2>
+              <p className="mt-2.5 max-w-xl text-xs sm:text-sm leading-6 text-[#5D4A4B]">
+                Search matches product names, collections, 18K PVD gold finishes, waterproof essentials, and jewellery categories.
               </p>
-              <div className="mt-5 flex flex-wrap gap-2">
+              <div className="mt-5 flex flex-wrap gap-2.5">
                 {['Necklace', 'Bracelet', 'Cuff', 'Pearl', 'Cherry'].map((term) => (
                   <button
                     key={term}
                     type="button"
                     onClick={() => setQuery(term)}
-                    className="border border-[#E5E5E5] bg-[#FAFAFA] px-3.5 py-1.5 text-xs text-[#121212] transition-colors hover:border-[#121212] hover:bg-white"
+                    className="rounded-full border border-[#B99A64]/50 bg-[#F9F7F0] px-4 py-1.5 text-xs font-semibold text-[#271D1E] transition-colors hover:border-[#863D46] hover:bg-[#E8D7CC]/60"
                   >
                     {term}
                   </button>
@@ -324,55 +320,55 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
               </div>
             </div>
 
-            <div className="border border-[#EBEBEB] bg-[#FAFAFA] p-6">
-              <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#555555]">
-                <Clock3 className="h-4 w-4 text-[#121212]" strokeWidth={1.5} />
+            <div className="rounded-2xl border border-[#B99A64]/45 bg-[#E8D7CC]/55 p-6">
+              <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#561E26]">
+                <Clock3 className="h-4 w-4 text-[#863D46]" />
                 Recent searches
               </div>
-              <div className="mt-4 space-y-2">
+              <div className="mt-4 space-y-2.5">
                 {recentSearches.length > 0 ? (
                   recentSearches.map((term) => (
                     <button
                       key={term}
                       type="button"
                       onClick={() => setQuery(term)}
-                      className="flex w-full items-center justify-between border border-[#EBEBEB] bg-white px-4 py-2.5 text-left text-xs sm:text-sm text-[#121212] transition-colors hover:border-[#121212]"
+                      className="flex w-full items-center justify-between rounded-xl border border-[#B99A64]/45 bg-white px-4 py-3 text-left text-xs sm:text-sm text-[#271D1E] transition-colors hover:border-[#863D46]"
                     >
                       <span>{term}</span>
-                      <ArrowRight className="h-4 w-4 text-[#555555]" strokeWidth={1.5} />
+                      <ArrowRight className="h-4 w-4 text-[#863D46]" />
                     </button>
                   ))
                 ) : (
-                  <p className="text-xs sm:text-sm leading-6 text-[#555555]">Your recent searches will appear here.</p>
+                  <p className="text-xs sm:text-sm leading-6 text-[#5D4A4B]">Your recent searches will appear here after you explore pieces.</p>
                 )}
               </div>
             </div>
           </div>
         ) : (
           <div className="flex-1 overflow-y-auto">
-            <div className="mb-4 flex items-center justify-between gap-3">
-              <p className="text-xs sm:text-sm text-[#555555]">
+            <div className="mb-5 flex items-center justify-between gap-3">
+              <p className="text-xs sm:text-sm text-[#5D4A4B]">
                 {loading ? 'Searching collection...' : `${results.length} result${results.length === 1 ? '' : 's'} for "${trimmedQuery}"`}
               </p>
               <button
                 type="button"
                 onClick={() => openSearchResults(trimmedQuery)}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#121212] underline underline-offset-4 hover:opacity-75"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#863D46] transition-colors hover:text-[#561E26]"
               >
                 View all matches
-                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                <ArrowRight className="h-4 w-4" />
               </button>
             </div>
 
             {!loading && results.length === 0 ? (
-              <div className="border border-[#EBEBEB] bg-white p-8 text-center">
-                <p className="text-lg font-sans text-[#121212]">No matching pieces found</p>
-                <p className="mt-2 text-xs sm:text-sm text-[#555555]">
-                  Try searching for Necklace, Earrings, Bracelet, or Pearl.
+              <div className="rounded-2xl border border-[#B99A64]/45 bg-white p-8 text-center">
+                <p className="text-xl font-heading text-[#271D1E]">No matching pieces found</p>
+                <p className="mt-2 text-xs sm:text-sm text-[#5D4A4B]">
+                  Try searching for Necklace, Earrings, Bracelet, Pearl, or 18K PVD Gold.
                 </p>
               </div>
             ) : (
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 {results.map((product, index) => {
                   const isSoldOut = product.stock === 0;
 
@@ -387,44 +383,48 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                         closeSearch();
                       }}
                       className={cn(
-                        'group flex items-center gap-4 border border-[#EBEBEB] bg-white p-3.5 transition-colors hover:border-[#121212]',
-                        activeIndex === index && 'border-[#121212] bg-[#FAFAFA]'
+                        'group flex items-center gap-4 rounded-xl border border-[#B99A64]/40 bg-white p-3.5 transition-all hover:border-[#863D46] hover:shadow-xs',
+                        activeIndex === index && 'border-[#863D46] bg-[#E8D7CC]/40'
                       )}
                     >
-                      <div className="relative h-18 w-18 overflow-hidden bg-[#F6F6F6] shrink-0">
+                      <div className="relative aspect-square h-20 w-20 overflow-hidden bg-[#E8D7CC]/45 border border-[#B99A64]/35 shrink-0">
                         <Image
                           src={product.image}
                           alt={product.name}
                           fill
-                          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                          sizes="72px"
+                          className="object-cover transition-transform duration-300 group-hover:scale-105"
+                          sizes="80px"
                         />
                       </div>
 
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="truncate font-sans text-sm sm:text-base text-[#121212]">
+                          <span className="truncate font-heading text-lg text-[#271D1E]">
                             {highlightMatch(product.name, trimmedQuery)}
                           </span>
-                          {isSoldOut && (
-                            <span className="bg-[#121212] text-white px-2 py-0.5 text-[10px] rounded-full">
-                              Sold out
-                            </span>
-                          )}
+                          <span
+                            className={cn(
+                              'rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em]',
+                              isSoldOut ? 'bg-[#E8D7CC] text-[#5D4A4B]' : 'bg-[#2C6E49]/15 text-[#2C6E49]'
+                            )}
+                          >
+                            {isSoldOut ? 'Sold out' : 'In stock'}
+                          </span>
                         </div>
 
-                        <p className="mt-0.5 text-xs text-[#555555] line-clamp-1">
-                          {[product.brand, product.collection, product.material].filter(Boolean).join(' · ') || 'Lily Luxora'}
+                        <p className="mt-1 text-xs text-[#5D4A4B] line-clamp-1">
+                          {[product.brand, product.collection, product.material].filter(Boolean).join(' · ') || 'Lily Luxora Demi-Fine'}
                         </p>
 
-                        <div className="mt-1.5 flex flex-wrap items-center gap-2.5 text-sm">
-                          <span className="text-[#121212] tabular-nums">
-                            Rs. {product.price.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} INR
-                          </span>
+                        <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
+                          <span className="font-semibold text-[#271D1E] tabular-nums">₹{product.price.toLocaleString('en-IN')}</span>
                           {product.original_price && product.original_price > product.price ? (
-                            <span className="text-xs text-[#737373] line-through tabular-nums">
-                              Rs. {product.original_price.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            <span className="text-xs text-[#7D686A] line-through tabular-nums">
+                              ₹{product.original_price.toLocaleString('en-IN')}
                             </span>
+                          ) : null}
+                          {product.is_free_delivery ? (
+                            <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#863D46]">Free Delivery</span>
                           ) : null}
                         </div>
                       </div>

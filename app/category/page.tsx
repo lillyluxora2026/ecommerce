@@ -9,24 +9,28 @@ import { ArrowRight, ChevronRight } from 'lucide-react';
 
 const FEATURED_CATEGORIES = [
   {
-    name: 'Under Rs. 1,799',
-    href: '/products?maxPrice=1799',
-    image: 'https://res.cloudinary.com/zivp4yyq/image/upload/f_auto/q_auto/IMG_20261118_113334.jpg.jpg',
-  },
-  {
     name: 'Necklaces',
     href: '/category/necklaces',
+    description: 'Delicate clover pendants, timeless chains, and layered statement necklaces in 18K PVD gold.',
     image: 'https://res.cloudinary.com/zivp4yyq/image/upload/f_auto/q_auto/IMG_20261118_113317.jpg.jpg',
-  },
-  {
-    name: 'Bracelets',
-    href: '/category/bracelets',
-    image: 'https://res.cloudinary.com/zivp4yyq/image/upload/f_auto/q_auto/IMG_20261118_113451.jpg.jpg',
   },
   {
     name: 'Earrings',
     href: '/category/earrings',
+    description: 'Sculpted hoops, huggies, and sparkling studs crafted for waterproof everyday comfort.',
     image: 'https://res.cloudinary.com/zivp4yyq/image/upload/f_auto/q_auto/IMG_20261118_113218.jpg.jpg',
+  },
+  {
+    name: 'Bracelets',
+    href: '/category/bracelets',
+    description: 'Waterproof charm chains, sculpted cuffs, and timeless wrist stacks made to never tarnish.',
+    image: 'https://res.cloudinary.com/zivp4yyq/image/upload/f_auto/q_auto/IMG_20261118_113451.jpg.jpg',
+  },
+  {
+    name: 'Under ₹1,799',
+    href: '/products?maxPrice=1799',
+    description: 'Curated layering essentials, charm pendants, and signature everyday gifts under ₹1,799.',
+    image: 'https://res.cloudinary.com/zivp4yyq/image/upload/f_auto/q_auto/IMG_20261118_113334.jpg.jpg',
   },
 ];
 
@@ -38,45 +42,57 @@ export default function CategoryPage() {
   }, []);
 
   return (
-    <main className="w-full bg-white text-[#121212] min-h-screen">
-      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-10 py-6 sm:py-10">
+    <main className="w-full bg-[#F9F7F0] text-[#271D1E] min-h-screen">
+      <div className="max-w-7xl mx-auto px-4 md:px-12 py-10 md:py-16">
         {/* Breadcrumb */}
-        <nav className="mb-4 flex items-center gap-1.5 text-xs font-sans text-[#555555]">
-          <Link href="/" className="transition-colors hover:text-[#121212]">Home</Link>
-          <ChevronRight className="w-3 h-3 text-[#737373]" />
-          <span className="text-[#121212]">Collections</span>
+        <nav className="mb-6 flex items-center gap-2 text-xs font-sans text-[#5D4A4B]">
+          <Link href="/" className="transition-colors hover:text-[#863D46]">Home</Link>
+          <ChevronRight className="w-3 h-3 text-[#B99A64]" />
+          <span className="text-[#271D1E] font-medium">Collections</span>
         </nav>
 
         {/* Page Header */}
-        <div className="mb-6 sm:mb-8">
-          <h1 className="text-2xl sm:text-3xl font-sans font-normal tracking-[-0.01em] text-[#121212]">
-            Shop by Collection
+        <div className="mb-12 border-b border-[#B99A64]/40 pb-8 text-center max-w-2xl mx-auto">
+          <span className="text-[#863D46] uppercase tracking-[0.24em] text-xs font-sans font-semibold mb-2 block">
+            Lily Luxora
+          </span>
+          <h1 className="text-3xl md:text-5xl font-heading font-normal tracking-tight text-[#271D1E] mb-3">
+            The Collections
           </h1>
-          <p className="mt-1.5 text-xs sm:text-sm font-sans text-[#555555] max-w-xl">
-            Waterproof, anti-tarnish 18K PVD gold-plated jewellery crafted for everyday wear.
+          <p className="text-xs sm:text-sm font-sans text-[#5D4A4B] leading-relaxed">
+            Curated demi-fine jewellery crafted with 18K PVD gold-plated stainless steel. 100% waterproof, anti-tarnish, and hypoallergenic for everyday elegance.
           </p>
         </div>
 
-        {/* 4 Clean Square Collection Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-2.5 gap-y-6 sm:gap-x-5 sm:gap-y-8 mb-14">
+        {/* 4 Signature Collection Cards with Crisp 1:1 Square Product/Collection Image Shape */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6 mb-16">
           {FEATURED_CATEGORIES.map((cat) => (
             <Link
               key={cat.name}
               href={cat.href}
-              className="group flex flex-col min-w-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#121212]"
+              className="group flex flex-col min-w-0 transition-transform duration-300 hover:-translate-y-0.5"
             >
-              <div className="relative aspect-square w-full overflow-hidden bg-[#F6F6F6]">
+              <div className="relative aspect-square w-full overflow-hidden bg-[#E8D7CC]/45 border border-[#B99A64]/40">
                 <Image
                   src={cat.image}
                   alt={cat.name}
                   fill
-                  className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   sizes="(max-width: 640px) 50vw, 25vw"
                 />
               </div>
-              <div className="mt-2.5 flex items-center gap-1.5 font-sans text-[14px] sm:text-[15px] font-normal text-[#121212]">
-                <span>{cat.name}</span>
-                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
+              <div className="pt-3 flex flex-col flex-1 justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-heading text-base sm:text-lg font-normal text-[#271D1E] group-hover:text-[#863D46] transition-colors">
+                      {cat.name}
+                    </h3>
+                    <ArrowRight className="w-4 h-4 text-[#863D46] transition-transform group-hover:translate-x-1 shrink-0" />
+                  </div>
+                  <p className="mt-1 text-[11px] font-sans text-[#5D4A4B] line-clamp-2 leading-relaxed">
+                    {cat.description}
+                  </p>
+                </div>
               </div>
             </Link>
           ))}
@@ -84,37 +100,36 @@ export default function CategoryPage() {
 
         {/* Dynamic Category List with Subcategories */}
         {categories.length > 0 && (
-          <div className="space-y-6 pt-8 border-t border-[#EBEBEB]">
-            <h2 className="font-sans text-xl sm:text-2xl font-normal text-[#121212]">
-              All Categories
+          <div className="space-y-10 pt-8 border-t border-[#B99A64]/40">
+            <h2 className="font-heading text-2xl font-normal text-[#271D1E] text-center">
+              Explore All Categories
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {categories.map((cat) => (
                 <div
                   key={cat.id}
-                  className="border border-[#EBEBEB] bg-white p-5 flex flex-col justify-between gap-4"
+                  className="rounded-xl border border-[#B99A64]/40 bg-white p-6 shadow-xs flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-sans text-base font-medium text-[#121212]">
+                    <div className="flex items-center justify-between mb-3">
+                      <h3 className="font-heading text-xl font-normal text-[#271D1E]">
                         {cat.name}
                       </h3>
                       <Link
                         href={`/category/${cat.slug}`}
-                        className="inline-flex items-center gap-1 text-xs font-sans text-[#121212] hover:underline underline-offset-4"
+                        className="text-xs font-sans font-semibold text-[#863D46] hover:text-[#561E26] underline underline-offset-4"
                       >
-                        <span>Shop</span>
-                        <ArrowRight className="w-3 h-3" strokeWidth={1.5} />
+                        Shop All →
                       </Link>
                     </div>
 
                     {cat.subcategories && cat.subcategories.length > 0 && (
-                      <div className="flex flex-wrap gap-2 mt-3.5">
+                      <div className="flex flex-wrap gap-2 mt-4">
                         {cat.subcategories.map((sub) => (
                           <Link
                             key={sub.id}
                             href={`/category/${sub.slug}`}
-                            className="border border-[#E5E5E5] bg-[#F8F8F8] px-3 py-1.5 text-xs font-sans text-[#121212] hover:border-[#121212] hover:bg-white transition-colors"
+                            className="rounded-full border border-[#B99A64]/45 bg-[#F9F7F0] px-3.5 py-1 text-xs font-sans font-medium text-[#271D1E] hover:bg-[#863D46] hover:border-[#863D46] hover:text-[#F9F7F0] transition-colors"
                           >
                             {sub.name}
                           </Link>

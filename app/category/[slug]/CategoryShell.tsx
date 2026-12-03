@@ -42,15 +42,18 @@ function Pagination({
 
   return (
     <div className="mt-14 flex flex-col items-center gap-4">
+      <p className="text-xs uppercase tracking-[0.22em] text-[#7D686A] font-sans">
+        Page {currentPage} of {totalPages}
+      </p>
       <div className="flex items-center gap-2">
         <button
           type="button"
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage === 1}
           aria-label="Previous page"
-          className="flex h-9 w-9 items-center justify-center border border-[#E5E5E5] bg-white text-[#121212] transition-colors hover:border-[#121212] disabled:cursor-not-allowed disabled:opacity-30"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-[#B99A64]/45 bg-white text-[#271D1E] transition-all hover:border-[#863D46] hover:text-[#863D46] disabled:cursor-not-allowed disabled:opacity-30 shadow-xs"
         >
-          <ChevronLeft className="h-4 w-4" strokeWidth={1.5} />
+          <ChevronLeft className="h-4 w-4" />
         </button>
 
         <div className="flex items-center gap-1.5">
@@ -58,7 +61,7 @@ function Pagination({
             p === '...' ? (
               <span
                 key={`ellipsis-${i}`}
-                className="flex h-9 w-9 items-center justify-center text-sm text-[#737373]"
+                className="flex h-10 w-10 items-center justify-center text-sm text-[#7D686A]"
               >
                 …
               </span>
@@ -69,10 +72,10 @@ function Pagination({
                 onClick={() => onPageChange(p as number)}
                 aria-label={`Page ${p}`}
                 aria-current={p === currentPage ? 'page' : undefined}
-                className={`flex h-9 w-9 items-center justify-center border text-xs font-sans transition-colors tabular-nums ${
+                className={`flex h-10 w-10 items-center justify-center rounded-full border text-xs font-sans font-semibold transition-all shadow-xs ${
                   p === currentPage
-                    ? 'border-[#121212] bg-[#121212] text-white'
-                    : 'border-[#E5E5E5] bg-white text-[#121212] hover:border-[#121212]'
+                    ? 'border-[#863D46] bg-[#863D46] text-[#F9F7F0]'
+                    : 'border-[#B99A64]/45 bg-white text-[#271D1E] hover:border-[#863D46] hover:text-[#863D46]'
                 }`}
               >
                 {p}
@@ -86,9 +89,9 @@ function Pagination({
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage === totalPages}
           aria-label="Next page"
-          className="flex h-9 w-9 items-center justify-center border border-[#E5E5E5] bg-white text-[#121212] transition-colors hover:border-[#121212] disabled:cursor-not-allowed disabled:opacity-30"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-[#B99A64]/45 bg-white text-[#271D1E] transition-all hover:border-[#863D46] hover:text-[#863D46] disabled:cursor-not-allowed disabled:opacity-30 shadow-xs"
         >
-          <ChevronRight className="h-4 w-4" strokeWidth={1.5} />
+          <ChevronRight className="h-4 w-4" />
         </button>
       </div>
     </div>
@@ -169,12 +172,12 @@ export default function CategoryShell({ slug }: CategoryShellProps) {
   }
 
   return (
-    <main className="w-full bg-white text-[#121212] min-h-screen">
-      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-10 py-6 sm:py-10">
-        {/* Clean Category Title Banner if banner image exists */}
+    <main className="w-full bg-[#F9F7F0] text-[#271D1E] min-h-screen">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-12 py-8 md:py-12">
+        {/* Category Banner */}
         {categoryBanner ? (
-          <section className="relative mb-6 overflow-hidden bg-[#F6F6F6]">
-            <div className="relative h-[200px] sm:h-[260px] md:h-[300px]">
+          <section className="relative mb-8 overflow-hidden rounded-xl bg-white border border-[#B99A64]/45 shadow-sm">
+            <div className="relative min-h-[240px] md:min-h-[320px]">
               {categoryBanner.bannerMobileImage &&
               categoryBanner.bannerMobileImage !== categoryBanner.bannerImage ? (
                 <>
@@ -208,17 +211,17 @@ export default function CategoryShell({ slug }: CategoryShellProps) {
                   sizes="100vw"
                 />
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/25 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-8">
-                <div className="max-w-xl space-y-1.5">
-                  <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-white/85 font-sans font-medium block">
-                    {categoryBanner.bannerKicker || 'Collection'}
+              <div className="absolute inset-0 bg-gradient-to-r from-[#271D1E]/75 via-[#271D1E]/35 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 z-10 p-6 md:p-10">
+                <div className="max-w-2xl space-y-2">
+                  <span className="inline-flex border border-[#B99A64]/70 bg-[#F9F7F0]/90 px-3 py-1 text-xs uppercase tracking-[0.2em] text-[#561E26] rounded-full font-sans font-semibold">
+                    {categoryBanner.bannerKicker || 'Lily Luxora Collection'}
                   </span>
-                  <h1 className="text-2xl sm:text-4xl font-sans font-normal tracking-tight text-white">
+                  <h1 className="text-3xl font-heading font-normal tracking-tight text-white md:text-5xl">
                     {categoryBanner.bannerTitle}
                   </h1>
                   {categoryBanner.bannerDescription ? (
-                    <p className="max-w-lg text-xs sm:text-sm leading-relaxed text-white/90 line-clamp-2">
+                    <p className="max-w-xl text-xs sm:text-sm leading-relaxed text-white/90">
                       {categoryBanner.bannerDescription}
                     </p>
                   ) : null}
@@ -226,34 +229,34 @@ export default function CategoryShell({ slug }: CategoryShellProps) {
               </div>
             </div>
           </section>
-        ) : (
-          <div className="mb-5">
-            <h1 className="text-2xl sm:text-3xl font-sans font-normal tracking-[-0.01em] text-[#121212]">
-              {categoryName || 'Collection'}
+        ) : null}
+
+        {/* Breadcrumb */}
+        <nav className="flex items-center gap-2 text-xs font-sans text-[#5D4A4B] mb-5">
+          <Link href="/" className="hover:text-[#863D46] transition-colors">Home</Link>
+          <ChevronRight className="w-3 h-3 text-[#B99A64]" />
+          <Link href="/category" className="hover:text-[#863D46] transition-colors">Collections</Link>
+          <ChevronRight className="w-3 h-3 text-[#B99A64]" />
+          <span className="text-[#271D1E] font-medium">{categoryName}</span>
+        </nav>
+
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#B99A64]/40 pb-6 mb-6">
+          <div>
+            <h1 className="text-3xl md:text-5xl font-heading font-normal tracking-tight text-[#271D1E]">
+              {categoryName}
             </h1>
+            <p className="text-[#5D4A4B] font-sans text-xs sm:text-sm mt-2">
+              {loading ? (
+                <span className="inline-block h-4 w-32 animate-pulse rounded bg-[#E8D7CC]" />
+              ) : (
+                <>
+                  Showing {filtered.length === 0 ? 0 : pageStart + 1}–{Math.min(pageStart + PRODUCTS_PER_PAGE, filtered.length)} of{' '}
+                  {filtered.length} demi-fine piece{filtered.length !== 1 ? 's' : ''} · 18K PVD Gold &amp; Waterproof
+                </>
+              )}
+            </p>
           </div>
-        )}
-
-        {/* Subcategory pills */}
-        {subcategories.length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-5">
-            <span className="px-3.5 py-1.5 text-xs font-sans border border-[#121212] bg-[#121212] text-white">
-              All
-            </span>
-            {subcategories.map((sub) => (
-              <Link
-                key={sub.id}
-                href={`/category/${sub.slug}`}
-                className="px-3.5 py-1.5 text-xs font-sans border border-[#E5E5E5] bg-white text-[#121212] hover:border-[#121212] transition-colors"
-              >
-                {sub.name}
-              </Link>
-            ))}
-          </div>
-        )}
-
-        {/* Minimalist Toolbar matching Screenshot 1 */}
-        <div className="mb-5 sm:mb-7">
           <ProductFilters
             onApply={handleApplyFilters}
             value={activeFilters}
@@ -261,32 +264,48 @@ export default function CategoryShell({ slug }: CategoryShellProps) {
           />
         </div>
 
-        {/* Products Grid */}
+        {/* Subcategory pills */}
+        {subcategories.length > 0 && (
+          <div className="flex flex-wrap gap-2 mb-7">
+            <span className="rounded-full px-4 py-1.5 text-xs font-sans font-semibold border border-[#863D46] bg-[#863D46] text-[#F9F7F0] shadow-xs">
+              All
+            </span>
+            {subcategories.map((sub) => (
+              <Link
+                key={sub.id}
+                href={`/category/${sub.slug}`}
+                className="rounded-full px-4 py-1.5 text-xs font-sans font-medium border border-[#B99A64]/45 bg-white text-[#271D1E] hover:border-[#863D46] hover:text-[#863D46] transition-all shadow-xs"
+              >
+                {sub.name}
+              </Link>
+            ))}
+          </div>
+        )}
+
+        {/* Products Grid with crisp 1:1 Square Product Images */}
         {loading ? (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-2.5 gap-y-6 sm:gap-x-5 sm:gap-y-9">
-            {Array(8)
-              .fill(0)
-              .map((_, i) => (
-                <div key={i} className="space-y-2.5">
-                  <div className="aspect-square animate-pulse bg-[#F3F3F3]" />
-                  <div className="h-3.5 w-3/4 animate-pulse bg-[#F3F3F3]" />
-                  <div className="h-3.5 w-1/2 animate-pulse bg-[#F3F3F3]" />
-                </div>
-              ))}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 md:gap-6">
+            {Array(8).fill(0).map((_, i) => (
+              <div key={i} className="space-y-2.5">
+                <div className="aspect-square animate-pulse bg-[#E8D7CC]/60" />
+                <div className="h-4 w-3/4 animate-pulse bg-[#E8D7CC]/50" />
+                <div className="h-4 w-1/2 animate-pulse bg-[#E8D7CC]/50" />
+              </div>
+            ))}
           </div>
         ) : filtered.length === 0 ? (
-          <div className="py-20 text-center text-[#555555] border border-[#EBEBEB] bg-white">
-            <p className="mb-4 text-lg font-sans text-[#121212]">No products in this collection</p>
+          <div className="py-20 text-center text-[#5D4A4B] rounded-2xl border border-[#B99A64]/45 bg-white shadow-xs">
+            <p className="mb-4 text-2xl font-heading text-[#271D1E]">No products in this category</p>
             <Link
-              href="/products"
-              className="inline-flex bg-[#121212] px-6 py-2.5 text-xs font-sans font-medium tracking-wide text-white hover:bg-[#2C2C2C] transition-colors"
+              href="/category"
+              className="inline-flex rounded-full bg-[#863D46] px-6 py-2.5 text-xs font-sans font-semibold uppercase tracking-[0.14em] text-[#F9F7F0] hover:bg-[#561E26] transition-colors"
             >
-              Browse all jewellery
+              Browse all collections
             </Link>
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-2.5 gap-y-6 sm:gap-x-5 sm:gap-y-9">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-7 md:gap-5">
               {paginated.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}

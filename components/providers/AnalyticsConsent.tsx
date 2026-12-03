@@ -179,19 +179,19 @@ export function AnalyticsConsent() {
       ) : null}
 
       {consent === 'pending' || preferencesOpen ? (
-        <div className="fixed inset-x-4 bottom-4 z-[90] mx-auto max-w-3xl border border-[#EBEBEB] bg-white p-5 text-sm font-sans text-[#555555] shadow-2xl md:bottom-6 md:px-6">
+        <div className="fixed inset-x-4 bottom-4 z-[90] mx-auto max-w-3xl rounded-2xl border border-[#B99A64]/50 bg-[#F9F7F0]/95 p-5 text-sm font-sans text-[#5D4A4B] shadow-2xl backdrop-blur-md md:bottom-6 md:px-6">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl space-y-1.5">
-              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#555555]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#863D46]">
                 Analytics Preferences
               </p>
-              <p className="text-base font-sans text-[#121212]">
+              <p className="text-base font-heading text-[#271D1E]">
                 We use Google Analytics only if you allow it.
               </p>
               <p className="text-xs sm:text-sm">
                 Accepting enables privacy-aware traffic measurement for the storefront. Declining keeps analytics disabled.
                 Read the details in our{' '}
-                <Link href="/privacy-policy" className="text-[#121212] font-medium underline underline-offset-4">
+                <Link href="/privacy-policy" className="text-[#863D46] font-medium underline underline-offset-4 hover:text-[#561E26]">
                   privacy policy
                 </Link>
                 .
@@ -202,14 +202,14 @@ export function AnalyticsConsent() {
               <button
                 type="button"
                 onClick={() => setConsentChoice('denied')}
-                className="border border-[#D4D4D4] bg-white px-5 py-2 text-xs font-medium text-[#121212] transition-colors hover:border-[#121212]"
+                className="rounded-full border border-[#B99A64]/60 bg-white px-5 py-2 text-xs font-sans font-semibold tracking-wide text-[#271D1E] transition-colors hover:border-[#863D46] hover:text-[#863D46]"
               >
                 Decline
               </button>
               <button
                 type="button"
                 onClick={() => setConsentChoice('granted')}
-                className="bg-[#121212] hover:bg-[#2C2C2C] px-5 py-2 text-xs font-medium text-white transition-colors"
+                className="rounded-full bg-[#863D46] hover:bg-[#561E26] px-5 py-2 text-xs font-sans font-semibold tracking-wide text-[#F9F7F0] transition-colors"
               >
                 Accept Analytics
               </button>
