@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Prata, Montserrat } from "next/font/google";
+import localFont from "next/font/local";
 import { Suspense } from "react";
 import Script from "next/script";
 import "./globals.css";
@@ -13,18 +13,24 @@ import { AuthModal } from "@/components/modals/AuthModal";
 import { getHomeBannerSettings } from "@/lib/server/app-settings";
 import { DEFAULT_SITE_URL, getSiteUrl } from "@/lib/server/site-url";
 
-const prata = Prata({
+// Self-host Google Fonts woff2 binaries locally so Vercel builds never fail
+// on transient Google Fonts CDN URL parsing issues in @next/font/google.
+const prata = localFont({
+  src: "./fonts/prata-latin-400.woff2",
   variable: "--font-prata",
-  subsets: ["latin"],
   weight: "400",
+  style: "normal",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
-const montserrat = Montserrat({
+const montserrat = localFont({
+  src: "./fonts/montserrat-latin-variable.woff2",
   variable: "--font-montserrat",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "100 900",
+  style: "normal",
   display: "swap",
+  adjustFontFallback: "Arial",
 });
 
 const SITE_URL = getSiteUrl() || DEFAULT_SITE_URL;
