@@ -251,7 +251,7 @@ export default function ProfilePage() {
             </aside>
 
             <section className="col-span-1 md:col-span-3 space-y-8">
-              <div className="rounded-xl bg-white p-6 sm:p-8 border border-[#B99A64]/45 shadow-sm">
+              <div className="rounded-2xl bg-white p-6 sm:p-8 border border-[#B99A64]/45 shadow-sm">
                 <h2 className="text-xl font-heading text-[#271D1E] mb-6">Account Details</h2>
                 {isEditingProfile ? (
                   <form onSubmit={handleSaveProfile} className="space-y-4">
@@ -338,7 +338,7 @@ export default function ProfilePage() {
               )}
             </div>
 
-            <div className="rounded-xl bg-white p-6 md:p-8 border border-[#B99A64]/45 shadow-sm">
+            <div className="rounded-2xl bg-white p-6 md:p-8 border border-[#B99A64]/45 shadow-sm">
               <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
                 <div>
                   <h2 className="text-xl font-heading text-[#271D1E]">Saved Addresses</h2>
@@ -365,7 +365,7 @@ export default function ProfilePage() {
               ) : (
                 <div className="grid gap-4">
                   {addresses.map((address) => (
-                    <div key={address.id} className="rounded-xl border border-[#B99A64]/45 bg-[#E8D7CC]/45 p-5 text-sm font-sans">
+                    <div key={address.id} className="rounded-2xl border border-[#B99A64]/45 bg-[#E8D7CC]/45 p-5 text-sm font-sans">
                       <div className="flex items-start justify-between gap-4">
                         <div className="space-y-1 text-[#5D4A4B]">
                           <div className="flex items-center gap-3">

@@ -70,7 +70,7 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="relative aspect-square overflow-hidden bg-[#E8D7CC]/45 border border-[#B99A64]/45 shadow-sm">
+        <div className="relative aspect-square overflow-hidden rounded-2xl bg-[#E8D7CC]/45 border border-[#B99A64]/45 shadow-sm">
           <Image
             src="https://res.cloudinary.com/zivp4yyq/image/upload/f_auto/q_auto/IMG_20261118_113451.jpg.jpg"
             alt="Lily Luxora demi-fine jewellery"
@@ -93,7 +93,7 @@ export default function AboutPage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="rounded-xl border border-[#B99A64]/40 bg-white p-6 shadow-xs flex flex-col items-center text-center gap-3">
+          <div className="rounded-2xl border border-[#B99A64]/40 bg-white p-6 shadow-xs flex flex-col items-center text-center gap-3">
             <div className="w-12 h-12 rounded-full bg-[#E8D7CC]/75 flex items-center justify-center text-[#863D46] mb-1">
               <Droplets className="w-5 h-5 stroke-[1.75]" />
             </div>
@@ -103,7 +103,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#B99A64]/40 bg-white p-6 shadow-xs flex flex-col items-center text-center gap-3">
+          <div className="rounded-2xl border border-[#B99A64]/40 bg-white p-6 shadow-xs flex flex-col items-center text-center gap-3">
             <div className="w-12 h-12 rounded-full bg-[#E8D7CC]/75 flex items-center justify-center text-[#863D46] mb-1">
               <Shield className="w-5 h-5 stroke-[1.75]" />
             </div>
@@ -113,7 +113,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#B99A64]/40 bg-white p-6 shadow-xs flex flex-col items-center text-center gap-3">
+          <div className="rounded-2xl border border-[#B99A64]/40 bg-white p-6 shadow-xs flex flex-col items-center text-center gap-3">
             <div className="w-12 h-12 rounded-full bg-[#E8D7CC]/75 flex items-center justify-center text-[#863D46] mb-1">
               <Sparkles className="w-5 h-5 stroke-[1.75]" />
             </div>
@@ -123,7 +123,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#B99A64]/40 bg-white p-6 shadow-xs flex flex-col items-center text-center gap-3">
+          <div className="rounded-2xl border border-[#B99A64]/40 bg-white p-6 shadow-xs flex flex-col items-center text-center gap-3">
             <div className="w-12 h-12 rounded-full bg-[#E8D7CC]/75 flex items-center justify-center text-[#863D46] mb-1">
               <Gem className="w-5 h-5 stroke-[1.75]" />
             </div>

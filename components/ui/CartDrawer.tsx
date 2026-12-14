@@ -87,9 +87,9 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
             items.map((item) => (
               <div
                 key={`${item.id}-${item.variantId || 'default'}`}
-                className="flex gap-4 p-3.5 rounded-xl bg-white border border-[#B99A64]/35 shadow-xs"
+                className="flex gap-4 p-3.5 rounded-2xl bg-white border border-[#B99A64]/35 shadow-xs"
               >
-                <div className="relative aspect-square w-20 bg-[#E8D7CC]/40 flex-shrink-0 overflow-hidden border border-[#B99A64]/35">
+                <div className="relative aspect-square w-20 rounded-xl bg-[#E8D7CC]/40 flex-shrink-0 overflow-hidden border border-[#B99A64]/35">
                   {item.image && <Image src={item.image} alt={item.name} fill className="object-cover" sizes="80px" />}
                 </div>
 
@@ -118,7 +118,7 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                         <span className="text-[#7D686A] text-[11px] font-sans">{item.variantLabel}</span>
                       )}
                       {item.is_free_delivery && (
-                        <span className="text-[9px] font-sans font-semibold uppercase tracking-wider text-[#561E26] bg-[#E8D7CC]/70 px-1.5 py-0.5">
+                        <span className="rounded-full text-[9px] font-sans font-semibold uppercase tracking-wider text-[#561E26] bg-[#E8D7CC]/70 px-2 py-0.5">
                           Free Delivery
                         </span>
                       )}

@@ -34,7 +34,7 @@ export function Footer() {
 
           <form onSubmit={handleSubscribe} className="max-w-md mx-auto pt-2 flex flex-col sm:flex-row gap-2.5">
             {subscribed ? (
-              <div className="w-full py-3 px-4 bg-[#F9F7F0] border border-[#B99A64] text-[#271D1E] flex items-center justify-center gap-2 text-xs font-sans tracking-wide">
+              <div className="w-full py-3 px-4 rounded-xl bg-[#F9F7F0] border border-[#B99A64] text-[#271D1E] flex items-center justify-center gap-2 text-xs font-sans tracking-wide">
                 <CheckCircle2 className="h-4 w-4 text-[#863D46]" />
                 <span>Thank you for joining. Welcome to Lily Luxora.</span>
               </div>
@@ -46,11 +46,11 @@ export function Footer() {
                   placeholder="Enter your email address"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="flex-1 bg-[#F9F7F0] border border-[#B99A64] px-4 py-2.5 text-xs font-sans text-[#271D1E] placeholder:text-[#7D686A] focus:outline-none focus:border-[#863D46] transition-colors rounded-sm"
+                  className="flex-1 bg-[#F9F7F0] border border-[#B99A64] px-4 py-2.5 text-xs font-sans text-[#271D1E] placeholder:text-[#7D686A] focus:outline-none focus:border-[#863D46] transition-colors rounded-xl"
                 />
                 <button
                   type="submit"
-                  className="bg-[#863D46] hover:bg-[#561E26] text-[#F9F7F0] px-6 py-2.5 text-xs font-sans font-semibold uppercase tracking-[0.14em] transition-colors flex items-center justify-center gap-2 rounded-sm"
+                  className="bg-[#863D46] hover:bg-[#561E26] text-[#F9F7F0] px-6 py-2.5 text-xs font-sans font-semibold uppercase tracking-[0.14em] transition-colors flex items-center justify-center gap-2 rounded-xl"
                 >
                   <span>Subscribe</span>
                   <Send className="h-3 w-3" />

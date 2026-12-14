@@ -81,10 +81,10 @@ export function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <article className="group flex flex-col justify-between min-w-0">
-      {/* Crisp 1:1 Square Product Frame — clean full-bleed photo shape fused with Regal Old-UI details */}
+    <article className="group flex flex-col justify-between min-w-0 rounded-2xl bg-white border border-[#B99A64]/40 p-2 sm:p-3 shadow-xs transition-all duration-300 hover:border-[#863D46]/55 hover:shadow-sm">
+      {/* Crisp 1:1 Square Product Frame inside Rounded Regal Card */}
       <div>
-        <div className="relative aspect-square w-full overflow-hidden bg-[#E8D7CC]/45 border border-[#B99A64]/35">
+        <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#E8D7CC]/45 border border-[#B99A64]/25">
           <Link href={`/product/${product.slug}`} className="block h-full w-full">
             <Image
               src={product.image}
@@ -165,7 +165,7 @@ export function ProductCard({ product }: ProductCardProps) {
         type="button"
         onClick={handleQuickAdd}
         disabled={isSoldOut}
-        className={`mt-2.5 w-full rounded-full py-2.5 px-3 text-[11px] font-sans font-semibold uppercase tracking-[0.1em] flex items-center justify-center gap-2 transition-all shadow-xs ${
+        className={`mt-2.5 w-full rounded-full py-2.5 px-2.5 sm:px-3 text-[10px] sm:text-[11px] font-sans font-semibold uppercase tracking-[0.08em] sm:tracking-[0.1em] flex items-center justify-center gap-1.5 sm:gap-2 transition-all shadow-xs ${
           isSoldOut
             ? 'bg-[#E8D7CC]/75 text-[#7D686A] cursor-not-allowed'
             : addedAnimation

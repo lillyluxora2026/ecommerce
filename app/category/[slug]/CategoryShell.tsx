@@ -176,7 +176,7 @@ export default function CategoryShell({ slug }: CategoryShellProps) {
       <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-12 py-8 md:py-12">
         {/* Category Banner */}
         {categoryBanner ? (
-          <section className="relative mb-8 overflow-hidden rounded-xl bg-white border border-[#B99A64]/45 shadow-sm">
+          <section className="relative mb-8 overflow-hidden rounded-2xl bg-white border border-[#B99A64]/45 shadow-sm">
             <div className="relative min-h-[240px] md:min-h-[320px]">
               {categoryBanner.bannerMobileImage &&
               categoryBanner.bannerMobileImage !== categoryBanner.bannerImage ? (
@@ -286,10 +286,10 @@ export default function CategoryShell({ slug }: CategoryShellProps) {
         {loading ? (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 md:gap-6">
             {Array(8).fill(0).map((_, i) => (
-              <div key={i} className="space-y-2.5">
-                <div className="aspect-square animate-pulse bg-[#E8D7CC]/60" />
-                <div className="h-4 w-3/4 animate-pulse bg-[#E8D7CC]/50" />
-                <div className="h-4 w-1/2 animate-pulse bg-[#E8D7CC]/50" />
+              <div key={i} className="rounded-2xl border border-[#B99A64]/30 bg-white p-2 sm:p-3 space-y-2.5 shadow-xs">
+                <div className="aspect-square animate-pulse rounded-xl bg-[#E8D7CC]/60" />
+                <div className="h-4 w-3/4 animate-pulse rounded bg-[#E8D7CC]/50" />
+                <div className="h-4 w-1/2 animate-pulse rounded bg-[#E8D7CC]/50" />
               </div>
             ))}
           </div>

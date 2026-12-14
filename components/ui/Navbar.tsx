@@ -129,7 +129,7 @@ export function Navbar() {
                 </Link>
 
                 {shopDropdown && (
-                  <div className="absolute top-full left-0 w-52 bg-white border border-[#B99A64]/45 shadow-lg py-2 rounded-sm z-50">
+                  <div className="absolute top-full left-0 w-52 bg-white border border-[#B99A64]/45 shadow-lg py-2 rounded-xl z-50">
                     <Link
                       href="/products"
                       className="block px-4 py-2 text-xs font-sans text-[#271D1E] hover:bg-[#F9F7F0] hover:text-[#863D46]"
@@ -196,7 +196,7 @@ export function Navbar() {
                 </Link>
 
                 {collectionsDropdown && (
-                  <div className="absolute top-full left-0 w-52 bg-white border border-[#B99A64]/45 shadow-lg py-2 rounded-sm z-50">
+                  <div className="absolute top-full left-0 w-52 bg-white border border-[#B99A64]/45 shadow-lg py-2 rounded-xl z-50">
                     <Link
                       href="/category/necklaces"
                       className="block px-4 py-2 text-xs font-sans text-[#271D1E] hover:bg-[#F9F7F0] hover:text-[#863D46]"

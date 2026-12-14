@@ -169,9 +169,9 @@ export default async function Home() {
               <Link
                 key={cat.name}
                 href={cat.href}
-                className="group flex flex-col items-start min-w-0 transition-transform duration-300 hover:-translate-y-0.5"
+                className="group flex flex-col items-start min-w-0 rounded-2xl bg-white border border-[#B99A64]/40 p-2 sm:p-3 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#863D46]/55 hover:shadow-sm"
               >
-                <div className="relative aspect-square w-full overflow-hidden bg-[#E8D7CC]/45 border border-[#B99A64]/35">
+                <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#E8D7CC]/45 border border-[#B99A64]/25">
                   <Image
                     src={cat.image}
                     alt={cat.name}
@@ -191,7 +191,7 @@ export default async function Home() {
 
         {/* ─── 3. BRAND BENEFITS STRIP ───────────────────────────────── */}
         <section className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-12 py-5 sm:py-6">
-          <div className="rounded-xl bg-[#E8D7CC]/75 border border-[#B99A64]/50 px-5 sm:px-8 py-5 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div className="rounded-2xl bg-[#E8D7CC]/75 border border-[#B99A64]/50 px-5 sm:px-8 py-5 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 shadow-xs">
             <div className="flex items-center gap-3">
               <Droplets className="w-5 h-5 sm:w-6 sm:h-6 text-[#863D46] stroke-[1.6] shrink-0" />
               <div className="flex flex-col">
@@ -276,7 +276,7 @@ export default async function Home() {
 
         {/* ─── 5. NEW ARRIVALS CAMPAIGN BANNER ────────────────────────── */}
         <section className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-12 py-6 sm:py-8">
-          <div className="grid grid-cols-1 md:grid-cols-12 items-center overflow-hidden bg-[#E8D7CC]/80 border border-[#B99A64]/45 shadow-xs">
+          <div className="grid grid-cols-1 md:grid-cols-12 items-center overflow-hidden rounded-2xl bg-[#E8D7CC]/80 border border-[#B99A64]/45 shadow-xs">
             <div className="md:col-span-6 relative aspect-square sm:aspect-[4/3] w-full h-full">
               <Image
                 src={storyImage}
@@ -324,7 +324,7 @@ export default async function Home() {
             {REVIEWS.map((rev) => (
               <div
                 key={rev.id}
-                className="flex flex-col justify-between gap-3 rounded-xl bg-white border border-[#B99A64]/40 p-5 shadow-xs"
+                className="flex flex-col justify-between gap-3 rounded-2xl bg-white border border-[#B99A64]/40 p-5 shadow-xs"
               >
                 <div className="space-y-2">
                   <div className="flex items-center gap-0.5 text-[#B99A64]" aria-label="5 out of 5 stars">
@@ -368,7 +368,7 @@ export default async function Home() {
                 href="https://www.instagram.com/lilyluxora/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative aspect-square overflow-hidden bg-[#E8D7CC]/45 border border-[#B99A64]/35 block"
+                className="group relative aspect-square overflow-hidden rounded-2xl bg-[#E8D7CC]/45 border border-[#B99A64]/40 shadow-xs block"
               >
                 <Image
                   src={item.image}

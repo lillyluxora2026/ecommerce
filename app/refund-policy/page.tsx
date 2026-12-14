@@ -20,7 +20,7 @@ export default function RefundPolicyPage() {
           </h1>
         </div>
 
-        <div className="rounded-xl bg-[#E8D7CC]/65 border border-[#B99A64]/50 p-6 md:p-8 mb-8">
+        <div className="rounded-2xl bg-[#E8D7CC]/65 border border-[#B99A64]/50 p-6 md:p-8 mb-8">
           <h2 className="text-[#271D1E] text-xl font-heading mb-2 flex items-center gap-2.5">
             <ShieldAlert className="w-5 h-5 text-[#863D46]" strokeWidth={1.5} />
             <span>Important Hygiene &amp; Final Sale Notice</span>
@@ -34,21 +34,21 @@ export default function RefundPolicyPage() {
         </div>
 
         <div className="space-y-6 font-sans text-sm sm:text-base text-[#5D4A4B] leading-relaxed">
-          <section className="rounded-xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-3 shadow-sm">
+          <section className="rounded-2xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-3 shadow-sm">
             <h2 className="text-xl font-heading text-[#271D1E]">Payment Policy</h2>
             <p>
               <strong className="text-[#271D1E] font-semibold">Cash on Delivery (COD) is not available.</strong> Every order is completed securely online via Razorpay (UPI, Credit/Debit Cards, Net Banking, and Wallets) before dispatch.
             </p>
           </section>
 
-          <section className="rounded-xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-3 shadow-sm">
+          <section className="rounded-2xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-3 shadow-sm">
             <h2 className="text-xl font-heading text-[#271D1E]">Returns &amp; Refunds</h2>
             <p>
               Because our demi-fine pieces are crafted for direct skin contact, we cannot accept returns, size exchanges, or monetary refunds for change of mind or incorrect size selection. Please review product measurements and finish details carefully before checking out.
             </p>
           </section>
 
-          <section className="rounded-xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-3 shadow-sm">
+          <section className="rounded-2xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-3 shadow-sm">
             <h2 className="text-xl font-heading text-[#271D1E]">Damaged or Incorrect Pieces</h2>
             <p>
               In the rare event your order arrives damaged in transit or contains an incorrect piece, please write to{' '}
@@ -65,7 +65,7 @@ export default function RefundPolicyPage() {
             </p>
           </section>
 
-          <section className="rounded-xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-3 shadow-sm">
+          <section className="rounded-2xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-3 shadow-sm">
             <h2 className="text-xl font-heading text-[#271D1E]">Order Cancellation</h2>
             <p>
               Orders may only be cancelled prior to courier dispatch. Once your jewellery parcel has been handed over to our delivery partner, cancellations are no longer possible. Contact{' '}

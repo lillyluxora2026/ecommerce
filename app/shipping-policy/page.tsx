@@ -20,7 +20,7 @@ export default function ShippingPolicyPage() {
         </div>
 
         <div className="space-y-6 font-sans text-sm sm:text-base text-[#5D4A4B] leading-relaxed">
-          <section className="rounded-xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-5 shadow-sm">
+          <section className="rounded-2xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-5 shadow-sm">
             <h2 className="text-xl font-heading text-[#271D1E] border-b border-[#B99A64]/35 pb-3">Shipping &amp; Delivery</h2>
             <div className="space-y-4">
               <div>
@@ -46,7 +46,7 @@ export default function ShippingPolicyPage() {
             </div>
           </section>
 
-          <section className="rounded-xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-5 shadow-sm">
+          <section className="rounded-2xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-5 shadow-sm">
             <h2 className="text-xl font-heading text-[#271D1E] border-b border-[#B99A64]/35 pb-3">Payments &amp; Security</h2>
             <div className="space-y-4">
               <div>
@@ -60,7 +60,7 @@ export default function ShippingPolicyPage() {
             </div>
           </section>
 
-          <section className="rounded-xl bg-[#E8D7CC]/55 border border-[#B99A64]/45 p-6 sm:p-8 space-y-4">
+          <section className="rounded-2xl bg-[#E8D7CC]/55 border border-[#B99A64]/45 p-6 sm:p-8 space-y-4">
             <h2 className="text-xl font-heading text-[#271D1E] border-b border-[#B99A64]/40 pb-3">18K PVD Care &amp; Concierge Support</h2>
             <p>
               Every Lily Luxora piece is crafted with hypoallergenic 316L stainless steel and coated with durable 18K PVD gold for daily waterproof, anti-tarnish wear. Need assistance with an order? Message our concierge on WhatsApp or email{' '}

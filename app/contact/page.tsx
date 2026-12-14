@@ -37,7 +37,7 @@ export default function ContactPage() {
             href="https://wa.me/916282660237"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex flex-col items-center text-center p-8 bg-white rounded-xl border border-[#B99A64]/40 shadow-xs hover:border-[#863D46] transition-all"
+            className="group flex flex-col items-center text-center p-8 bg-white rounded-2xl border border-[#B99A64]/40 shadow-xs hover:border-[#863D46] transition-all"
           >
             <div className="w-12 h-12 rounded-full bg-[#E8D7CC]/75 flex items-center justify-center text-[#863D46] mb-5 group-hover:scale-105 transition-transform">
               <MessageSquare className="w-5 h-5 stroke-[1.75]" />
@@ -55,7 +55,7 @@ export default function ContactPage() {
             href="https://www.instagram.com/lilyluxora"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex flex-col items-center text-center p-8 bg-white rounded-xl border border-[#B99A64]/40 shadow-xs hover:border-[#863D46] transition-all"
+            className="group flex flex-col items-center text-center p-8 bg-white rounded-2xl border border-[#B99A64]/40 shadow-xs hover:border-[#863D46] transition-all"
           >
             <div className="w-12 h-12 rounded-full bg-[#E8D7CC]/75 flex items-center justify-center text-[#863D46] mb-5 group-hover:scale-105 transition-transform">
               <Instagram className="w-5 h-5 stroke-[1.75]" />
@@ -71,7 +71,7 @@ export default function ContactPage() {
 
           <a
             href="mailto:support@lilyluxora.com"
-            className="group flex flex-col items-center text-center p-8 bg-white rounded-xl border border-[#B99A64]/40 shadow-xs hover:border-[#863D46] transition-all"
+            className="group flex flex-col items-center text-center p-8 bg-white rounded-2xl border border-[#B99A64]/40 shadow-xs hover:border-[#863D46] transition-all"
           >
             <div className="w-12 h-12 rounded-full bg-[#E8D7CC]/75 flex items-center justify-center text-[#863D46] mb-5 group-hover:scale-105 transition-transform">
               <Mail className="w-5 h-5 stroke-[1.75]" />
@@ -86,7 +86,7 @@ export default function ContactPage() {
           </a>
         </div>
 
-        <div className="rounded-xl border border-[#B99A64]/45 bg-[#E8D7CC]/75 p-8 md:p-10 shadow-xs grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div className="rounded-2xl border border-[#B99A64]/45 bg-[#E8D7CC]/75 p-8 md:p-10 shadow-xs grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
           <div className="space-y-4">
             <span className="text-[#863D46] uppercase tracking-[0.2em] text-xs font-sans font-semibold block">
               Concierge Hours

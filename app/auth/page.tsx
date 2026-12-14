@@ -11,7 +11,7 @@ import type { User } from '@supabase/supabase-js';
 function AuthPageFallback() {
   return (
     <main className="w-full bg-[#F9F7F0] text-[#271D1E] min-h-screen flex flex-col justify-center items-center py-24 px-4">
-      <div className="max-w-md w-full rounded-xl bg-white p-8 border border-[#B99A64]/45 text-center shadow-sm">
+      <div className="max-w-md w-full rounded-2xl bg-white p-8 border border-[#B99A64]/45 text-center shadow-sm">
         <p className="text-sm font-sans text-[#5D4A4B] animate-pulse">Loading sign in...</p>
       </div>
     </main>

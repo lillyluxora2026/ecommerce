@@ -127,7 +127,7 @@ export function ProductActions({ product, isStickyMobile, selectedVariant }: Pro
           </NoticeBanner>
         ) : null}
 
-        <div className="flex items-center justify-between rounded-xl border border-[#B99A64]/45 bg-white px-4 py-3 font-sans">
+        <div className="flex items-center justify-between rounded-2xl border border-[#B99A64]/45 bg-white px-4 py-3 font-sans">
           <div>
             <div className="text-[11px] uppercase tracking-[0.2em] text-[#5D4A4B]">Quantity</div>
             <div className="mt-1 text-xs sm:text-sm text-[#5D4A4B]">

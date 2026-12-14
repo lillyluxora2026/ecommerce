@@ -357,7 +357,7 @@ export function ProductsClient({
           </div>
 
           {/* Search bar */}
-          <div className="rounded-xl border border-[#B99A64]/45 bg-white p-3.5 shadow-xs">
+          <div className="rounded-2xl border border-[#B99A64]/45 bg-white p-3.5 shadow-xs">
             <div className="flex items-center gap-3">
               <Search className="h-4 w-4 shrink-0 text-[#863D46]" />
               <input

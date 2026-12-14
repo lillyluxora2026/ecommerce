@@ -106,7 +106,7 @@ export function HomeHeroCarousel({ slides }: HomeHeroCarouselProps) {
 
         {/* Right: Crisp Framed Square/Editorial Hero Media */}
         <div className="lg:col-span-6 order-1 lg:order-2">
-          <div className="relative aspect-square sm:aspect-[5/4] w-full overflow-hidden border border-[#B99A64]/45 bg-[#E8D7CC] shadow-sm">
+          <div className="relative aspect-square sm:aspect-[5/4] w-full overflow-hidden rounded-2xl border border-[#B99A64]/45 bg-[#E8D7CC] shadow-sm">
             {slides.map((slide, index) => {
               const isFirst = index === 0;
               const hasDistinctMobileImage =

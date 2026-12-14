@@ -196,7 +196,7 @@ export default function VariantSelectorShell({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16">
           {/* Left: Crisp 1:1 Square Product Gallery */}
           <div className="space-y-3">
-            <div className="relative aspect-square w-full bg-[#E8D7CC]/40 border border-[#B99A64]/45 overflow-hidden shadow-sm">
+            <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-[#E8D7CC]/40 border border-[#B99A64]/45 shadow-sm">
               <Image
                 key={activeImage}
                 src={activeImage}
@@ -229,7 +229,7 @@ export default function VariantSelectorShell({
                       key={`${img}-${i}`}
                       type="button"
                       onClick={() => setActiveImageIndex(i)}
-                      className={`relative aspect-square overflow-hidden bg-white transition-all ${
+                      className={`relative aspect-square overflow-hidden rounded-xl bg-white transition-all ${
                         isActive
                           ? "border-2 border-[#863D46] shadow-sm"
                           : "border border-[#B99A64]/40 hover:border-[#863D46]/70"
@@ -351,7 +351,7 @@ export default function VariantSelectorShell({
                             >
                               <span className="flex items-center gap-3">
                                 {optionImage && (
-                                  <span className="relative w-8 h-8 overflow-hidden flex-shrink-0 border border-[#B99A64]/40">
+                                  <span className="relative w-8 h-8 overflow-hidden rounded-lg flex-shrink-0 border border-[#B99A64]/40">
                                     <Image src={optionImage} alt={val} fill className="object-cover" sizes="32px" />
                                   </span>
                                 )}
@@ -408,7 +408,7 @@ export default function VariantSelectorShell({
             </div>
 
             {/* Brand Benefits Trust Badges */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8 py-5 border-y border-[#B99A64]/40 bg-[#E8D7CC]/55 rounded-xl px-4">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8 py-5 border-y border-[#B99A64]/40 bg-[#E8D7CC]/55 rounded-2xl px-4">
               <div className="flex flex-col items-center gap-1.5 text-center">
                 <Droplets className="w-5 h-5 text-[#863D46] stroke-[1.6]" />
                 <span className="text-[11px] font-sans font-semibold text-[#271D1E]">Waterproof</span>

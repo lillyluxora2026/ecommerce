@@ -20,7 +20,7 @@ export default function PrivacyPolicyPage() {
         </div>
 
         <div className="space-y-6 font-sans text-sm sm:text-base text-[#5D4A4B] leading-relaxed">
-          <section className="rounded-xl bg-[#E8D7CC]/55 border border-[#B99A64]/45 p-6 sm:p-8 space-y-3">
+          <section className="rounded-2xl bg-[#E8D7CC]/55 border border-[#B99A64]/45 p-6 sm:p-8 space-y-3">
             <p>
               This Privacy Policy explains how Lily Luxora collects, uses, stores, and protects your personal information when you visit our storefront, browse our collections, or complete a purchase.
             </p>
@@ -29,14 +29,14 @@ export default function PrivacyPolicyPage() {
             </p>
           </section>
 
-          <section className="rounded-xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-3 shadow-sm">
+          <section className="rounded-2xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-3 shadow-sm">
             <h2 className="text-xl font-heading text-[#271D1E]">User Acceptance</h2>
             <p>
               By accessing or using the Lily Luxora storefront, you consent to the collection and processing of your information in accordance with this Privacy Policy and applicable Indian data protection laws, including the Information Technology Act, 2000.
             </p>
           </section>
 
-          <section className="rounded-xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-3 shadow-sm">
+          <section className="rounded-2xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-3 shadow-sm">
             <h2 className="text-xl font-heading text-[#271D1E]">Information We Collect</h2>
             <ol className="list-decimal pl-5 space-y-2.5">
               <li>
@@ -48,7 +48,7 @@ export default function PrivacyPolicyPage() {
             </ol>
           </section>
 
-          <section className="rounded-xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-3 shadow-sm">
+          <section className="rounded-2xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-3 shadow-sm">
             <h2 className="text-xl font-heading text-[#271D1E]">How We Use Your Information</h2>
             <ul className="list-disc pl-5 space-y-2">
               <li>To fulfil, pack, and deliver your demi-fine jewellery orders across India.</li>
@@ -58,7 +58,7 @@ export default function PrivacyPolicyPage() {
             </ul>
           </section>
 
-          <section className="rounded-xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-3 shadow-sm">
+          <section className="rounded-2xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-3 shadow-sm">
             <h2 className="text-xl font-heading text-[#271D1E]">Cookies &amp; Analytics</h2>
             <ul className="list-disc pl-5 space-y-2">
               <li>Essential browser storage is used strictly to preserve your shopping bag and wishlist experience.</li>

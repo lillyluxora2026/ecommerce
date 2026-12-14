@@ -70,9 +70,9 @@ export default function CategoryPage() {
             <Link
               key={cat.name}
               href={cat.href}
-              className="group flex flex-col min-w-0 transition-transform duration-300 hover:-translate-y-0.5"
+              className="group flex flex-col min-w-0 rounded-2xl bg-white border border-[#B99A64]/40 p-2.5 sm:p-3 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#863D46]/55 hover:shadow-sm"
             >
-              <div className="relative aspect-square w-full overflow-hidden bg-[#E8D7CC]/45 border border-[#B99A64]/40">
+              <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#E8D7CC]/45 border border-[#B99A64]/25">
                 <Image
                   src={cat.image}
                   alt={cat.name}
@@ -108,7 +108,7 @@ export default function CategoryPage() {
               {categories.map((cat) => (
                 <div
                   key={cat.id}
-                  className="rounded-xl border border-[#B99A64]/40 bg-white p-6 shadow-xs flex flex-col justify-between"
+                  className="rounded-2xl border border-[#B99A64]/40 bg-white p-6 shadow-xs flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">

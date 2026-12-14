@@ -963,7 +963,7 @@ export default function CheckoutPage() {
         {items.map((item) => (
           <div key={`${item.id}-${item.variantId || 'default'}`} className="flex items-center gap-4">
             <div className="relative aspect-square h-16 w-16 shrink-0">
-              <div className="relative h-full w-full overflow-hidden border border-[#B99A64]/45 bg-white">
+              <div className="relative h-full w-full overflow-hidden rounded-xl border border-[#B99A64]/45 bg-white">
                 {item.image ? (
                   <Image src={item.image} alt={item.name} fill sizes="64px" className="object-cover" />
                 ) : (
@@ -1150,7 +1150,7 @@ export default function CheckoutPage() {
                     savedAddresses.map((address) => (
                       <div
                         key={address.id}
-                        className={`flex items-start justify-between gap-4 rounded-xl border p-4 transition-colors ${
+                        className={`flex items-start justify-between gap-4 rounded-2xl border p-4 transition-colors ${
                           selectedAddressId === address.id ? 'border-[#863D46] bg-[#E8D7CC]/55' : 'border-[#B99A64]/45 bg-white'
                         }`}
                       >
@@ -1269,11 +1269,11 @@ export default function CheckoutPage() {
             <section>
               <h2 className="mb-4 text-xl font-heading text-[#271D1E]">Shipping method</h2>
               {shippingQuote === null ? (
-                <div className="rounded-xl border border-[#B99A64]/45 bg-[#E8D7CC]/45 px-4 py-4 text-[#5D4A4B]">
+                <div className="rounded-2xl border border-[#B99A64]/45 bg-[#E8D7CC]/45 px-4 py-4 text-[#5D4A4B]">
                   Select your state to see the delivery charge. Orders of {formatMoney(shippingSettings.freeShippingThreshold)} and above ship free.
                 </div>
               ) : (
-                <div className="flex items-center justify-between gap-4 rounded-xl border border-[#863D46]/65 bg-[#E8D7CC]/55 px-4 py-4">
+                <div className="flex items-center justify-between gap-4 rounded-2xl border border-[#863D46]/65 bg-[#E8D7CC]/55 px-4 py-4">
                   <span className="flex items-center gap-3">
                     <Truck className="h-5 w-5 shrink-0 text-[#863D46]" strokeWidth={1.5} />
                     <span>
@@ -1307,7 +1307,7 @@ export default function CheckoutPage() {
                 </div>
               )}
 
-              <div className="overflow-hidden rounded-xl border border-[#B99A64]/60 bg-white shadow-sm">
+              <div className="overflow-hidden rounded-2xl border border-[#B99A64]/60 bg-white shadow-sm">
                 <div className="flex items-center justify-between gap-4 bg-[#E8D7CC]/55 px-4 py-4">
                   <span className="font-semibold text-[#271D1E]">Razorpay Secure</span>
                   <span className="text-xs text-[#5D4A4B]">UPI · Cards · Netbanking · Wallets</span>

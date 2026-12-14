@@ -59,8 +59,8 @@ export function PreorderModal({
           </button>
         </div>
 
-        <div className="flex gap-4 mb-6 rounded-xl bg-white border border-[#B99A64]/40 p-3.5">
-          <div className="relative aspect-square w-20 overflow-hidden bg-[#E8D7CC]/45 shrink-0 border border-[#B99A64]/35">
+        <div className="flex gap-4 mb-6 rounded-2xl bg-white border border-[#B99A64]/40 p-3.5">
+          <div className="relative aspect-square w-20 overflow-hidden rounded-xl bg-[#E8D7CC]/45 shrink-0 border border-[#B99A64]/35">
              <Image src={product.image || '/images/placeholders/product-fallback.svg'} alt={product.name} fill className="object-cover" />
           </div>
           <div className="flex flex-col justify-center">

@@ -182,7 +182,7 @@ export function CouponModal({ isOpen, onClose, onApply, cartTotal }: CouponModal
 
             <div className="max-h-64 space-y-3 overflow-y-auto pr-1">
               {couponsLoading ? (
-                <div className="rounded-xl border border-[#B99A64]/45 bg-white p-4 text-xs text-[#5D4A4B]">
+                <div className="rounded-2xl border border-[#B99A64]/45 bg-white p-4 text-xs text-[#5D4A4B]">
                   Loading available offers...
                 </div>
               ) : eligibleCoupons.length > 0 ? (
@@ -191,7 +191,7 @@ export function CouponModal({ isOpen, onClose, onApply, cartTotal }: CouponModal
                     key={coupon.id}
                     type="button"
                     onClick={() => applyCoupon(coupon)}
-                    className="w-full rounded-xl border border-[#B99A64]/45 bg-white p-4 text-left transition-all hover:border-[#863D46] hover:shadow-xs"
+                    className="w-full rounded-2xl border border-[#B99A64]/45 bg-white p-4 text-left transition-all hover:border-[#863D46] hover:shadow-xs"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div>
@@ -220,7 +220,7 @@ export function CouponModal({ isOpen, onClose, onApply, cartTotal }: CouponModal
                   </button>
                 ))
               ) : (
-                <div className="rounded-xl border border-[#B99A64]/45 bg-[#E8D7CC]/45 p-4 text-xs sm:text-sm text-[#5D4A4B]">
+                <div className="rounded-2xl border border-[#B99A64]/45 bg-[#E8D7CC]/45 p-4 text-xs sm:text-sm text-[#5D4A4B]">
                   No eligible coupons for this bag total right now.
                 </div>
               )}

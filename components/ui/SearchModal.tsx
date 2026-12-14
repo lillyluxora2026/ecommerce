@@ -332,7 +332,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                       key={term}
                       type="button"
                       onClick={() => setQuery(term)}
-                      className="flex w-full items-center justify-between rounded-xl border border-[#B99A64]/45 bg-white px-4 py-3 text-left text-xs sm:text-sm text-[#271D1E] transition-colors hover:border-[#863D46]"
+                      className="flex w-full items-center justify-between rounded-2xl border border-[#B99A64]/45 bg-white px-4 py-3 text-left text-xs sm:text-sm text-[#271D1E] transition-colors hover:border-[#863D46]"
                     >
                       <span>{term}</span>
                       <ArrowRight className="h-4 w-4 text-[#863D46]" />
@@ -383,11 +383,11 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                         closeSearch();
                       }}
                       className={cn(
-                        'group flex items-center gap-4 rounded-xl border border-[#B99A64]/40 bg-white p-3.5 transition-all hover:border-[#863D46] hover:shadow-xs',
+                        'group flex items-center gap-4 rounded-2xl border border-[#B99A64]/40 bg-white p-3.5 transition-all hover:border-[#863D46] hover:shadow-xs',
                         activeIndex === index && 'border-[#863D46] bg-[#E8D7CC]/40'
                       )}
                     >
-                      <div className="relative aspect-square h-20 w-20 overflow-hidden bg-[#E8D7CC]/45 border border-[#B99A64]/35 shrink-0">
+                      <div className="relative aspect-square h-20 w-20 overflow-hidden rounded-xl bg-[#E8D7CC]/45 border border-[#B99A64]/35 shrink-0">
                         <Image
                           src={product.image}
                           alt={product.name}

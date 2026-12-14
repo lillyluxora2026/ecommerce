@@ -63,7 +63,7 @@ export default function CartPage() {
           </div>
 
           {/* Free Shipping Tracker */}
-          <div className="mb-10 rounded-xl bg-[#E8D7CC]/75 border border-[#B99A64]/45 p-4 sm:p-5 shadow-xs">
+          <div className="mb-10 rounded-2xl bg-[#E8D7CC]/75 border border-[#B99A64]/45 p-4 sm:p-5 shadow-xs">
             <div className="flex items-center justify-between text-xs sm:text-sm font-sans mb-2">
               <span className="inline-flex items-center gap-2 font-medium text-[#271D1E]">
                 <Truck className="w-4 h-4 text-[#863D46]" />
@@ -91,9 +91,9 @@ export default function CartPage() {
               {items.map((item) => (
                 <div
                   key={`${item.id}-${item.variantId || 'default'}`}
-                  className="flex gap-4 sm:gap-6 bg-white rounded-xl border border-[#B99A64]/35 p-4 sm:p-5 shadow-xs transition-all hover:border-[#863D46]/50"
+                  className="flex gap-4 sm:gap-6 bg-white rounded-2xl border border-[#B99A64]/35 p-4 sm:p-5 shadow-xs transition-all hover:border-[#863D46]/50"
                 >
-                  <div className="relative aspect-square w-24 sm:w-28 overflow-hidden bg-[#E8D7CC]/45 border border-[#B99A64]/35 flex-shrink-0">
+                  <div className="relative aspect-square w-24 sm:w-28 overflow-hidden rounded-xl bg-[#E8D7CC]/45 border border-[#B99A64]/35 flex-shrink-0">
                     {item.image ? (
                       <Image src={item.image} alt={item.name} fill className="object-cover" sizes="112px" />
                     ) : (
@@ -119,7 +119,7 @@ export default function CartPage() {
                           {item.variantLabel || '18K PVD Gold'}
                         </span>
                         {item.is_free_delivery && (
-                          <span className="text-[10px] font-sans font-semibold uppercase tracking-wider text-[#561E26] bg-[#E8D7CC]/80 px-2 py-0.5 rounded">
+                          <span className="text-[10px] font-sans font-semibold uppercase tracking-wider text-[#561E26] bg-[#E8D7CC]/80 px-2.5 py-0.5 rounded-full">
                             Free Shipping
                           </span>
                         )}
@@ -160,7 +160,7 @@ export default function CartPage() {
 
             {/* Order Summary */}
             <div className="lg:col-span-1">
-              <div className="bg-[#E8D7CC]/75 border border-[#B99A64]/45 rounded-xl p-6 sm:p-7 sticky top-28 shadow-xs space-y-6">
+              <div className="bg-[#E8D7CC]/75 border border-[#B99A64]/45 rounded-2xl p-6 sm:p-7 sticky top-28 shadow-xs space-y-6">
                 <h2 className="font-heading text-2xl font-normal text-[#271D1E] border-b border-[#B99A64]/40 pb-4">
                   Order Summary
                 </h2>

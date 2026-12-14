@@ -354,7 +354,7 @@ function OrdersPageContent() {
             <p className="text-sm font-sans text-[#5D4A4B] animate-pulse">Loading orders...</p>
           </div>
         ) : orders.length === 0 ? (
-          <div className="rounded-xl border border-[#B99A64]/45 bg-white py-20 px-4 text-center max-w-xl mx-auto shadow-sm">
+          <div className="rounded-2xl border border-[#B99A64]/45 bg-white py-20 px-4 text-center max-w-xl mx-auto shadow-sm">
             <h2 className="text-xl font-heading text-[#271D1E] mb-2">No Past Orders Found</h2>
             <p className="text-xs sm:text-sm font-sans text-[#5D4A4B] max-w-md mx-auto mb-6 leading-relaxed">
               You haven&apos;t placed any orders yet. Explore our waterproof demi-fine jewellery collection.
@@ -371,7 +371,7 @@ function OrdersPageContent() {
             {orders.map((order) => (
               <div
                 key={order.id}
-                className={`rounded-xl border p-6 bg-white shadow-sm ${
+                className={`rounded-2xl border p-6 bg-white shadow-sm ${
                   highlightedOrderId === order.id ? 'border-[#863D46] ring-1 ring-[#863D46]/25' : 'border-[#B99A64]/45'
                 }`}
               >

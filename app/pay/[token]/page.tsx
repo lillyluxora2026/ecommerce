@@ -319,11 +319,11 @@ export default function PaymentRequestPage() {
         )}
 
         {loading ? (
-          <div className="rounded-xl border border-[#B99A64]/40 bg-white px-8 py-20 text-center text-[#5D4A4B] font-sans text-sm animate-pulse">
+          <div className="rounded-2xl border border-[#B99A64]/40 bg-white px-8 py-20 text-center text-[#5D4A4B] font-sans text-sm animate-pulse">
             Loading payment request...
           </div>
         ) : !order ? (
-          <div className="rounded-xl border border-[#B99A64]/40 bg-white px-8 py-20 text-center shadow-sm">
+          <div className="rounded-2xl border border-[#B99A64]/40 bg-white px-8 py-20 text-center shadow-sm">
             <h2 className="text-xl font-heading text-[#271D1E] mb-2">Payment request unavailable</h2>
             <p className="text-[#5D4A4B] font-sans text-xs sm:text-sm">
               This link is invalid or no longer active. Please contact customer concierge for assistance.
@@ -331,7 +331,7 @@ export default function PaymentRequestPage() {
           </div>
         ) : (
           <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
-            <div className="rounded-xl border border-[#B99A64]/45 bg-white p-6 sm:p-8 space-y-6 shadow-sm">
+            <div className="rounded-2xl border border-[#B99A64]/45 bg-white p-6 sm:p-8 space-y-6 shadow-sm">
               <div>
                 <h2 className="text-xl font-heading text-[#271D1E] mb-1">Order Summary</h2>
                 <p className="text-xs font-sans text-[#5D4A4B]">
@@ -358,7 +358,7 @@ export default function PaymentRequestPage() {
             </div>
 
             {!order.shippingAddress && (
-              <div className="rounded-xl border border-[#B99A64]/45 bg-white p-6 sm:p-8 space-y-4 col-span-1 lg:col-span-2 order-last lg:order-none shadow-sm">
+              <div className="rounded-2xl border border-[#B99A64]/45 bg-white p-6 sm:p-8 space-y-4 col-span-1 lg:col-span-2 order-last lg:order-none shadow-sm">
                 <div>
                   <h2 className="text-xl font-heading text-[#271D1E] mb-1">Shipping Details</h2>
                   <p className="text-xs font-sans text-[#5D4A4B]">Please provide your destination address for insured Pan-India delivery.</p>
@@ -387,7 +387,7 @@ export default function PaymentRequestPage() {
               </div>
             )}
 
-            <div className="rounded-xl border border-[#B99A64]/50 bg-[#E8D7CC]/65 p-6 sm:p-8 h-max space-y-5 shadow-sm">
+            <div className="rounded-2xl border border-[#B99A64]/50 bg-[#E8D7CC]/65 p-6 sm:p-8 h-max space-y-5 shadow-sm">
               <div>
                 <h2 className="text-xl font-heading text-[#271D1E] mb-1">Razorpay Checkout</h2>
                 <p className="text-xs font-sans text-[#5D4A4B] flex items-center gap-1.5">
