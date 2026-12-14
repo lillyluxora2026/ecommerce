@@ -12,6 +12,8 @@ import { useUserStore } from '@/store/userStore';
 import { supabase } from '@/lib/supabase';
 import { usePathname, useRouter } from 'next/navigation';
 import { MarqueeStrip } from './MarqueeStrip';
+import { AnnouncementBar } from '@/components/home/AnnouncementBar';
+import type { HomeBannerSettings } from '@/lib/server/app-settings';
 
 function subscribeToCartHydration(callback: () => void) {
   const unsubscribeHydrate = useCartStore.persist.onHydrate(callback);
@@ -23,7 +25,11 @@ function subscribeToCartHydration(callback: () => void) {
   };
 }
 
-export function Navbar() {
+type NavbarProps = {
+  announcement?: HomeBannerSettings['announcement'];
+};
+
+export function Navbar({ announcement }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
@@ -72,7 +78,17 @@ export function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-50 w-full transition-all duration-300">
-        <MarqueeStrip />
+        {announcement?.enabled && announcement.text.trim() ? (
+          <AnnouncementBar
+            text={announcement.text}
+            linkLabel={announcement.linkLabel}
+            linkHref={announcement.linkHref}
+            background={announcement.background}
+            textColor={announcement.textColor}
+          />
+        ) : (
+          <MarqueeStrip />
+        )}
 
         <div
           className={cn(

@@ -144,7 +144,7 @@ export default async function Home() {
   const bestsellers = products.slice(0, 8);
   const storyImage =
     bannerSettings.promiseImageUrl &&
-    !bannerSettings.promiseImageUrl.endsWith('.svg')
+    bannerSettings.promiseImageUrl !== '/images/placeholders/brand-story.svg'
       ? bannerSettings.promiseImageUrl
       : 'https://res.cloudinary.com/zivp4yyq/image/upload/f_auto/q_auto/IMG_20261118_113334.jpg.jpg';
 
@@ -288,30 +288,41 @@ export default async function Home() {
             </div>
 
             <div className="md:col-span-6 flex flex-col items-start justify-center p-6 sm:p-10 lg:p-14 space-y-3.5">
-              <span className="text-[10px] sm:text-[11px] font-sans font-semibold uppercase tracking-[0.22em] text-[#863D46]">
-                {bannerSettings.promiseKickerText}
-              </span>
+              {bannerSettings.promiseKickerText ? (
+                <span className="text-[10px] sm:text-[11px] font-sans font-semibold uppercase tracking-[0.22em] text-[#863D46]">
+                  {bannerSettings.promiseKickerText}
+                </span>
+              ) : null}
               <h2 className="font-heading text-2xl sm:text-4xl font-normal leading-snug text-[#271D1E]">
                 {bannerSettings.promiseTitle}
               </h2>
-              <p className="font-sans text-xs sm:text-sm text-[#5D4A4B] leading-relaxed max-w-md">
-                {bannerSettings.promiseDescription}
-              </p>
-              <div className="pt-2 flex flex-wrap gap-3">
-                <Link
-                  href="/products?sort=new"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#863D46] hover:bg-[#561E26] text-[#F9F7F0] px-7 py-3 text-xs font-sans font-semibold uppercase tracking-[0.14em] transition-all shadow-sm"
-                >
-                  <span>Shop New Arrivals</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-                <Link
-                  href="/about"
-                  className="inline-flex items-center rounded-full border border-[#B99A64] bg-[#F9F7F0]/80 hover:bg-[#F9F7F0] text-[#271D1E] px-6 py-3 text-xs font-sans font-semibold uppercase tracking-[0.14em] transition-colors"
-                >
-                  Our Story
-                </Link>
-              </div>
+              {bannerSettings.promiseDescription ? (
+                <p className="font-sans text-xs sm:text-sm text-[#5D4A4B] leading-relaxed max-w-md">
+                  {bannerSettings.promiseDescription}
+                </p>
+              ) : null}
+              {(bannerSettings.promiseCtaLabel && bannerSettings.promiseCtaHref) ||
+              (bannerSettings.promiseSecondaryCtaLabel && bannerSettings.promiseSecondaryCtaHref) ? (
+                <div className="pt-2 flex flex-wrap gap-3">
+                  {bannerSettings.promiseCtaLabel && bannerSettings.promiseCtaHref ? (
+                    <Link
+                      href={bannerSettings.promiseCtaHref}
+                      className="inline-flex items-center gap-2 rounded-full bg-[#863D46] hover:bg-[#561E26] text-[#F9F7F0] px-7 py-3 text-xs font-sans font-semibold uppercase tracking-[0.14em] transition-all shadow-sm"
+                    >
+                      <span>{bannerSettings.promiseCtaLabel}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  ) : null}
+                  {bannerSettings.promiseSecondaryCtaLabel && bannerSettings.promiseSecondaryCtaHref ? (
+                    <Link
+                      href={bannerSettings.promiseSecondaryCtaHref}
+                      className="inline-flex items-center rounded-full border border-[#B99A64] bg-[#F9F7F0]/80 hover:bg-[#F9F7F0] text-[#271D1E] px-6 py-3 text-xs font-sans font-semibold uppercase tracking-[0.14em] transition-colors"
+                    >
+                      {bannerSettings.promiseSecondaryCtaLabel}
+                    </Link>
+                  ) : null}
+                </div>
+              ) : null}
             </div>
           </div>
         </section>

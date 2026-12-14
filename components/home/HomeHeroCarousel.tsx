@@ -30,42 +30,53 @@ export function HomeHeroCarousel({ slides }: HomeHeroCarouselProps) {
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-10 px-4 sm:px-6 lg:px-12 py-8 sm:py-12 lg:py-14">
         {/* Left: Editorial Regal Copy */}
         <div className="lg:col-span-6 flex flex-col items-start text-left space-y-4 sm:space-y-5 z-10 order-2 lg:order-1">
-          <div className="flex items-center gap-2.5">
-            <span className="inline-block h-[1px] w-8 bg-[#B99A64]" />
-            <span className="text-[11px] sm:text-xs font-sans font-semibold uppercase tracking-[0.24em] text-[#863D46]">
-              {activeSlide.badgeText}
-            </span>
-          </div>
+          {activeSlide.badgeText ? (
+            <div className="flex items-center gap-2.5">
+              <span className="inline-block h-[1px] w-8 bg-[#B99A64]" />
+              <span className="text-[11px] sm:text-xs font-sans font-semibold uppercase tracking-[0.24em] text-[#863D46]">
+                {activeSlide.badgeText}
+              </span>
+            </div>
+          ) : null}
 
           <h1 className="font-heading text-3xl sm:text-5xl lg:text-[52px] font-normal leading-[1.12] tracking-tight text-[#271D1E]">
             {activeSlide.title}
-            {activeSlide.highlightText && (
+            {activeSlide.highlightText ? (
               <>
                 <br />
                 <span className="text-[#561E26]">{activeSlide.highlightText}</span>
               </>
-            )}
+            ) : null}
           </h1>
 
-          <p className="font-sans text-xs sm:text-sm text-[#5D4A4B] leading-relaxed max-w-md">
-            {activeSlide.description}
-          </p>
+          {activeSlide.description ? (
+            <p className="font-sans text-xs sm:text-sm text-[#5D4A4B] leading-relaxed max-w-md">
+              {activeSlide.description}
+            </p>
+          ) : null}
 
-          <div className="pt-1 flex flex-wrap items-center gap-3">
-            <Link
-              href={activeSlide.ctaHref || '/products'}
-              className="inline-flex items-center gap-2.5 rounded-full bg-[#863D46] hover:bg-[#561E26] text-[#F9F7F0] px-7 py-3 text-xs font-sans font-semibold uppercase tracking-[0.14em] transition-all shadow-sm hover:-translate-y-0.5"
-            >
-              <span>{activeSlide.ctaLabel || 'Shop the Collection'}</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/category"
-              className="inline-flex items-center gap-2 rounded-full border border-[#B99A64] bg-[#F9F7F0]/80 hover:bg-[#E8D7CC] text-[#271D1E] px-6 py-3 text-xs font-sans font-semibold uppercase tracking-[0.14em] transition-colors"
-            >
-              <span>Collections</span>
-            </Link>
-          </div>
+          {(activeSlide.ctaLabel && activeSlide.ctaHref) ||
+          (activeSlide.secondaryCtaLabel && activeSlide.secondaryCtaHref) ? (
+            <div className="pt-1 flex flex-wrap items-center gap-3">
+              {activeSlide.ctaLabel && activeSlide.ctaHref ? (
+                <Link
+                  href={activeSlide.ctaHref}
+                  className="inline-flex items-center gap-2.5 rounded-full bg-[#863D46] hover:bg-[#561E26] text-[#F9F7F0] px-7 py-3 text-xs font-sans font-semibold uppercase tracking-[0.14em] transition-all shadow-sm hover:-translate-y-0.5"
+                >
+                  <span>{activeSlide.ctaLabel}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              ) : null}
+              {activeSlide.secondaryCtaLabel && activeSlide.secondaryCtaHref ? (
+                <Link
+                  href={activeSlide.secondaryCtaHref}
+                  className="inline-flex items-center gap-2 rounded-full border border-[#B99A64] bg-[#F9F7F0]/80 hover:bg-[#E8D7CC] text-[#271D1E] px-6 py-3 text-xs font-sans font-semibold uppercase tracking-[0.14em] transition-colors"
+                >
+                  <span>{activeSlide.secondaryCtaLabel}</span>
+                </Link>
+              ) : null}
+            </div>
+          ) : null}
 
           {slides.length > 1 && (
             <div className="flex items-center gap-3 pt-2">

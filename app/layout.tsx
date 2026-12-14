@@ -10,6 +10,7 @@ import { AuthSessionSync } from "@/components/providers/AuthSessionSync";
 import { AnalyticsConsent } from "@/components/providers/AnalyticsConsent";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { AuthModal } from "@/components/modals/AuthModal";
+import { getHomeBannerSettings } from "@/lib/server/app-settings";
 import { DEFAULT_SITE_URL, getSiteUrl } from "@/lib/server/site-url";
 
 const prata = Prata({
@@ -96,11 +97,13 @@ export const metadata: Metadata = {
   manifest: '/manifest.json',
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const bannerSettings = await getHomeBannerSettings();
+
   return (
     <html
       lang="en"
@@ -149,7 +152,7 @@ export default function RootLayout({
           <Suspense fallback={null}>
             <AnalyticsConsent />
           </Suspense>
-          <Navbar />
+          <Navbar announcement={bannerSettings.announcement} />
           <div className="flex-1">{children}</div>
           <Footer />
           <WhatsAppButton />
