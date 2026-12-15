@@ -24,7 +24,7 @@ export default function CartPage() {
           Your Bag is Empty
         </h1>
         <p className="text-xs sm:text-sm font-sans text-[#5D4A4B] max-w-md mb-8 leading-relaxed">
-          Discover our anti-tarnish 18K PVD gold-plated pieces designed for effortless everyday luxury.
+          Discover our water-friendly, anti-tarnish 18K PVD gold-plated pieces designed for effortless everyday luxury.
         </p>
         <Link
           href="/products"
@@ -116,7 +116,7 @@ export default function CartPage() {
 
                       <div className="flex items-center gap-2 mt-1">
                         <span className="text-[11px] font-sans text-[#5D4A4B]">
-                          {item.variantLabel || '18K PVD Gold'}
+                          {item.variantLabel || '18K PVD Gold-Plated'}
                         </span>
                         {item.is_free_delivery && (
                           <span className="text-[10px] font-sans font-semibold uppercase tracking-wider text-[#561E26] bg-[#E8D7CC]/80 px-2.5 py-0.5 rounded-full">
@@ -194,7 +194,7 @@ export default function CartPage() {
                       {total >= FREE_SHIPPING_THRESHOLD || items.some((i) => i.is_free_delivery) ? (
                         <span className="text-[#2C6E49] font-semibold">FREE</span>
                       ) : (
-                        'Calculated at checkout'
+                        '₹69 (Free above ₹999)'
                       )}
                     </span>
                   </div>

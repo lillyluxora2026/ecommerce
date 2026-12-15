@@ -106,10 +106,10 @@ const DEFAULT_SLIDES: HomepageSlide[] = [
   },
   {
     id: 'hero-2',
-    badgeText: '18K PVD GOLD & ANTI-TARNISH',
+    badgeText: 'WATER-FRIENDLY & ANTI-TARNISH',
     title: 'Golden Layers',
     highlightText: 'Effortless Radiance.',
-    description: 'Hypoallergenic stainless steel adorned with resilient 18K gold plating for effortless everyday elegance.',
+    description: 'Hypoallergenic stainless steel adorned with resilient 18K PVD gold plating for effortless everyday elegance.',
     ctaLabel: 'Explore Bestsellers',
     ctaHref: '/products',
     secondaryCtaLabel: 'Collections',
@@ -131,7 +131,7 @@ export const DEFAULT_HOME_BANNER_SETTINGS: HomeBannerSettings = {
   },
   promiseKickerText: 'Quiet Luxury',
   promiseTitle: 'Designed to Be Lived In.',
-  promiseDescription: 'Every piece at Lily Luxora is crafted with 18K PVD gold plating over hypoallergenic surgical-grade stainless steel. Engineered to be anti-tarnish and skin-friendly — timeless jewellery made for effortless everyday wear.',
+  promiseDescription: 'Every piece at Lily Luxora is crafted with 18K PVD gold plating over hypoallergenic surgical-grade stainless steel. Engineered to be water-friendly and anti-tarnish — timeless jewellery made for effortless everyday wear.',
   promiseImageUrl: '/images/placeholders/brand-story.svg',
   promiseCtaLabel: 'Shop New Arrivals',
   promiseCtaHref: '/products?sort=new',
@@ -139,7 +139,7 @@ export const DEFAULT_HOME_BANNER_SETTINGS: HomeBannerSettings = {
   promiseSecondaryCtaHref: '/about',
   categoryShowcase: {
     sectionTitle: 'Shop by Category',
-    mode: 'categories_with_promo',
+    mode: 'categories_only',
     promoCard: {
       name: 'Under ₹1,799',
       href: '/products?maxPrice=1799',
@@ -150,7 +150,7 @@ export const DEFAULT_HOME_BANNER_SETTINGS: HomeBannerSettings = {
       {
         name: 'Necklaces',
         href: '/category/necklaces',
-        description: 'Delicate clover pendants, timeless chains, and layered statement necklaces in 18K PVD gold.',
+        description: 'Delicate clover pendants, timeless chains, and layered statement necklaces in 18K PVD gold-plated finishes.',
         image: 'https://res.cloudinary.com/zivp4yyq/image/upload/f_auto/q_auto/IMG_20261118_113317.jpg.jpg',
       },
       {
@@ -166,9 +166,9 @@ export const DEFAULT_HOME_BANNER_SETTINGS: HomeBannerSettings = {
         image: 'https://res.cloudinary.com/zivp4yyq/image/upload/f_auto/q_auto/IMG_20261118_113218.jpg.jpg',
       },
       {
-        name: 'Under ₹1,799',
-        href: '/products?maxPrice=1799',
-        description: 'Curated layering essentials, charm pendants, and signature everyday gifts under ₹1,799.',
+        name: 'Rings',
+        href: '/category/rings',
+        description: 'Sculpted bands, delicate stackers, and statement silhouettes in 18K PVD gold-plated finishes.',
         image: 'https://res.cloudinary.com/zivp4yyq/image/upload/f_auto/q_auto/IMG_20261118_113334.jpg.jpg',
       },
     ],

@@ -281,7 +281,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
               <input
                 autoFocus
                 type="text"
-                placeholder="Search necklaces, earrings, bracelets, 18K gold..."
+                placeholder="Search necklaces, earrings, bracelets, 18K PVD gold-plated..."
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 className="w-full bg-transparent text-xl sm:text-2xl font-heading text-[#271D1E] outline-none placeholder:text-[#7D686A]"
@@ -304,7 +304,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
               <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#863D46]">Curated Search</span>
               <h2 className="mt-2.5 text-2xl font-heading font-normal text-[#271D1E]">Find timeless pieces faster</h2>
               <p className="mt-2.5 max-w-xl text-xs sm:text-sm leading-6 text-[#5D4A4B]">
-                Search matches product names, collections, 18K PVD gold finishes, everyday essentials, and jewellery categories.
+                Search matches product names, collections, 18K PVD gold-plated finishes, water-friendly essentials, and jewellery categories.
               </p>
               <div className="mt-5 flex flex-wrap gap-2.5">
                 {['Necklace', 'Bracelet', 'Cuff', 'Pearl', 'Cherry'].map((term) => (
@@ -364,7 +364,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
               <div className="rounded-2xl border border-[#B99A64]/45 bg-white p-8 text-center">
                 <p className="text-xl font-heading text-[#271D1E]">No matching pieces found</p>
                 <p className="mt-2 text-xs sm:text-sm text-[#5D4A4B]">
-                  Try searching for Necklace, Earrings, Bracelet, Pearl, or 18K PVD Gold.
+                  Try searching for Necklace, Earrings, Bracelet, Pearl, or 18K PVD Gold-Plated.
                 </p>
               </div>
             ) : (

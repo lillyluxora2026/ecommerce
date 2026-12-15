@@ -5,9 +5,9 @@ export type ShippingSettings = {
 };
 
 export const DEFAULT_SHIPPING_SETTINGS: ShippingSettings = {
-  freeShippingThreshold: 799,
-  keralaShippingCharge: 49,
-  otherStatesShippingCharge: 59,
+  freeShippingThreshold: 999,
+  keralaShippingCharge: 69,
+  otherStatesShippingCharge: 69,
 };
 
 function normalizeNumber(value: number | string | null | undefined, fallback: number) {
@@ -59,6 +59,10 @@ export function calculateShippingCharge(input: {
 
   if (merchandiseTotal >= settings.freeShippingThreshold) {
     return 0;
+  }
+
+  if (settings.keralaShippingCharge === settings.otherStatesShippingCharge) {
+    return settings.keralaShippingCharge;
   }
 
   if (!normalizeState(input.state)) {

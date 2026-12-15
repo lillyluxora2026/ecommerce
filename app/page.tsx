@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Script from 'next/script';
 import Image from 'next/image';
 import {
+  Droplets,
   Shield,
   Sparkles,
   Gem,
@@ -25,14 +26,14 @@ export const metadata: Metadata = {
     absolute: 'Lily Luxora — Rich, Distinctive, Regal Demi-Fine Jewellery',
   },
   description:
-    '18K PVD Gold-Plated, Stainless Steel & Anti-Tarnish Demi-Fine Jewellery. Necklaces, earrings, bracelets and cuffs crafted for everyday luxury.',
+    '18K PVD Gold-Plated, Stainless Steel, Water-Friendly & Anti-Tarnish Demi-Fine Jewellery. Necklaces, earrings, bracelets and cuffs crafted for everyday luxury.',
   alternates: {
     canonical: '/',
   },
   openGraph: {
     title: 'Lily Luxora — Everyday Elegance, Made to Last',
     description:
-      '18K PVD Gold-Plated, Stainless Steel & Anti-Tarnish Jewellery.',
+      '18K PVD Gold-Plated, Stainless Steel, Water-Friendly & Anti-Tarnish Jewellery.',
     url: '/',
   },
 };
@@ -57,7 +58,7 @@ const REVIEWS = [
   {
     id: 1,
     name: 'Anjali S.',
-    quote: 'The quality is amazing! Still looks brand new after months of everyday wear.',
+    quote: 'The quality is amazing! Water-friendly and still looks brand new after months of wear.',
   },
   {
     id: 2,
@@ -75,7 +76,7 @@ const GALLERY_POSTS = [
   {
     id: 1,
     image: 'https://res.cloudinary.com/zivp4yyq/image/upload/f_auto/q_auto/IMG_20261118_113218.jpg.jpg',
-    alt: 'Lily Luxora 18K PVD gold demi-fine jewellery flatlay',
+    alt: 'Lily Luxora 18K PVD gold-plated demi-fine jewellery flatlay',
   },
   {
     id: 2,
@@ -85,7 +86,7 @@ const GALLERY_POSTS = [
   {
     id: 3,
     image: 'https://res.cloudinary.com/zivp4yyq/image/upload/f_auto/q_auto/IMG_20261118_113334.jpg.jpg',
-    alt: 'Lily Luxora layered 18K PVD gold chains',
+    alt: 'Lily Luxora layered 18K PVD gold-plated chains',
   },
   {
     id: 4,
@@ -181,7 +182,19 @@ export default async function Home() {
 
         {/* ─── 3. BRAND BENEFITS STRIP ───────────────────────────────── */}
         <section className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-12 py-5 sm:py-6">
-          <div className="rounded-2xl bg-[#E8D7CC]/75 border border-[#B99A64]/50 px-5 sm:px-8 py-5 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 shadow-xs">
+          <div className="rounded-2xl bg-[#E8D7CC]/75 border border-[#B99A64]/50 px-5 sm:px-8 py-5 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 shadow-xs">
+            <div className="flex items-center gap-3">
+              <Droplets className="w-5 h-5 sm:w-6 sm:h-6 text-[#863D46] stroke-[1.6] shrink-0" />
+              <div className="flex flex-col">
+                <span className="font-sans text-xs sm:text-[13px] font-semibold text-[#271D1E]">
+                  Water-Friendly
+                </span>
+                <span className="text-[10px] sm:text-[11px] text-[#5D4A4B]">
+                  Wear it every day
+                </span>
+              </div>
+            </div>
+
             <div className="flex items-center gap-3">
               <Shield className="w-5 h-5 sm:w-6 sm:h-6 text-[#863D46] stroke-[1.6] shrink-0" />
               <div className="flex flex-col">

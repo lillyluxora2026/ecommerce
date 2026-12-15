@@ -36,7 +36,7 @@ export default async function CategoryPage() {
             The Collections
           </h1>
           <p className="text-xs sm:text-sm font-sans text-[#5D4A4B] leading-relaxed">
-            Curated demi-fine jewellery crafted with 18K PVD gold-plated stainless steel. Anti-tarnish and hypoallergenic for everyday elegance.
+            Curated demi-fine jewellery crafted with 18K PVD gold-plated stainless steel. Water-friendly, anti-tarnish, and hypoallergenic for everyday elegance.
           </p>
         </div>
 

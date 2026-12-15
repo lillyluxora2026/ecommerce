@@ -20,7 +20,7 @@ export function Footer() {
   return (
     <footer className="mt-10 border-t border-[#B99A64]/45 bg-[#E8D7CC] text-[#271D1E]">
       {/* Newsletter Strip */}
-      <div className="border-b border-[#B99A64]/40 py-12 px-6 lg:px-12">
+      {/* <div className="border-b border-[#B99A64]/40 py-12 px-6 lg:px-12">
         <div className="max-w-4xl mx-auto text-center space-y-3">
           <span className="text-[11px] font-sans font-semibold uppercase tracking-[0.24em] text-[#561E26] block">
             The Lily Luxora Club
@@ -59,7 +59,7 @@ export function Footer() {
             )}
           </form>
         </div>
-      </div>
+      </div> */}
 
       {/* Main Footer Links */}
       <div className="max-w-7xl mx-auto py-12 px-6 lg:px-12">
@@ -90,7 +90,7 @@ export function Footer() {
                 <span className="tracking-wide">@lilyluxora on Instagram</span>
               </a>
               <a
-                href="https://wa.me/916282660237"
+                href="https://wa.me/919995065658"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2.5 hover:text-[#863D46] transition-colors w-fit"
@@ -98,7 +98,7 @@ export function Footer() {
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#863D46]">
                   <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
                 </svg>
-                <span className="tracking-wide">+91 62826 60237 (WhatsApp Support)</span>
+                <span className="tracking-wide">+91 99950 65658 (WhatsApp Support)</span>
               </a>
               <a
                 href="https://share.google/4HYEkxNDVewBf09NS"
@@ -168,15 +168,12 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/about#care" className="hover:text-[#271D1E] transition-colors">
-                  Jewellery Care Guide
+                <Link href="/about#water-friendly" className="hover:text-[#271D1E] transition-colors">
+                  Water-Friendly
                 </Link>
               </li>
-              <li>
-                <a href="https://www.instagram.com/lilyluxora" target="_blank" rel="noopener noreferrer" className="hover:text-[#271D1E] transition-colors">
-                  Instagram Community
-                </a>
-              </li>
+              
+           
             </ul>
           </div>
 
@@ -222,7 +219,7 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-14 pt-8 border-t border-[#B99A64]/40 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-sans text-[#5D4A4B]">
-          <p>&copy; {new Date().getFullYear()} Lily Luxora. Rich, Distinctive, Regal Demi-Fine Jewellery. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Lily Luxora (Operated by JEENA JOHN). Rich, Distinctive, Regal Demi-Fine Jewellery. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-6">
             <Link href="/privacy-policy" className="hover:text-[#271D1E] transition-colors">
               Privacy

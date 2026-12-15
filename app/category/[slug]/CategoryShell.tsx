@@ -252,7 +252,7 @@ export default function CategoryShell({ slug }: CategoryShellProps) {
               ) : (
                 <>
                   Showing {filtered.length === 0 ? 0 : pageStart + 1}–{Math.min(pageStart + PRODUCTS_PER_PAGE, filtered.length)} of{' '}
-                  {filtered.length} demi-fine piece{filtered.length !== 1 ? 's' : ''} · 18K PVD Gold-Plated
+                  {filtered.length} demi-fine piece{filtered.length !== 1 ? 's' : ''} · 18K PVD Gold-Plated &amp; Water-Friendly
                 </>
               )}
             </p>

@@ -29,7 +29,7 @@ export default function RefundPolicyPage() {
             Prepaid Orders Only &bull; All Sales Final
           </p>
           <p className="text-[#5D4A4B] text-sm font-sans leading-relaxed">
-            For personal hygiene and quality assurance on earrings, necklaces, bracelets, and rings, all sales are final unless an item arrives damaged or defective.
+            Out of care for personal hygiene and quality assurance across earrings, necklaces, bracelets, and rings, all sales are final once delivered. Should an item ever arrive damaged or defective, we will be happy to assist you right away.
           </p>
         </div>
 
@@ -37,14 +37,14 @@ export default function RefundPolicyPage() {
           <section className="rounded-2xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-3 shadow-sm">
             <h2 className="text-xl font-heading text-[#271D1E]">Payment Policy</h2>
             <p>
-              <strong className="text-[#271D1E] font-semibold">Cash on Delivery (COD) is not available.</strong> Every order is completed securely online via Razorpay (UPI, Credit/Debit Cards, Net Banking, and Wallets) before dispatch.
+              To ensure safe and insured dispatch for every parcel, we currently accept prepaid orders online via Razorpay (UPI, Credit/Debit Cards, Net Banking, and Wallets) and are unable to offer Cash on Delivery (COD) at this time.
             </p>
           </section>
 
           <section className="rounded-2xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-3 shadow-sm">
             <h2 className="text-xl font-heading text-[#271D1E]">Returns &amp; Refunds</h2>
             <p>
-              Because our demi-fine pieces are crafted for direct skin contact, we cannot accept returns, size exchanges, or monetary refunds for change of mind or incorrect size selection. Please review product measurements and finish details carefully before checking out.
+              As our demi-fine pieces are crafted for direct skin contact, we are unable to accept returns, size exchanges, or monetary refunds for change of mind or incorrect size selection. We kindly invite you to review product measurements and finish details carefully before checking out, and our concierge is always happy to help with any questions beforehand.
             </p>
           </section>
 
@@ -57,19 +57,22 @@ export default function RefundPolicyPage() {
             </p>
             <ul className="list-disc pl-5 space-y-1.5">
               <li>Your order reference number</li>
-              <li>A clear unboxing video and photographs showing the defect</li>
-              <li>A brief description of the issue</li>
+              <li>A clear unboxing video and photographs showing the issue</li>
+              <li>A brief description of what happened</li>
             </ul>
             <p>
-              Once verified, we will gladly arrange a complimentary replacement of the same piece at zero additional cost.
+              Once verified, we will gladly arrange a complimentary replacement of the same piece at zero additional cost. In exceptional cases where a replacement is unavailable and a refund is approved, the amount will be credited back to your original payment method via Razorpay within <strong className="text-[#271D1E]">5–7 business days</strong>.
             </p>
           </section>
 
           <section className="rounded-2xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-3 shadow-sm">
             <h2 className="text-xl font-heading text-[#271D1E]">Order Cancellation</h2>
             <p>
-              Orders may only be cancelled prior to courier dispatch. Once your jewellery parcel has been handed over to our delivery partner, cancellations are no longer possible. Contact{' '}
-              <strong className="text-[#863D46] select-all">support@lilyluxora.com</strong> immediately for pre-dispatch requests.
+              If you need to cancel an order, please reach out to{' '}
+              <strong className="text-[#863D46] select-all">support@lilyluxora.com</strong> as soon as possible. Orders can be cancelled prior to courier dispatch; once your parcel has been handed over to our delivery partner, we are unfortunately unable to cancel it.
+            </p>
+            <p className="text-xs sm:text-sm pt-1 text-[#5D4A4B]">
+              Operated by <strong className="text-[#271D1E]">JEENA JOHN</strong> (Lily Luxora) &bull; Support: <strong className="text-[#863D46] select-all">support@lilyluxora.com</strong> &bull; +91 99950 65658
             </p>
           </section>
         </div>

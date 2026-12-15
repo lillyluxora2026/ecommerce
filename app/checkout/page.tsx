@@ -1280,10 +1280,12 @@ export default function CheckoutPage() {
                       <span className="block font-semibold text-[#271D1E]">Standard Delivery</span>
                       <span className="block text-xs text-[#5D4A4B]">
                         {hasFreeDeliveryItem
-                          ? 'Free delivery applied for a product in your cart'
+                          ? 'Free delivery applied for a product in your cart · Estimated delivery within 7 days'
                           : shippingQuote === 0
-                            ? `Free on orders of ${formatMoney(shippingSettings.freeShippingThreshold)} and above`
-                            : `Shipping to ${formData.state}`}
+                            ? `Free on orders of ${formatMoney(shippingSettings.freeShippingThreshold)} and above · Estimated delivery within 7 days`
+                            : formData.state
+                              ? `Shipping to ${formData.state} · Estimated delivery within 7 days`
+                              : 'Pan-India delivery · Estimated delivery within 7 days'}
                       </span>
                     </span>
                   </span>

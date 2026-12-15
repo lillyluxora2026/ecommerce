@@ -22,7 +22,7 @@ export default function PrivacyPolicyPage() {
         <div className="space-y-6 font-sans text-sm sm:text-base text-[#5D4A4B] leading-relaxed">
           <section className="rounded-2xl bg-[#E8D7CC]/55 border border-[#B99A64]/45 p-6 sm:p-8 space-y-3">
             <p>
-              This Privacy Policy explains how Lily Luxora collects, uses, stores, and protects your personal information when you visit our storefront, browse our collections, or complete a purchase.
+              This Privacy Policy explains how <strong className="text-[#271D1E] font-semibold">Lily Luxora</strong> (operated by <strong className="text-[#271D1E] font-semibold">JEENA JOHN</strong>, individual merchant account) collects, uses, stores, and protects your personal information when you visit our storefront, browse our collections, or complete a purchase.
             </p>
             <p>
               This policy does not apply to third-party services or external websites linked from our storefront; please review their respective privacy policies directly.
@@ -64,6 +64,18 @@ export default function PrivacyPolicyPage() {
               <li>Essential browser storage is used strictly to preserve your shopping bag and wishlist experience.</li>
               <li>Optional analytics tracking runs only when explicitly permitted through our preferences banner.</li>
               <li>You may update your cookie preference at any time via the &ldquo;Cookie Preferences&rdquo; link in the footer.</li>
+            </ul>
+          </section>
+
+          <section className="rounded-2xl bg-white border border-[#B99A64]/40 p-6 sm:p-8 space-y-3 shadow-sm">
+            <h2 className="text-xl font-heading text-[#271D1E]">Grievance Officer &amp; Contact Information</h2>
+            <p>
+              In accordance with the Information Technology Act, 2000 and rules made thereunder, if you have any questions, privacy concerns, or data requests, please reach out to:
+            </p>
+            <ul className="list-none space-y-1 text-sm">
+              <li><strong className="text-[#271D1E]">Account Holder / Merchant:</strong> JEENA JOHN (Lily Luxora)</li>
+              <li><strong className="text-[#271D1E]">Email:</strong> <span className="text-[#863D46] select-all">support@lilyluxora.com</span></li>
+              <li><strong className="text-[#271D1E]">Phone / WhatsApp:</strong> +91 99950 65658</li>
             </ul>
           </section>
         </div>

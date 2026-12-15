@@ -6,11 +6,11 @@ import { useState } from 'react';
 const MESSAGES = [
   {
     text: 'Free Shipping on Orders Above ₹999',
-    extra: 'Anti-Tarnish • Hypoallergenic • 18K PVD Gold-Plated',
+    extra: 'Water-Friendly • Anti-Tarnish • 18K PVD Gold-Plated',
   },
   {
     text: 'Complimentary Pan-India Express Delivery',
-    extra: 'Hypoallergenic Stainless Steel • 18K Gold Finish',
+    extra: 'Hypoallergenic Stainless Steel • 18K PVD Gold-Plated',
   },
 ];
 

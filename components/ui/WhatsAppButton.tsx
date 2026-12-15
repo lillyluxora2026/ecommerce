@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation';
 
 const WHATSAPP_URL =
-  'https://wa.me/916282660237?text=Hi%20Lily%20Luxora%2C%20I%20would%20love%20to%20know%20more%20about%20your%20jewellery%20collection.';
+  'https://wa.me/919995065658?text=Hi%20Lily%20Luxora%2C%20I%20would%20love%20to%20know%20more%20about%20your%20jewellery%20collection.';
 
 export function WhatsAppButton() {
   const pathname = usePathname();

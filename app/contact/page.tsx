@@ -34,7 +34,7 @@ export default function ContactPage() {
       <section className="max-w-6xl mx-auto px-4 md:px-12 pb-20">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
           <a
-            href="https://wa.me/916282660237"
+            href="https://wa.me/919995065658"
             target="_blank"
             rel="noopener noreferrer"
             className="group flex flex-col items-center text-center p-8 bg-white rounded-2xl border border-[#B99A64]/40 shadow-xs hover:border-[#863D46] transition-all"
@@ -101,7 +101,7 @@ export default function ContactPage() {
               </div>
               <div className="flex items-center gap-3">
                 <PhoneCall className="w-4 h-4 text-[#863D46] shrink-0" />
-                <span>Direct WhatsApp Helpline: +91 62826 60237</span>
+                <span>Direct WhatsApp Helpline: +91 99950 65658</span>
               </div>
             </div>
           </div>
@@ -114,7 +114,10 @@ export default function ContactPage() {
               Fast, Insured Deliveries
             </h2>
             <p className="font-sans text-xs sm:text-sm text-[#5D4A4B] leading-relaxed">
-              All orders are packed in signature Lily Luxora boxes and dispatched within 24–48 hours from Kerala. Express transit time is 3–5 business days across India.
+              All orders are packed in signature Lily Luxora boxes and dispatched within 24–48 hours from Kerala. Standard delivery arrives within 7 days across India.
+            </p>
+            <p className="font-sans text-xs text-[#5D4A4B] pt-1 border-t border-[#B99A64]/35">
+              Operated by <strong className="text-[#271D1E]">JEENA JOHN</strong> (Lily Luxora) &bull; support@lilyluxora.com
             </p>
           </div>
         </div>

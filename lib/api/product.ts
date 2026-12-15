@@ -74,9 +74,9 @@ export const SIGNATURE_LILY_LUXORA_PRODUCTS: Product[] = [
     collection: 'Everyday Elegance',
     categoryId: 'cat-necklaces',
     material: '18K PVD Gold Plating over Premium Surgical-Grade 316L Stainless Steel with Natural Mother of Pearl',
-    care_instructions: 'Tarnish-resistant and crafted for daily wear. Wipe gently with a soft dry cloth after wear.',
+    care_instructions: 'Water-friendly and tarnish-resistant. Pat dry with a soft cloth after light splashes.',
     description: 'An iconic mother-of-pearl clover pendant cradled in warm 18K PVD gold plating. Delicately suspended on a radiant, adjustable chain, designed for effortless daily wear and timeless feminine sophistication.',
-    features: ['18K PVD Gold Plating', 'Tarnish-Resistant', 'Anti-Tarnish Finish', 'Hypoallergenic 316L Steel'],
+    features: ['18K PVD Gold Plating', 'Water-Friendly', 'Anti-Tarnish Finish', 'Hypoallergenic 316L Steel'],
     variants: [
       {
         id: 'var-clover-gold-16',
@@ -107,9 +107,9 @@ export const SIGNATURE_LILY_LUXORA_PRODUCTS: Product[] = [
     collection: 'Timeless Shine',
     categoryId: 'cat-earrings',
     material: '18K PVD Gold Plating over Surgical-Grade 316L Stainless Steel',
-    care_instructions: 'Tarnish-resistant and easy to care for. Clean with a soft dry cloth.',
+    care_instructions: 'Water-friendly and tarnish-resistant. Clean with a soft dry cloth.',
     description: 'Sculptural twist detailing with a radiant golden glow. Perfectly weighted to feel substantial yet feather-light on the lobes, complete with secure hypoallergenic click clasps.',
-    features: ['18K PVD Gold Plating', 'Hypoallergenic & Nickel-Free', 'Anti-Tarnish Finish', 'Secure Snap Clasp'],
+    features: ['18K PVD Gold Plating', 'Hypoallergenic & Nickel-Free', 'Water-Friendly & Anti-Tarnish', 'Secure Snap Clasp'],
     variants: [
       {
         id: 'var-hoops-classic',
@@ -140,9 +140,9 @@ export const SIGNATURE_LILY_LUXORA_PRODUCTS: Product[] = [
     collection: 'Coastal Whimsy',
     categoryId: 'cat-bracelets',
     material: '18K PVD Gold Plating over 316L Stainless Steel with Natural Freshwater Pearl',
-    care_instructions: 'Crafted for everyday elegance. Wipe gently with a soft dry cloth and store safely.',
+    care_instructions: 'Water-friendly for everyday elegance. Pat dry with a soft cloth after light splashes.',
     description: 'A poetic celebration of the sea featuring sunburst, seashell, genuine freshwater pearl, and golden charm motifs along an artisan oval link chain.',
-    features: ['Real Freshwater Pearl', '18K PVD Gold Plated', 'Anti-Tarnish Finish', 'Adjustable 6.5 - 8 Inch Fit'],
+    features: ['Real Freshwater Pearl', '18K PVD Gold Plated', 'Water-Friendly & Anti-Tarnish', 'Adjustable 6.5 - 8 Inch Fit'],
     variants: [
       {
         id: 'var-bracelet-one-size',
@@ -173,9 +173,9 @@ export const SIGNATURE_LILY_LUXORA_PRODUCTS: Product[] = [
     collection: 'Everyday Luxury',
     categoryId: 'cat-rings',
     material: '18K PVD Gold Plating over 316L Stainless Steel with Brilliant Pavé Cubic Zirconia',
-    care_instructions: 'Crafted for everyday elegance. Wipe gently with a soft dry cloth after wear.',
-    description: 'An architectural double-band silhouette combining one mirror-polished 18K gold band and one micro-pavé crystal band for instant stacked elegance.',
-    features: ['Stacked Look in One Ring', '18K PVD Gold Plating', 'Tarnish-Free Finish', 'Comfort-Fit Band'],
+    care_instructions: 'Water-friendly for everyday wear. Handwashing friendly; pat dry with a soft cloth.',
+    description: 'An architectural double-band silhouette combining one mirror-polished 18K PVD gold-plated band and one micro-pavé crystal band for instant stacked elegance.',
+    features: ['Stacked Look in One Ring', '18K PVD Gold Plating', 'Water-Friendly & Tarnish-Free', 'Comfort-Fit Band'],
     variants: [
       {
         id: 'var-ring-size-6',
