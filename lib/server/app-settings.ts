@@ -29,6 +29,7 @@ type AppSettingsRow = {
   promise_cta_href?: string | null;
   promise_secondary_cta_label?: string | null;
   promise_secondary_cta_href?: string | null;
+  category_showcase?: unknown;
   hero_badge_text?: string | null;
   hero_title?: string | null;
   hero_highlight_text?: string | null;
@@ -52,6 +53,22 @@ export type HomepageSlide = {
   mobileImageUrl: string;
 };
 
+export type CategoryShowcaseMode = 'categories_with_promo' | 'categories_only' | 'custom_cards';
+
+export type CategoryShowcaseCard = {
+  name: string;
+  href: string;
+  description: string;
+  image: string;
+};
+
+export type CategoryShowcaseSettings = {
+  sectionTitle: string;
+  mode: CategoryShowcaseMode;
+  promoCard: CategoryShowcaseCard;
+  customCards: CategoryShowcaseCard[];
+};
+
 export type HomeBannerSettings = {
   slides: HomepageSlide[];
   announcement: {
@@ -70,6 +87,7 @@ export type HomeBannerSettings = {
   promiseCtaHref: string;
   promiseSecondaryCtaLabel: string;
   promiseSecondaryCtaHref: string;
+  categoryShowcase: CategoryShowcaseSettings;
 };
 
 const DEFAULT_SLIDES: HomepageSlide[] = [
@@ -88,10 +106,10 @@ const DEFAULT_SLIDES: HomepageSlide[] = [
   },
   {
     id: 'hero-2',
-    badgeText: 'WATERPROOF & ANTI-TARNISH',
+    badgeText: '18K PVD GOLD & ANTI-TARNISH',
     title: 'Golden Layers',
     highlightText: 'Effortless Radiance.',
-    description: 'Hypoallergenic stainless steel adorned with resilient 18K gold plating. Shower, sweat, and live freely.',
+    description: 'Hypoallergenic stainless steel adorned with resilient 18K gold plating for effortless everyday elegance.',
     ctaLabel: 'Explore Bestsellers',
     ctaHref: '/products',
     secondaryCtaLabel: 'Collections',
@@ -113,13 +131,140 @@ export const DEFAULT_HOME_BANNER_SETTINGS: HomeBannerSettings = {
   },
   promiseKickerText: 'Quiet Luxury',
   promiseTitle: 'Designed to Be Lived In.',
-  promiseDescription: 'Every piece at Lily Luxora is crafted with 18K PVD gold plating over hypoallergenic surgical-grade stainless steel. Engineered to be 100% waterproof, anti-tarnish, and perfume-safe — so you never have to take your favourite jewellery off.',
+  promiseDescription: 'Every piece at Lily Luxora is crafted with 18K PVD gold plating over hypoallergenic surgical-grade stainless steel. Engineered to be anti-tarnish and skin-friendly — timeless jewellery made for effortless everyday wear.',
   promiseImageUrl: '/images/placeholders/brand-story.svg',
   promiseCtaLabel: 'Shop New Arrivals',
   promiseCtaHref: '/products?sort=new',
   promiseSecondaryCtaLabel: 'Our Story',
   promiseSecondaryCtaHref: '/about',
+  categoryShowcase: {
+    sectionTitle: 'Shop by Category',
+    mode: 'categories_with_promo',
+    promoCard: {
+      name: 'Under ₹1,799',
+      href: '/products?maxPrice=1799',
+      description: 'Curated layering essentials, charm pendants, and signature everyday gifts under ₹1,799.',
+      image: 'https://res.cloudinary.com/zivp4yyq/image/upload/f_auto/q_auto/IMG_20261118_113334.jpg.jpg',
+    },
+    customCards: [
+      {
+        name: 'Necklaces',
+        href: '/category/necklaces',
+        description: 'Delicate clover pendants, timeless chains, and layered statement necklaces in 18K PVD gold.',
+        image: 'https://res.cloudinary.com/zivp4yyq/image/upload/f_auto/q_auto/IMG_20261118_113317.jpg.jpg',
+      },
+      {
+        name: 'Bracelets',
+        href: '/category/bracelets',
+        description: 'Delicate charm chains, sculpted cuffs, and timeless wrist stacks made to never tarnish.',
+        image: 'https://res.cloudinary.com/zivp4yyq/image/upload/f_auto/q_auto/IMG_20261118_113451.jpg.jpg',
+      },
+      {
+        name: 'Earrings',
+        href: '/category/earrings',
+        description: 'Sculpted hoops, huggies, and sparkling studs crafted for effortless everyday comfort.',
+        image: 'https://res.cloudinary.com/zivp4yyq/image/upload/f_auto/q_auto/IMG_20261118_113218.jpg.jpg',
+      },
+      {
+        name: 'Under ₹1,799',
+        href: '/products?maxPrice=1799',
+        description: 'Curated layering essentials, charm pendants, and signature everyday gifts under ₹1,799.',
+        image: 'https://res.cloudinary.com/zivp4yyq/image/upload/f_auto/q_auto/IMG_20261118_113334.jpg.jpg',
+      },
+    ],
+  },
 };
+
+function normalizeShowcaseCard(
+  row: Partial<CategoryShowcaseCard> | undefined,
+  fallback: CategoryShowcaseCard
+): CategoryShowcaseCard {
+  return {
+    name: pickEditableText(row?.name, fallback.name),
+    href: pickEditableText(row?.href, fallback.href),
+    description: pickEditableText(row?.description, fallback.description),
+    image: normalizeText(row?.image, fallback.image),
+  };
+}
+
+function parseCategoryShowcase(raw: unknown): CategoryShowcaseSettings {
+  const defaults = DEFAULT_HOME_BANNER_SETTINGS.categoryShowcase;
+  let obj: Partial<CategoryShowcaseSettings> | null = null;
+
+  if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+    obj = raw as Partial<CategoryShowcaseSettings>;
+  } else if (typeof raw === 'string' && raw.trim()) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        obj = parsed as Partial<CategoryShowcaseSettings>;
+      }
+    } catch {
+      obj = null;
+    }
+  }
+
+  const rawMode = obj?.mode;
+  const mode: CategoryShowcaseMode =
+    rawMode === 'categories_with_promo' || rawMode === 'categories_only' || rawMode === 'custom_cards'
+      ? rawMode
+      : defaults.mode;
+
+  const rawCustomCards = Array.isArray(obj?.customCards) ? obj.customCards : [];
+  const customCards = defaults.customCards.map((fallbackCard, index) => {
+    const candidate = rawCustomCards[index];
+    return normalizeShowcaseCard(
+      candidate && typeof candidate === 'object' ? (candidate as Partial<CategoryShowcaseCard>) : undefined,
+      fallbackCard
+    );
+  });
+
+  const promoSource =
+    obj?.promoCard && typeof obj.promoCard === 'object'
+      ? (obj.promoCard as Partial<CategoryShowcaseCard>)
+      : undefined;
+
+  return {
+    sectionTitle: normalizeText(obj?.sectionTitle, defaults.sectionTitle),
+    mode,
+    promoCard: normalizeShowcaseCard(promoSource, defaults.promoCard),
+    customCards,
+  };
+}
+
+type ShowcaseSourceCategory = {
+  name: string;
+  slug: string;
+  image: string;
+  bannerDescription?: string;
+};
+
+export function resolveCategoryShowcaseCards(
+  showcase: CategoryShowcaseSettings,
+  categories: ReadonlyArray<ShowcaseSourceCategory>
+): CategoryShowcaseCard[] {
+  const categoryCards: CategoryShowcaseCard[] = categories.map((cat) => ({
+    name: cat.name,
+    href: `/category/${cat.slug}`,
+    description: cat.bannerDescription?.trim() || '',
+    image: cat.image,
+  }));
+
+  if (showcase.mode === 'categories_only') {
+    return categoryCards.slice(0, 4);
+  }
+
+  if (showcase.mode === 'custom_cards') {
+    const validCustom = showcase.customCards.filter((card) => card.name && card.href);
+    return (validCustom.length > 0 ? validCustom : DEFAULT_HOME_BANNER_SETTINGS.categoryShowcase.customCards).slice(0, 4);
+  }
+
+  if (showcase.promoCard.name && showcase.promoCard.href) {
+    return [...categoryCards.slice(0, 3), showcase.promoCard].slice(0, 4);
+  }
+
+  return categoryCards.slice(0, 4);
+}
 
 function normalizeText(value: string | null | undefined, fallback = '') {
   return value?.trim() || fallback;
@@ -243,6 +388,7 @@ export async function getHomeBannerSettings(): Promise<HomeBannerSettings> {
         data.promise_secondary_cta_href,
         DEFAULT_HOME_BANNER_SETTINGS.promiseSecondaryCtaHref
       ),
+      categoryShowcase: parseCategoryShowcase(data.category_showcase),
     };
   } catch {
     return DEFAULT_HOME_BANNER_SETTINGS;

@@ -304,7 +304,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
               <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#863D46]">Curated Search</span>
               <h2 className="mt-2.5 text-2xl font-heading font-normal text-[#271D1E]">Find timeless pieces faster</h2>
               <p className="mt-2.5 max-w-xl text-xs sm:text-sm leading-6 text-[#5D4A4B]">
-                Search matches product names, collections, 18K PVD gold finishes, waterproof essentials, and jewellery categories.
+                Search matches product names, collections, 18K PVD gold finishes, everyday essentials, and jewellery categories.
               </p>
               <div className="mt-5 flex flex-wrap gap-2.5">
                 {['Necklace', 'Bracelet', 'Cuff', 'Pearl', 'Cherry'].map((term) => (

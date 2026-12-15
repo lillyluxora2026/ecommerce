@@ -357,7 +357,7 @@ function OrdersPageContent() {
           <div className="rounded-2xl border border-[#B99A64]/45 bg-white py-20 px-4 text-center max-w-xl mx-auto shadow-sm">
             <h2 className="text-xl font-heading text-[#271D1E] mb-2">No Past Orders Found</h2>
             <p className="text-xs sm:text-sm font-sans text-[#5D4A4B] max-w-md mx-auto mb-6 leading-relaxed">
-              You haven&apos;t placed any orders yet. Explore our waterproof demi-fine jewellery collection.
+              You haven&apos;t placed any orders yet. Explore our demi-fine jewellery collection.
             </p>
             <Link
               href="/products"

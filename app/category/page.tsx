@@ -1,45 +1,21 @@
-'use client';
-
-import { useEffect, useState } from 'react';
-import { getCategories } from '@/lib/api/home';
-import type { Category } from '@/lib/api/home';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, ChevronRight } from 'lucide-react';
+import { getCategories } from '@/lib/api/home';
+import { getHomeBannerSettings, resolveCategoryShowcaseCards } from '@/lib/server/app-settings';
 
-const FEATURED_CATEGORIES = [
-  {
-    name: 'Necklaces',
-    href: '/category/necklaces',
-    description: 'Delicate clover pendants, timeless chains, and layered statement necklaces in 18K PVD gold.',
-    image: 'https://res.cloudinary.com/zivp4yyq/image/upload/f_auto/q_auto/IMG_20261118_113317.jpg.jpg',
-  },
-  {
-    name: 'Earrings',
-    href: '/category/earrings',
-    description: 'Sculpted hoops, huggies, and sparkling studs crafted for waterproof everyday comfort.',
-    image: 'https://res.cloudinary.com/zivp4yyq/image/upload/f_auto/q_auto/IMG_20261118_113218.jpg.jpg',
-  },
-  {
-    name: 'Bracelets',
-    href: '/category/bracelets',
-    description: 'Waterproof charm chains, sculpted cuffs, and timeless wrist stacks made to never tarnish.',
-    image: 'https://res.cloudinary.com/zivp4yyq/image/upload/f_auto/q_auto/IMG_20261118_113451.jpg.jpg',
-  },
-  {
-    name: 'Under ₹1,799',
-    href: '/products?maxPrice=1799',
-    description: 'Curated layering essentials, charm pendants, and signature everyday gifts under ₹1,799.',
-    image: 'https://res.cloudinary.com/zivp4yyq/image/upload/f_auto/q_auto/IMG_20261118_113334.jpg.jpg',
-  },
-];
+export const dynamic = 'force-dynamic';
 
-export default function CategoryPage() {
-  const [categories, setCategories] = useState<Category[]>([]);
+export default async function CategoryPage() {
+  const [bannerSettings, categories] = await Promise.all([
+    getHomeBannerSettings(),
+    getCategories(),
+  ]);
 
-  useEffect(() => {
-    getCategories().then(setCategories);
-  }, []);
+  const showcaseCards = resolveCategoryShowcaseCards(
+    bannerSettings.categoryShowcase,
+    categories
+  );
 
   return (
     <main className="w-full bg-[#F9F7F0] text-[#271D1E] min-h-screen">
@@ -60,15 +36,15 @@ export default function CategoryPage() {
             The Collections
           </h1>
           <p className="text-xs sm:text-sm font-sans text-[#5D4A4B] leading-relaxed">
-            Curated demi-fine jewellery crafted with 18K PVD gold-plated stainless steel. 100% waterproof, anti-tarnish, and hypoallergenic for everyday elegance.
+            Curated demi-fine jewellery crafted with 18K PVD gold-plated stainless steel. Anti-tarnish and hypoallergenic for everyday elegance.
           </p>
         </div>
 
         {/* 4 Signature Collection Cards with Crisp 1:1 Square Product/Collection Image Shape */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6 mb-16">
-          {FEATURED_CATEGORIES.map((cat) => (
+          {showcaseCards.map((cat, index) => (
             <Link
-              key={cat.name}
+              key={`${cat.href}-${index}`}
               href={cat.href}
               className="group flex flex-col min-w-0 rounded-2xl bg-white border border-[#B99A64]/40 p-2.5 sm:p-3 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#863D46]/55 hover:shadow-sm"
             >
@@ -89,9 +65,11 @@ export default function CategoryPage() {
                     </h3>
                     <ArrowRight className="w-4 h-4 text-[#863D46] transition-transform group-hover:translate-x-1 shrink-0" />
                   </div>
-                  <p className="mt-1 text-[11px] font-sans text-[#5D4A4B] line-clamp-2 leading-relaxed">
-                    {cat.description}
-                  </p>
+                  {cat.description ? (
+                    <p className="mt-1 text-[11px] font-sans text-[#5D4A4B] line-clamp-2 leading-relaxed">
+                      {cat.description}
+                    </p>
+                  ) : null}
                 </div>
               </div>
             </Link>

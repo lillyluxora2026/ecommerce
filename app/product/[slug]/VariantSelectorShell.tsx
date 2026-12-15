@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ChevronRight, Share2, Star, Truck, Droplets, Shield, Gem, Sparkles } from "lucide-react";
+import { ChevronRight, Share2, Star, Truck, Shield, Gem, Sparkles } from "lucide-react";
 import { Product } from "@/lib/api/home";
 import { ProductActions } from "@/components/product/ProductActions";
 import { NoticeBanner } from "@/components/ui/NoticeBanner";
@@ -408,12 +408,7 @@ export default function VariantSelectorShell({
             </div>
 
             {/* Brand Benefits Trust Badges */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8 py-5 border-y border-[#B99A64]/40 bg-[#E8D7CC]/55 rounded-2xl px-4">
-              <div className="flex flex-col items-center gap-1.5 text-center">
-                <Droplets className="w-5 h-5 text-[#863D46] stroke-[1.6]" />
-                <span className="text-[11px] font-sans font-semibold text-[#271D1E]">Waterproof</span>
-                <span className="text-[10px] text-[#5D4A4B]">Wear every day</span>
-              </div>
+            <div className="grid grid-cols-3 gap-3 mb-8 py-5 border-y border-[#B99A64]/40 bg-[#E8D7CC]/55 rounded-2xl px-4">
               <div className="flex flex-col items-center gap-1.5 text-center">
                 <Shield className="w-5 h-5 text-[#863D46] stroke-[1.6]" />
                 <span className="text-[11px] font-sans font-semibold text-[#271D1E]">Anti-Tarnish</span>
@@ -436,7 +431,7 @@ export default function VariantSelectorShell({
               <div className="pb-4 border-b border-[#B99A64]/35">
                 <h3 className="font-heading tracking-[0.06em] text-sm uppercase mb-2 text-[#271D1E]">About This Piece</h3>
                 <p className="text-[#5D4A4B] leading-relaxed text-xs sm:text-sm">
-                  {product.description || "Handcrafted with precision in 18K PVD gold-plated stainless steel. Designed to be completely waterproof, sweat-proof, and tarnish-resistant for effortless everyday wear."}
+                  {product.description || "Handcrafted with precision in 18K PVD gold-plated stainless steel. Designed to be tarnish-resistant and hypoallergenic for effortless everyday wear."}
                 </p>
               </div>
 

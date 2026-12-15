@@ -6,7 +6,7 @@ import { useState } from 'react';
 const MESSAGES = [
   {
     text: 'Free Shipping on Orders Above ₹999',
-    extra: 'Waterproof • Anti-Tarnish • 18K PVD Gold-Plated',
+    extra: 'Anti-Tarnish • Hypoallergenic • 18K PVD Gold-Plated',
   },
   {
     text: 'Complimentary Pan-India Express Delivery',

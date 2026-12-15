@@ -35,7 +35,6 @@ export function Navbar({ announcement }: NavbarProps) {
   const [cartOpen, setCartOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [shopDropdown, setShopDropdown] = useState(false);
-  const [collectionsDropdown, setCollectionsDropdown] = useState(false);
   const { user, setUser, setSession, setAuthModalOpen } = useUserStore();
   const router = useRouter();
   const pathname = usePathname();
@@ -194,46 +193,16 @@ export function Navbar({ announcement }: NavbarProps) {
                 Bestsellers
               </Link>
 
-              <div
-                className="relative"
-                onMouseEnter={() => setCollectionsDropdown(true)}
-                onMouseLeave={() => setCollectionsDropdown(false)}
-              >
-                <Link
-                  href="/category"
-                  aria-current={pathname?.startsWith('/category') ? 'page' : undefined}
-                  className={cn(
-                    'inline-flex items-center gap-1 text-[13px] font-sans font-medium text-[#271D1E] hover:text-[#863D46] transition-colors py-2',
-                    pathname?.startsWith('/category') && 'text-[#863D46] underline underline-offset-4'
-                  )}
-                >
-                  <span>Collections</span>
-                  <ChevronDown className="w-3.5 h-3.5 text-[#7D686A]" />
-                </Link>
-
-                {collectionsDropdown && (
-                  <div className="absolute top-full left-0 w-52 bg-white border border-[#B99A64]/45 shadow-lg py-2 rounded-xl z-50">
-                    <Link
-                      href="/category/necklaces"
-                      className="block px-4 py-2 text-xs font-sans text-[#271D1E] hover:bg-[#F9F7F0] hover:text-[#863D46]"
-                    >
-                      The 18K Gold Edit
-                    </Link>
-                    <Link
-                      href="/category/earrings"
-                      className="block px-4 py-2 text-xs font-sans text-[#271D1E] hover:bg-[#F9F7F0] hover:text-[#863D46]"
-                    >
-                      Waterproof Essentials
-                    </Link>
-                    <Link
-                      href="/category/bracelets"
-                      className="block px-4 py-2 text-xs font-sans text-[#271D1E] hover:bg-[#F9F7F0] hover:text-[#863D46]"
-                    >
-                      Timeless Stacks
-                    </Link>
-                  </div>
+              <Link
+                href="/orders"
+                aria-current={pathname === '/orders' ? 'page' : undefined}
+                className={cn(
+                  'whitespace-nowrap text-[13px] font-sans font-medium text-[#271D1E] hover:text-[#863D46] transition-colors py-2',
+                  pathname === '/orders' && 'text-[#863D46] underline underline-offset-4'
                 )}
-              </div>
+              >
+                Track Your Order
+              </Link>
 
               <Link
                 href="/about"
@@ -375,11 +344,11 @@ export function Navbar({ announcement }: NavbarProps) {
             Under ₹1,799
           </Link>
           <Link
-            href="/category"
+            href="/orders"
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2.5 text-[#271D1E] hover:text-[#863D46] border-b border-[#E8D7CC]"
           >
-            Collections
+            Track Your Order
           </Link>
           <Link
             href="/wishlist"

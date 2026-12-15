@@ -77,8 +77,7 @@ export function Footer() {
             </Link>
 
             <p className="font-sans text-xs sm:text-sm text-[#5D4A4B] max-w-sm leading-relaxed">
-              Timeless demi-fine jewellery specialising in 18K PVD gold plating and stainless steel. Waterproof, hypoallergenic, and designed for effortless everyday elegance.
-            </p>
+                Refined Craftsmanship, Lasting Shine & Effortless Elegance             </p>
 
             <div className="pt-2 flex flex-col gap-3 font-sans text-xs text-[#271D1E]">
               <a
@@ -166,11 +165,6 @@ export function Footer() {
               <li>
                 <Link href="/about#materials" className="hover:text-[#271D1E] transition-colors">
                   18K PVD Gold Plating
-                </Link>
-              </li>
-              <li>
-                <Link href="/about#waterproof" className="hover:text-[#271D1E] transition-colors">
-                  Waterproof Guarantee
                 </Link>
               </li>
               <li>

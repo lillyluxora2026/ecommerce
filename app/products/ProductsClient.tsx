@@ -344,7 +344,7 @@ export function ProductsClient({
               <p className="mt-2 text-xs sm:text-sm font-sans text-[#5D4A4B]">
                 Showing {filtered.length === 0 ? 0 : pageStart + 1}–{Math.min(pageEnd, filtered.length)} of{' '}
                 {filtered.length} demi-fine piece{filtered.length !== 1 ? 's' : ''}
-                {searchText.trim() ? ` for "${searchText.trim()}"` : ''} · 18K PVD Gold &amp; Waterproof
+                {searchText.trim() ? ` for "${searchText.trim()}"` : ''} · 18K PVD Gold-Plated
               </p>
             </div>
             <ProductFilters
@@ -369,7 +369,7 @@ export function ProductsClient({
                   setCurrentPage(1);
                   updateParams({ search: nextSearch.trim() || null, page: null });
                 }}
-                placeholder="Search necklaces, earrings, bracelets, 18K gold, waterproof..."
+                placeholder="Search necklaces, earrings, bracelets, 18K gold..."
                 className="w-full bg-transparent text-xs sm:text-sm font-sans outline-none placeholder:text-[#7D686A] text-[#271D1E]"
               />
               {searchText || filters.categoryId || filters.subcategoryId || filters.maxPrice || (filters.priceRange && filters.priceRange !== 'all') ? (

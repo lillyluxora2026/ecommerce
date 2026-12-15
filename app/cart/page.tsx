@@ -24,7 +24,7 @@ export default function CartPage() {
           Your Bag is Empty
         </h1>
         <p className="text-xs sm:text-sm font-sans text-[#5D4A4B] max-w-md mb-8 leading-relaxed">
-          Discover our waterproof, anti-tarnish 18K PVD gold-plated pieces designed for effortless everyday luxury.
+          Discover our anti-tarnish 18K PVD gold-plated pieces designed for effortless everyday luxury.
         </p>
         <Link
           href="/products"

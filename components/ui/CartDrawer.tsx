@@ -71,7 +71,7 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
               </div>
               <h3 className="font-heading text-xl text-[#271D1E]">Your jewellery box is empty</h3>
               <p className="font-sans text-xs text-[#5D4A4B] max-w-xs mx-auto leading-relaxed">
-                Explore our waterproof 18K PVD gold necklaces, earrings, and bracelets to begin layering.
+                Explore our 18K PVD gold necklaces, earrings, and bracelets to begin layering.
               </p>
               <div className="pt-2">
                 <Link
