@@ -243,12 +243,19 @@ export function resolveCategoryShowcaseCards(
   showcase: CategoryShowcaseSettings,
   categories: ReadonlyArray<ShowcaseSourceCategory>
 ): CategoryShowcaseCard[] {
-  const categoryCards: CategoryShowcaseCard[] = categories.map((cat) => ({
-    name: cat.name,
-    href: `/category/${cat.slug}`,
-    description: cat.bannerDescription?.trim() || '',
-    image: cat.image,
-  }));
+  const categoryCards: CategoryShowcaseCard[] = categories.map((cat) => {
+    const href = `/category/${cat.slug}`;
+    const matchingCustom = showcase.customCards.find(
+      (card) => card.href === href || card.name.toLowerCase() === cat.name.toLowerCase()
+    );
+    const hasRealImage = cat.image && !cat.image.includes('/images/placeholders/');
+    return {
+      name: cat.name,
+      href,
+      description: cat.bannerDescription?.trim() || matchingCustom?.description || '',
+      image: hasRealImage ? cat.image : (matchingCustom?.image || cat.image),
+    };
+  });
 
   if (showcase.mode === 'categories_only') {
     return categoryCards.slice(0, 4);
