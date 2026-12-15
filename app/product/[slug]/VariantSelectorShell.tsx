@@ -443,7 +443,7 @@ export default function VariantSelectorShell({
               <div className="pb-4 border-b border-[#B99A64]/35">
                 <h3 className="font-heading tracking-[0.06em] text-sm uppercase mb-2 text-[#271D1E]">Material &amp; Craftsmanship</h3>
                 <p className="text-[#5D4A4B] text-xs sm:text-sm leading-relaxed">
-                  {product.material || "18K PVD Gold Plating over Premium Surgical-Grade 316L Stainless Steel. 100% Nickel-free and Lead-free."}
+                  {product.material || "18K PVD Gold Plating over Premium Surgical-Grade Stainless Steel. 100% Nickel-free and Lead-free."}
                 </p>
               </div>
 
