@@ -52,7 +52,7 @@ export default function RefundPolicyPage() {
             <h2 className="text-xl font-heading text-[#271D1E]">Damaged or Incorrect Pieces</h2>
             <p>
               In the rare event your order arrives damaged in transit or contains an incorrect piece, please write to{' '}
-              <strong className="text-[#863D46] select-all">support@lilyluxora.com</strong> or message our concierge within{' '}
+              <strong className="text-[#863D46] select-all">lilyluxora@gmail.com</strong> or message our concierge within{' '}
               <strong className="text-[#271D1E]">24 hours of delivery</strong> with:
             </p>
             <ul className="list-disc pl-5 space-y-1.5">
@@ -69,10 +69,10 @@ export default function RefundPolicyPage() {
             <h2 className="text-xl font-heading text-[#271D1E]">Order Cancellation</h2>
             <p>
               If you need to cancel an order, please reach out to{' '}
-              <strong className="text-[#863D46] select-all">support@lilyluxora.com</strong> as soon as possible. Orders can be cancelled prior to courier dispatch; once your parcel has been handed over to our delivery partner, we are unfortunately unable to cancel it.
+              <strong className="text-[#863D46] select-all">lilyluxora@gmail.com</strong> as soon as possible. Orders can be cancelled prior to courier dispatch; once your parcel has been handed over to our delivery partner, we are unfortunately unable to cancel it.
             </p>
             <p className="text-xs sm:text-sm pt-1 text-[#5D4A4B]">
-              Operated by <strong className="text-[#271D1E]">JEENA JOHN</strong> (Lily Luxora) &bull; Support: <strong className="text-[#863D46] select-all">support@lilyluxora.com</strong> &bull; +91 99950 65658
+              Operated by <strong className="text-[#271D1E]">JEENA JOHN</strong> (Lily Luxora) &bull; Support: <strong className="text-[#863D46] select-all">lilyluxora@gmail.com</strong> &bull; +91 99950 65658
             </p>
           </section>
         </div>

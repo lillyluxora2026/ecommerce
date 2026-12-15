@@ -68,7 +68,7 @@ export default function TermsOfServicePage() {
               All brand photography, graphics, wordmarks, product descriptions, and layouts on this site are the exclusive property of Lily Luxora (JEENA JOHN) and may not be reproduced or redistributed without written consent. Lily Luxora is not liable for indirect, incidental, or consequential damages arising from site access or technical interruptions.
             </p>
             <p className="text-xs sm:text-sm pt-1">
-              For any questions regarding these terms, please contact <strong className="text-[#863D46] select-all">support@lilyluxora.com</strong> or call/WhatsApp <strong className="text-[#271D1E]">+91 99950 65658</strong>.
+              For any questions regarding these terms, please contact <strong className="text-[#863D46] select-all">lilyluxora@gmail.com</strong> or call/WhatsApp <strong className="text-[#271D1E]">+91 99950 65658</strong>.
             </p>
           </section>
         </div>

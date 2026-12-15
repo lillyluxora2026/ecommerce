@@ -313,7 +313,7 @@ export async function sendStoreOwnerNotificationEmail(orderId: string) {
   const siteUrl = getSiteUrl();
   const orderUrl = siteUrl ? `${siteUrl.replace(/\/$/, '')}/orders?orderId=${order.id}&status=paid` : null;
   const orderLabel = order.order_number ? `#${order.order_number}` : `Order ${order.id.slice(0, 8)}`;
-  const ownerEmail = 'support@lilyluxora.com';
+  const ownerEmail = 'lilyluxora@gmail.com';
   
   const currency = order.currency || 'INR';
   const totalFormatted = formatCurrency(Number(order.grand_total || 0), currency);

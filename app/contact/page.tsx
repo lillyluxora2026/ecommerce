@@ -70,7 +70,7 @@ export default function ContactPage() {
           </a>
 
           <a
-            href="mailto:support@lilyluxora.com"
+            href="mailto:lilyluxora@gmail.com"
             className="group flex flex-col items-center text-center p-8 bg-white rounded-2xl border border-[#B99A64]/40 shadow-xs hover:border-[#863D46] transition-all"
           >
             <div className="w-12 h-12 rounded-full bg-[#E8D7CC]/75 flex items-center justify-center text-[#863D46] mb-5 group-hover:scale-105 transition-transform">
@@ -81,7 +81,7 @@ export default function ContactPage() {
               For corporate gifting, bulk orders, and formal customer inquiries.
             </p>
             <span className="mt-auto inline-flex items-center text-xs font-sans font-semibold text-[#863D46] underline underline-offset-4">
-              support@lilyluxora.com →
+              lilyluxora@gmail.com →
             </span>
           </a>
         </div>
@@ -117,7 +117,7 @@ export default function ContactPage() {
               All orders are packed in signature Lily Luxora boxes and dispatched within 24–48 hours from Kerala. Standard delivery arrives within 7 days across India.
             </p>
             <p className="font-sans text-xs text-[#5D4A4B] pt-1 border-t border-[#B99A64]/35">
-              Operated by <strong className="text-[#271D1E]">JEENA JOHN</strong> (Lily Luxora) &bull; support@lilyluxora.com
+              Operated by <strong className="text-[#271D1E]">JEENA JOHN</strong> (Lily Luxora) &bull; lilyluxora@gmail.com
             </p>
           </div>
         </div>

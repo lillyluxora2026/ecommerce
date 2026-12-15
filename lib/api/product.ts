@@ -73,7 +73,7 @@ export const SIGNATURE_LILY_LUXORA_PRODUCTS: Product[] = [
     brand: 'Lily Luxora',
     collection: 'Everyday Elegance',
     categoryId: 'cat-necklaces',
-    material: '18K PVD Gold Plating over Premium Surgical-Grade 316L Stainless Steel with Natural Mother of Pearl',
+    material: '18K PVD Gold Plating over Premium Surgical-Grade Stainless Steel with Natural Mother of Pearl',
     care_instructions: 'Water-friendly and tarnish-resistant. Pat dry with a soft cloth after light splashes.',
     description: 'An iconic mother-of-pearl clover pendant cradled in warm 18K PVD gold plating. Delicately suspended on a radiant, adjustable chain, designed for effortless daily wear and timeless feminine sophistication.',
     features: ['18K PVD Gold Plating', 'Water-Friendly', 'Anti-Tarnish Finish', 'Hypoallergenic 316L Steel'],

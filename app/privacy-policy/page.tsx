@@ -74,7 +74,7 @@ export default function PrivacyPolicyPage() {
             </p>
             <ul className="list-none space-y-1 text-sm">
               <li><strong className="text-[#271D1E]">Account Holder / Merchant:</strong> JEENA JOHN (Lily Luxora)</li>
-              <li><strong className="text-[#271D1E]">Email:</strong> <span className="text-[#863D46] select-all">support@lilyluxora.com</span></li>
+              <li><strong className="text-[#271D1E]">Email:</strong> <span className="text-[#863D46] select-all">lilyluxora@gmail.com</span></li>
               <li><strong className="text-[#271D1E]">Phone / WhatsApp:</strong> +91 99950 65658</li>
             </ul>
           </section>

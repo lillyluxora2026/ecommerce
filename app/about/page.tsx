@@ -147,7 +147,7 @@ export default function AboutPage() {
                 Jewellery Care &mdash; Made for Effortless Daily Wear
               </span>
               <p className="font-sans text-xs sm:text-sm text-[#5D4A4B] leading-[1.65] [text-wrap:pretty]">
-                Water-friendly and crafted for effortless everyday wear. Pat dry with a soft cloth after light splashes and store in your Lily Luxora pouch to preserve its golden lustre for years.
+                Water-friendly and crafted for effortless everyday wear. Pat dry with a soft cloth after light splashes and store in your Lily Luxora pouch to preserve its golden lustre for period.
               </p>
             </div>
           </div>

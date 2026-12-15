@@ -63,7 +63,7 @@ export default function ShippingPolicyPage() {
             <h2 className="text-xl font-heading text-[#271D1E] border-b border-[#B99A64]/40 pb-3">18K PVD Gold-Plated Care &amp; Concierge Support</h2>
             <p>
               Every Lily Luxora piece is crafted with hypoallergenic 316L stainless steel and coated with durable 18K PVD gold plating for daily water-friendly, anti-tarnish wear. Need assistance with an order? Message our concierge on WhatsApp at <strong className="text-[#271D1E]">+91 99950 65658</strong> or email{' '}
-              <strong className="text-[#863D46]">support@lilyluxora.com</strong>.
+              <strong className="text-[#863D46]">lilyluxora@gmail.com</strong>.
             </p>
             <p className="text-xs sm:text-sm">
               Operated by <strong className="text-[#271D1E]">JEENA JOHN</strong> (Individual Merchant Account &bull; Lily Luxora).
