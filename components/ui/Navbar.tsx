@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { ShoppingBag, Menu, Search, User, Heart, ChevronDown, X } from 'lucide-react';
+import { ShoppingBag, Menu, Search, User, Heart, X } from 'lucide-react';
 import { useCartStore } from '@/store/cartStore';
 import { useState, useEffect, useSyncExternalStore } from 'react';
 import { cn } from '@/lib/utils';
@@ -34,7 +34,6 @@ export function Navbar({ announcement }: NavbarProps) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [shopDropdown, setShopDropdown] = useState(false);
   const { user, setUser, setSession, setAuthModalOpen } = useUserStore();
   const router = useRouter();
   const pathname = usePathname();
@@ -126,58 +125,16 @@ export function Navbar({ announcement }: NavbarProps) {
 
             {/* Center: Editorial Navigation Links */}
             <nav aria-label="Primary" className="hidden lg:flex items-center gap-8">
-              <div
-                className="relative"
-                onMouseEnter={() => setShopDropdown(true)}
-                onMouseLeave={() => setShopDropdown(false)}
-              >
-                <Link
-                  href="/products"
-                  aria-current={pathname === '/products' ? 'page' : undefined}
-                  className={cn(
-                    'inline-flex items-center gap-1 text-[13px] font-sans font-medium text-[#271D1E] hover:text-[#863D46] transition-colors py-2',
-                    pathname === '/products' && 'text-[#863D46] underline underline-offset-4'
-                  )}
-                >
-                  <span>Shop</span>
-                  <ChevronDown className="w-3.5 h-3.5 text-[#7D686A]" />
-                </Link>
-
-                {shopDropdown && (
-                  <div className="absolute top-full left-0 w-52 bg-white border border-[#B99A64]/45 shadow-lg py-2 rounded-xl z-50">
-                    <Link
-                      href="/products"
-                      className="block px-4 py-2 text-xs font-sans text-[#271D1E] hover:bg-[#F9F7F0] hover:text-[#863D46]"
-                    >
-                      All Jewellery
-                    </Link>
-                    <Link
-                      href="/category/necklaces"
-                      className="block px-4 py-2 text-xs font-sans text-[#271D1E] hover:bg-[#F9F7F0] hover:text-[#863D46]"
-                    >
-                      Necklaces
-                    </Link>
-                    <Link
-                      href="/category/earrings"
-                      className="block px-4 py-2 text-xs font-sans text-[#271D1E] hover:bg-[#F9F7F0] hover:text-[#863D46]"
-                    >
-                      Earrings
-                    </Link>
-                    <Link
-                      href="/category/bracelets"
-                      className="block px-4 py-2 text-xs font-sans text-[#271D1E] hover:bg-[#F9F7F0] hover:text-[#863D46]"
-                    >
-                      Bracelets
-                    </Link>
-                    <Link
-                      href="/products?maxPrice=1799"
-                      className="block px-4 py-2 text-xs font-sans text-[#271D1E] hover:bg-[#F9F7F0] hover:text-[#863D46]"
-                    >
-                      Under ₹1,799
-                    </Link>
-                  </div>
+              <Link
+                href="/products"
+                aria-current={pathname === '/products' ? 'page' : undefined}
+                className={cn(
+                  'text-[13px] font-sans font-medium text-[#271D1E] hover:text-[#863D46] transition-colors py-2',
+                  pathname === '/products' && 'text-[#863D46] underline underline-offset-4'
                 )}
-              </div>
+              >
+                Shop
+              </Link>
 
               <Link
                 href="/products?sort=new"
