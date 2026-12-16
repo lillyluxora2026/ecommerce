@@ -51,13 +51,13 @@ export async function generateMetadata({
       url: `/product/${product.slug}`,
       images: primaryImage
         ? [{ url: primaryImage, alt: product.name }]
-        : [{ url: '/og-image.png', alt: 'Lily Luxora' }],
+        : [{ url: '/og-lily-luxora.png', width: 1200, height: 630, alt: 'Lily Luxora' }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: primaryImage ? [primaryImage] : ['/og-image.png'],
+      images: primaryImage ? [primaryImage] : ['/og-lily-luxora.png'],
     },
   };
 }

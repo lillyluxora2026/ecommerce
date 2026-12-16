@@ -67,7 +67,7 @@ export const metadata: Metadata = {
       'Discover handpicked demi-fine jewellery & accessories at Lily Luxora. Timeless classics and statement pieces — shipped Pan-India.',
     images: [
       {
-        url: '/og-image.png',
+        url: '/og-lily-luxora.png',
         width: 1200,
         height: 630,
         alt: 'Lily Luxora — Demi-Fine Jewellery & Accessories',
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
     title: 'Lily Luxora',
     description:
       'Handpicked demi-fine jewellery & accessories. Timeless classics and statement pieces shipped Pan-India.',
-    images: ['/og-image.png'],
+    images: ['/og-lily-luxora.png'],
   },
   robots: {
     index: true,
