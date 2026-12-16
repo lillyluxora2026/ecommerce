@@ -7,6 +7,8 @@ import { Product } from "@/lib/api/home";
 import VariantSelectorShell from "./VariantSelectorShell";
 import Script from "next/script";
 
+export const dynamic = "force-dynamic";
+
 function getProductDescription(product: Product) {
   if (product.description?.trim()) {
     return product.description.trim();

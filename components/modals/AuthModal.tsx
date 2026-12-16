@@ -13,6 +13,7 @@ export function AuthModal() {
   const { authModalOpen, setAuthModalOpen, setUser, setSession, user } = useUserStore();
   const [email, setEmail] = useState('');
   const [otp, setOtp] = useState('');
+  const [otpLength, setOtpLength] = useState(8);
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [step, setStep] = useState<'email' | 'otp' | 'profile'>('email');
@@ -68,17 +69,33 @@ export function AuthModal() {
     }
   };
 
-  const handleSendOtp = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const requestOtp = async () => {
     setLoading(true);
     setError(null);
-    
+
     try {
-      const { error } = await supabase.auth.signInWithOtp({
-        email: email.trim().toLowerCase(),
+      const response = await fetch('/api/auth/send-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: email.trim().toLowerCase(),
+        }),
       });
-      
-      if (error) throw error;
+
+      const payload = (await response.json().catch(() => null)) as {
+        error?: string;
+        otpLength?: number;
+      } | null;
+
+      if (!response.ok) {
+        throw new Error(payload?.error || 'Failed to send login code.');
+      }
+
+      if (typeof payload?.otpLength === 'number' && payload.otpLength >= 6) {
+        setOtpLength(payload.otpLength);
+      }
+
+      setOtp('');
       setStep('otp');
     } catch (err: unknown) {
       const errorMsg = err instanceof Error ? err.message : 'Failed to send login code.';
@@ -86,6 +103,11 @@ export function AuthModal() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleSendOtp = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await requestOtp();
   };
 
   const handleVerifyOtp = async (e: React.FormEvent) => {
@@ -96,7 +118,7 @@ export function AuthModal() {
     try {
       const { data, error } = await supabase.auth.verifyOtp({
         email: email.trim().toLowerCase(),
-        token: otp,
+        token: otp.trim(),
         type: 'email',
       });
       
@@ -159,7 +181,7 @@ export function AuthModal() {
           {step === 'email'
             ? 'Enter your email to sign in or create an account.'
             : step === 'otp'
-              ? `Enter the 6-digit code sent to ${email}`
+              ? `Enter the ${otpLength}-digit code sent to ${email}`
               : 'Finish your account setup with your full name and phone number.'}
         </p>
 
@@ -197,28 +219,44 @@ export function AuthModal() {
               <label className="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#561E26] font-sans">Verification Code</label>
               <input
                 type="text"
+                inputMode="numeric"
+                autoComplete="one-time-code"
                 value={otp}
-                onChange={(e) => setOtp(e.target.value)}
-                placeholder="000000"
-                maxLength={6}
+                onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, otpLength))}
+                placeholder={'0'.repeat(otpLength)}
+                maxLength={otpLength}
                 required
                 className="w-full bg-white border border-[#B99A64]/60 rounded-xl px-4 py-3 outline-none focus:border-[#863D46] transition-colors text-2xl font-sans tracking-[0.35em] text-center text-[#271D1E] placeholder:text-[#7D686A]"
               />
             </div>
             <button
               type="submit"
-              disabled={loading || otp.length < 6}
+              disabled={loading || otp.trim().length < otpLength}
               className="w-full rounded-full bg-[#863D46] hover:bg-[#561E26] text-[#F9F7F0] py-3.5 text-xs font-sans font-semibold tracking-[0.16em] uppercase transition-all duration-300 shadow-sm disabled:opacity-50"
             >
               {loading ? 'Verifying...' : 'Sign In'}
             </button>
-            <button
-              type="button"
-              onClick={() => setStep('email')}
-              className="w-full text-[#5D4A4B] hover:text-[#271D1E] text-xs font-sans transition-colors py-1"
-            >
-              Back to email entry
-            </button>
+            <div className="flex items-center justify-between pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setOtp('');
+                  setError(null);
+                  setStep('email');
+                }}
+                className="text-[#5D4A4B] hover:text-[#271D1E] text-xs font-sans transition-colors py-1"
+              >
+                Back to email entry
+              </button>
+              <button
+                type="button"
+                disabled={loading}
+                onClick={() => void requestOtp()}
+                className="text-[#863D46] hover:text-[#561E26] text-xs font-sans font-semibold transition-colors py-1 disabled:opacity-50"
+              >
+                Resend code
+              </button>
+            </div>
           </form>
         ) : (
           <form onSubmit={handleCompleteProfile} className="space-y-4">

@@ -440,6 +440,17 @@ export default function VariantSelectorShell({
                 </p>
               </div>
 
+              {product.features && product.features.length > 0 && (
+                <div className="pb-4 border-b border-[#B99A64]/35">
+                  <h3 className="font-heading tracking-[0.06em] text-sm uppercase mb-2 text-[#271D1E]">Key Features</h3>
+                  <ul className="space-y-1.5 text-[#5D4A4B] text-xs sm:text-sm leading-relaxed list-disc pl-4">
+                    {product.features.map((feature, idx) => (
+                      <li key={idx}>{feature}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
               <div className="pb-4 border-b border-[#B99A64]/35">
                 <h3 className="font-heading tracking-[0.06em] text-sm uppercase mb-2 text-[#271D1E]">Material &amp; Craftsmanship</h3>
                 <p className="text-[#5D4A4B] text-xs sm:text-sm leading-relaxed">
