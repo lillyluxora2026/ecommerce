@@ -139,11 +139,6 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/products?maxPrice=1799" className="hover:text-[#271D1E] transition-colors">
-                  Under ₹1,799 Edit
-                </Link>
-              </li>
-              <li>
                 <Link href="/category" className="hover:text-[#271D1E] transition-colors">
                   Featured Bestsellers
                 </Link>

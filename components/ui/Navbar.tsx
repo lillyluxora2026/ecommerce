@@ -294,13 +294,6 @@ export function Navbar({ announcement }: NavbarProps) {
             Bracelets
           </Link>
           <Link
-            href="/products?maxPrice=1799"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-2.5 text-[#271D1E] hover:text-[#863D46] border-b border-[#E8D7CC]"
-          >
-            Under ₹1,799
-          </Link>
-          <Link
             href="/orders"
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2.5 text-[#271D1E] hover:text-[#863D46] border-b border-[#E8D7CC]"
