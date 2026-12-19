@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ChevronRight, Share2, Star, Truck, Droplets, Shield, Gem, Sparkles } from "lucide-react";
+import { ChevronLeft, ChevronRight, Share2, Star, Truck, Droplets, Shield, Gem, Sparkles } from "lucide-react";
 import { Product } from "@/lib/api/home";
 import { ProductActions } from "@/components/product/ProductActions";
 import { NoticeBanner } from "@/components/ui/NoticeBanner";
@@ -104,6 +104,14 @@ export default function VariantSelectorShell({
         ? product.images
         : [product.image];
   const activeImage = images[activeImageIndex] || images[0];
+
+  const handlePrevImage = () => {
+    setActiveImageIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+  };
+
+  const handleNextImage = () => {
+    setActiveImageIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
+  };
   const currentStock = selectedVariant?.stock ?? product.stock ?? 0;
   const selectedVariantLabel =
     selectedVariant?.title && selectedVariant.title !== 'Default Variant'
@@ -216,6 +224,26 @@ export default function VariantSelectorShell({
                 <span className="absolute top-4 left-4 bg-[#271D1E] text-[#F9F7F0] text-[10px] font-sans font-semibold uppercase tracking-[0.14em] px-3 py-1 rounded-full shadow-sm z-10">
                   SOLD OUT
                 </span>
+              )}
+              {images.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={handlePrevImage}
+                    aria-label="Previous image"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 z-10 flex h-9 w-9 md:h-10 md:w-10 items-center justify-center rounded-full border border-[#B99A64]/45 bg-[#F9F7F0]/85 text-[#271D1E] shadow-sm backdrop-blur-sm transition-all hover:bg-[#F9F7F0] hover:border-[#863D46] hover:text-[#863D46] active:scale-95"
+                  >
+                    <ChevronLeft className="h-5 w-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNextImage}
+                    aria-label="Next image"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 z-10 flex h-9 w-9 md:h-10 md:w-10 items-center justify-center rounded-full border border-[#B99A64]/45 bg-[#F9F7F0]/85 text-[#271D1E] shadow-sm backdrop-blur-sm transition-all hover:bg-[#F9F7F0] hover:border-[#863D46] hover:text-[#863D46] active:scale-95"
+                  >
+                    <ChevronRight className="h-5 w-5" />
+                  </button>
+                </>
               )}
             </div>
 
