@@ -37,14 +37,21 @@ function getOptionValueState(
   variants: Product["variants"] = [],
   selected: Record<string, string>,
   optionName: string,
-  optionValue: string
+  optionValue: string,
+  optionOrder: string[] = []
 ): OptionValueState {
+  const currentOptionIdx = optionOrder.indexOf(optionName);
   const matchingVariants = variants.filter((variant) => {
     const options = variant.options || {};
     if (options[optionName] !== optionValue) return false;
 
     return Object.entries(selected).every(([key, value]) => {
       if (key === optionName) return true;
+      // Only constrain by earlier options (e.g. Color constrains Size, but Size never locks out Color)
+      if (currentOptionIdx !== -1) {
+        const keyIdx = optionOrder.indexOf(key);
+        if (keyIdx === -1 || keyIdx > currentOptionIdx) return true;
+      }
       return options[key] === value;
     });
   });
@@ -84,6 +91,33 @@ export default function VariantSelectorShell({
     tone: "success" | "error";
     message: string;
   } | null>(null);
+
+  const optionOrder = useMemo(() => optionSchema.map((opt) => opt.name), [optionSchema]);
+
+  const handleSelectOption = (optionName: string, optionValue: string) => {
+    const nextCandidate = { ...selected, [optionName]: optionValue };
+    const exactMatch = resolveVariant(product.variants, nextCandidate);
+
+    if (exactMatch && (exactMatch.stock || 0) > 0) {
+      setSelected(nextCandidate);
+      return;
+    }
+
+    const matchingForOption = (product.variants || []).filter(
+      (variant) => variant.options?.[optionName] === optionValue
+    );
+    const bestVariant =
+      matchingForOption.find((variant) => (variant.stock || 0) > 0) ||
+      exactMatch ||
+      matchingForOption[0];
+
+    if (bestVariant?.options) {
+      setSelected({ ...bestVariant.options });
+      return;
+    }
+
+    setSelected(nextCandidate);
+  };
 
   const selectedVariant = useMemo(
     () => resolveVariant(product.variants, selected),
@@ -360,7 +394,7 @@ export default function VariantSelectorShell({
                     <div className="flex flex-wrap gap-2.5">
                       {opt.values.map((val) => {
                         const active = selected[opt.name] === val;
-                        const optionState = getOptionValueState(product.variants, selected, opt.name, val);
+                        const optionState = getOptionValueState(product.variants, selected, opt.name, val, optionOrder);
                         const optionImage = getOptionImage(product.variants, opt.name, val, product.image);
                         return (
                           <span key={val} title={optionState.reason} className="inline-flex">
@@ -368,7 +402,7 @@ export default function VariantSelectorShell({
                               type="button"
                               disabled={optionState.disabled}
                               aria-label={optionState.reason ? `${val} - ${optionState.reason}` : val}
-                              onClick={() => setSelected((prev) => ({ ...prev, [opt.name]: val }))}
+                              onClick={() => handleSelectOption(opt.name, val)}
                               className={`px-3.5 py-2 border text-sm font-sans font-semibold rounded-xl transition-all duration-200 ${
                                 optionState.disabled
                                   ? "border-[#E8D7CC] bg-[#E8D7CC]/40 text-[#7D686A] cursor-not-allowed opacity-60"
