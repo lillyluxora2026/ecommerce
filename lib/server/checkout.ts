@@ -489,10 +489,6 @@ export async function createPendingOrder(data: CheckoutData, items: CartItemInpu
     throw itemsError;
   }
 
-  if (data.couponCode && couponAmount > 0) {
-    await incrementCouponUse(data.couponCode);
-  }
-
   return { orderId, grandTotal, customerId };
 }
 
@@ -855,6 +851,22 @@ export async function finalizePaidOrder({
 
   if (completionResult === 'already_paid') {
     return;
+  }
+
+  try {
+    const { data: orderRow } = await supabaseAdmin
+      .from('orders')
+      .select('notes, discount_total, discount_amount')
+      .eq('id', orderId)
+      .maybeSingle();
+
+    const couponMatch = orderRow?.notes?.match(/Used Coupon:\s*([^\s]+)/i);
+    const hasDiscount = Number(orderRow?.discount_total ?? orderRow?.discount_amount ?? 0) > 0;
+    if (couponMatch?.[1] && hasDiscount) {
+      await incrementCouponUse(couponMatch[1]);
+    }
+  } catch (couponError) {
+    console.error('Coupon usage increment failed', couponError);
   }
 
   try {

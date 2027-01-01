@@ -84,7 +84,7 @@ export async function validateCoupon(code: string, orderSubtotal: number): Promi
   const { data, error } = await supabaseAdmin
     .from('coupons')
     .select('*')
-    .ilike('code', normalized)
+    .eq('code', normalized)
     .maybeSingle<CouponRow>()
 
   if (error || !data) return { valid: false, reason: 'Invalid coupon.' }
@@ -120,7 +120,7 @@ export async function incrementCouponUse(code: string) {
   const { data, error } = await supabaseAdmin
     .from('coupons')
     .select('*')
-    .ilike('code', normalized)
+    .eq('code', normalized)
     .maybeSingle<CouponRow>()
 
   if (error || !data?.id) return
