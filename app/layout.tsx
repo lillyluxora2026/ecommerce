@@ -11,6 +11,7 @@ import { AnalyticsConsent } from "@/components/providers/AnalyticsConsent";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { AuthModal } from "@/components/modals/AuthModal";
 import { getHomeBannerSettings } from "@/lib/server/app-settings";
+import { getCategories } from "@/lib/api/home";
 import { DEFAULT_SITE_URL, getSiteUrl } from "@/lib/server/site-url";
 
 // Self-host Google Fonts woff2 binaries locally so Vercel builds never fail
@@ -108,7 +109,20 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const bannerSettings = await getHomeBannerSettings();
+  const [bannerSettings, categories] = await Promise.all([
+    getHomeBannerSettings(),
+    getCategories(),
+  ]);
+  const navCategories = categories.map((cat) => ({
+    id: cat.id,
+    name: cat.name,
+    slug: cat.slug,
+    subcategories: (cat.subcategories || []).map((sub) => ({
+      id: sub.id,
+      name: sub.name,
+      slug: sub.slug,
+    })),
+  }));
 
   return (
     <html
@@ -158,7 +172,7 @@ export default async function RootLayout({
           <Suspense fallback={null}>
             <AnalyticsConsent />
           </Suspense>
-          <Navbar announcement={bannerSettings.announcement} />
+          <Navbar announcement={bannerSettings.announcement} categories={navCategories} />
           <div className="flex-1">{children}</div>
           <Footer />
           <WhatsAppButton />

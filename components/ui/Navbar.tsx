@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { ShoppingBag, Menu, Search, User, Heart, X } from 'lucide-react';
+import { ShoppingBag, Menu, Search, User, Heart, X, ChevronDown } from 'lucide-react';
 import { useCartStore } from '@/store/cartStore';
 import { useState, useEffect, useSyncExternalStore } from 'react';
 import { cn } from '@/lib/utils';
@@ -25,15 +25,28 @@ function subscribeToCartHydration(callback: () => void) {
   };
 }
 
-type NavbarProps = {
-  announcement?: HomeBannerSettings['announcement'];
+export type NavCategory = {
+  id: string;
+  name: string;
+  slug: string;
+  subcategories?: Array<{
+    id: string;
+    name: string;
+    slug: string;
+  }>;
 };
 
-export function Navbar({ announcement }: NavbarProps) {
+type NavbarProps = {
+  announcement?: HomeBannerSettings['announcement'];
+  categories?: NavCategory[];
+};
+
+export function Navbar({ announcement, categories = [] }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [expandedCategoryIds, setExpandedCategoryIds] = useState<Record<string, boolean>>({});
   const { user, setUser, setSession, setAuthModalOpen } = useUserStore();
   const router = useRouter();
   const pathname = usePathname();
@@ -264,7 +277,7 @@ export function Navbar({ announcement }: NavbarProps) {
           </button>
         </div>
 
-        <nav className="mt-6 space-y-2 font-sans text-sm font-medium">
+        <nav className="mt-6 space-y-1 font-sans text-sm font-medium">
           <Link
             href="/products"
             onClick={() => setMobileMenuOpen(false)}
@@ -272,27 +285,60 @@ export function Navbar({ announcement }: NavbarProps) {
           >
             Shop All
           </Link>
-          <Link
-            href="/category/necklaces"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-2.5 text-[#271D1E] hover:text-[#863D46] border-b border-[#E8D7CC]"
-          >
-            Necklaces
-          </Link>
-          <Link
-            href="/category/earrings"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-2.5 text-[#271D1E] hover:text-[#863D46] border-b border-[#E8D7CC]"
-          >
-            Earrings
-          </Link>
-          <Link
-            href="/category/bracelets"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-2.5 text-[#271D1E] hover:text-[#863D46] border-b border-[#E8D7CC]"
-          >
-            Bracelets
-          </Link>
+          {categories.map((cat) => {
+            const hasSubcategories = Boolean(cat.subcategories && cat.subcategories.length > 0);
+            const isExpanded = Boolean(expandedCategoryIds[cat.id]);
+
+            return (
+              <div key={cat.id} className="border-b border-[#E8D7CC]">
+                <div className="flex items-center justify-between">
+                  <Link
+                    href={`/category/${cat.slug}`}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex-1 py-2.5 text-[#271D1E] hover:text-[#863D46]"
+                  >
+                    {cat.name}
+                  </Link>
+                  {hasSubcategories && (
+                    <button
+                      type="button"
+                      aria-label={`Toggle ${cat.name} subcategories`}
+                      aria-expanded={isExpanded}
+                      onClick={() =>
+                        setExpandedCategoryIds((prev) => ({
+                          ...prev,
+                          [cat.id]: !prev[cat.id],
+                        }))
+                      }
+                      className="p-2 text-[#5D4A4B] hover:text-[#863D46]"
+                    >
+                      <ChevronDown
+                        className={cn(
+                          'w-4 h-4 transition-transform duration-200',
+                          isExpanded && 'rotate-180'
+                        )}
+                      />
+                    </button>
+                  )}
+                </div>
+
+                {hasSubcategories && isExpanded && (
+                  <div className="pb-2.5 pl-4 space-y-1">
+                    {cat.subcategories!.map((sub) => (
+                      <Link
+                        key={sub.id}
+                        href={`/category/${sub.slug}`}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="block py-1.5 text-xs font-normal text-[#5D4A4B] hover:text-[#863D46]"
+                      >
+                        {sub.name}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
           <Link
             href="/orders"
             onClick={() => setMobileMenuOpen(false)}
