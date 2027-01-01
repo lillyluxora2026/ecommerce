@@ -7,6 +7,7 @@ import { Navbar } from "@/components/ui/Navbar";
 import { Footer } from "@/components/ui/Footer";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { AuthSessionSync } from "@/components/providers/AuthSessionSync";
+import { LiveVisitorTracker } from "@/components/providers/LiveVisitorTracker";
 import { AnalyticsConsent } from "@/components/providers/AnalyticsConsent";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { AuthModal } from "@/components/modals/AuthModal";
@@ -168,6 +169,7 @@ export default async function RootLayout({
         </noscript>
         <ThemeProvider>
           <AuthSessionSync />
+          <LiveVisitorTracker />
           <Suspense fallback={null}>
             <AnalyticsConsent />
           </Suspense>

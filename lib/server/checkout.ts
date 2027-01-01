@@ -439,6 +439,7 @@ export async function createPendingOrder(data: CheckoutData, items: CartItemInpu
       discount_amount: discount,
       notes: data.couponCode ? `Used Coupon: ${data.couponCode}` : null,
       tax_total: taxTotal,
+      total_amount: grandTotal,
       grand_total: grandTotal,
       shipping_charge: shippingCharge,
       sales_channel: 'online',
